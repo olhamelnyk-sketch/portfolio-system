@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Jura, Instrument_Serif, Major_Mono_Display } from "next/font/google";
+import { Header } from "@/components/Header";
 import "./globals.css";
 
 const inter = Inter({
@@ -48,7 +49,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }

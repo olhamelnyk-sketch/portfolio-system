@@ -1,0 +1,47 @@
+import Link from "next/link";
+import { ThemeToggle } from "./ThemeToggle";
+
+const links = [
+  { href: "/#work", label: "work" },
+  { href: "/#about", label: "about" },
+  { href: "/#contact", label: "contact" },
+];
+
+/**
+ * Хедер: логотип «olha melnyk» у два рядки ліворуч, праворуч меню і перемикач теми.
+ * Фон `header-bg`, висота `--nav-height`, лінії під ним немає.
+ */
+export function Header() {
+  return (
+    <header className="bg-header-bg px-gutter">
+      <div className="mx-auto flex h-[var(--nav-height)] max-w-[1200px] items-center justify-between">
+        <Link
+          href="/"
+          aria-label="olha melnyk — на головну"
+          className="font-logo text-[17px] leading-[0.995] tracking-[-0.1em] text-text transition-colors hover:text-accent min-[381px]:text-[20px] min-[641px]:text-[26px]"
+        >
+          <span className="block">olha</span>
+          <span className="block">melnyk</span>
+        </Link>
+
+        <div className="flex items-center gap-[16px] min-[381px]:gap-[24px] lg:gap-[40px]">
+          <nav aria-label="Основна навігація">
+            <ul className="flex items-center gap-[16px] min-[381px]:gap-[24px] min-[641px]:gap-[36px] lg:gap-[40px]">
+              {links.map(({ href, label }) => (
+                <li key={label}>
+                  <Link
+                    href={href}
+                    className="font-body text-button font-semibold leading-[1.4] text-text transition-colors hover:text-accent"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+  );
+}

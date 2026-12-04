@@ -2,7 +2,6 @@ import { ArrowLink } from "@/components/ArrowLink";
 import { Section } from "@/components/Section";
 import { StatusBadge } from "@/components/StatusBadge";
 import { WorkCard } from "@/components/WorkCard";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/Button";
 
 const colors = [
@@ -55,8 +54,7 @@ export default function Home() {
         </div>
 
         <div className="mt-24 flex items-center gap-24">
-          <ThemeToggle />
-          <StatusBadge />
+            <StatusBadge />
         </div>
 
         <ul className="mt-32 grid grid-cols-2 gap-16 sm:grid-cols-4">
@@ -85,10 +83,14 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="about" label="about me" divider={false}>
+      <Section id="about" label="about me">
         <p className="max-w-[640px] font-body text-lead font-medium">
           Остання секція без лінії: вміст секції йде під міткою.
         </p>
+      </Section>
+
+      <Section id="contact" label="contact" divider={false}>
+        <p className="font-body text-lead font-medium">Якір для пункту меню contact.</p>
       </Section>
     </main>
   );
