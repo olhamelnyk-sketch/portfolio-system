@@ -8,6 +8,7 @@ const paths = {
       <path d="M10 2v1.5M10 16.5V18M2 10h1.5M16.5 10H18M4.3 4.3l1.1 1.1M14.6 14.6l1.1 1.1M4.3 15.7l1.1-1.1M14.6 5.4l1.1-1.1" />
     </>
   ),
+  download: <path d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12" />,
   "arrow-up-right": <path d="M5 15 15 5m0 0H7.5M15 5v7.5" />,
 } as const;
 
