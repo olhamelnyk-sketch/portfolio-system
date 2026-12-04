@@ -25,8 +25,8 @@ export function SelectedWork() {
       id="work"
       label="selected work"
       action={
-        // TODO: підставити посилання на профіль Behance
-        <ArrowLink href="#" target="_blank" rel="noopener">
+        // TODO: посилання «see all» додамо пізніше
+        <ArrowLink href="#">
           see all
         </ArrowLink>
       }
