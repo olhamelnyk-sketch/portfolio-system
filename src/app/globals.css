@@ -97,6 +97,8 @@
   --fs-title: clamp(24px, 2.5vw, 32px);
   --fs-lead: clamp(16px, 1.6vw, 20px);
   --fs-button: clamp(16px, 1.4vw, 18px);
+  --fs-about-lead: clamp(22px, 2.2vw, 28px);
+  --fs-about: clamp(17px, 1.9vw, 24px);
   --fs-body: 16px;
 
   /* Пропорції картинок */
@@ -147,6 +149,8 @@
   --text-title: var(--fs-title);
   --text-lead: var(--fs-lead);
   --text-button: var(--fs-button);
+  --text-about-lead: var(--fs-about-lead);
+  --text-about: var(--fs-about);
 
   --spacing-8: var(--space-8);
   --spacing-12: var(--space-12);
