@@ -1,8 +1,45 @@
+const colors = [
+  ["bg", "bg-bg"],
+  ["surface", "bg-surface"],
+  ["header-bg", "bg-header-bg"],
+  ["line", "bg-line"],
+  ["text", "bg-text"],
+  ["text-muted", "bg-text-muted"],
+  ["accent", "bg-accent"],
+  ["on-accent", "bg-on-accent"],
+  ["btn-bg", "bg-btn-bg"],
+  ["btn-text", "bg-btn-text"],
+  ["placeholder", "bg-placeholder"],
+  ["footer-bg", "bg-footer-bg"],
+  ["footer-text", "bg-footer-text"],
+  ["danger", "bg-danger"],
+];
+
 export default function Home() {
   return (
-    <main className="p-8">
-      <h1 className="text-2xl font-semibold">portfolio-system</h1>
-      <p className="mt-2">Проєкт запущено. Далі: токени й компоненти.</p>
+    <main className="mx-auto max-w-[1200px] px-gutter py-section">
+      <p className="font-body text-section font-semibold uppercase text-accent">
+        design tokens
+      </p>
+      <h1 className="mt-16 font-display text-display font-bold leading-[1.185] tracking-tight">
+        Make it <em className="font-accent font-normal text-accent">clear</em>
+      </h1>
+      <p className="mt-24 font-display text-title font-semibold tracking-tight">
+        Inter — заголовки
+      </p>
+      <p className="mt-8 font-body text-lead font-medium text-text-muted">
+        Jura — основний текст, меню, кнопки.
+      </p>
+      <p className="mt-8 font-logo text-[26px] tracking-[-0.1em]">olha melnyk</p>
+
+      <ul className="mt-32 grid grid-cols-2 gap-16 sm:grid-cols-4">
+        {colors.map(([name, cls]) => (
+          <li key={name} className="text-[14px]">
+            <div className={`h-[64px] border border-text/30 ${cls}`} />
+            <span className="mt-8 block">{name}</span>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }

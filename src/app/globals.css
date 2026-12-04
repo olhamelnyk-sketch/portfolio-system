@@ -1,6 +1,175 @@
 @import "tailwindcss";
 
 /*
- * Токени дизайн-системи (кольори, шрифти, відступи) додаємо тут —
- * див. docs/design-system.md. Стартові стилі create-next-app прибрано.
+ * Токени дизайн-системи. Джерело опису: docs/design-system.md.
+ * Нове значення додаємо тут і в доку, а не пишемо числа в компонентах.
+ * Світла тема за замовчуванням; темна — системна (prefers-color-scheme)
+ * або ручна (<html data-theme="dark">). Темні значення описані двічі
+ * (системна й ручна) — правити в обох місцях.
  */
+
+/* ---------- Кольори: світла тема ---------- */
+:root {
+  --bg: #f4f2f1;
+  --surface: #fdfbf9;
+  --header-bg: #fefefe;
+  --line: #cbcbcb;
+  --text: #272a30;
+  --text-muted: #545454;
+  --accent: #c4471f;
+  --on-accent: #ffffff;
+  --btn-bg: #272a30;
+  --btn-text: #ffffff;
+  --placeholder: #bebebe;
+  --footer-bg: #6f6a68;
+  --footer-text: #ffffff;
+  --danger: #c41e5a;
+
+  /* Фіксований статусний колір «open to work» (не залежить від теми) */
+  --status-dot: #388a3e;
+  --status-ring: #97b99a;
+
+  color-scheme: light;
+}
+
+/* ---------- Кольори: темна тема (система) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141517;
+    --surface: #1b1c1f;
+    --header-bg: #1b1c1f;
+    --line: #34363b;
+    --text: #eceae7;
+    --text-muted: #a9a7a4;
+    --accent: #f0764d;
+    --on-accent: #141517;
+    --btn-bg: #eceae7;
+    --btn-text: #141517;
+    --placeholder: #2a2b30;
+    --footer-bg: #202125;
+    --footer-text: #b5b2af;
+    --danger: #ff6b9a;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Кольори: темна тема (ручна) ---------- */
+:root[data-theme="dark"] {
+  --bg: #141517;
+  --surface: #1b1c1f;
+  --header-bg: #1b1c1f;
+  --line: #34363b;
+  --text: #eceae7;
+  --text-muted: #a9a7a4;
+  --accent: #f0764d;
+  --on-accent: #141517;
+  --btn-bg: #eceae7;
+  --btn-text: #141517;
+  --placeholder: #2a2b30;
+  --footer-bg: #202125;
+  --footer-text: #b5b2af;
+  --danger: #ff6b9a;
+  color-scheme: dark;
+}
+
+/* ---------- Не залежать від теми: розміри, відступи, радіуси ---------- */
+:root {
+  /* Відступи (кроки) */
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Адаптивні відступи й розміри колонки */
+  --section-pad: clamp(56px, 7vw, 100px);
+  --gutter: clamp(20px, 8.34vw, 120px);
+  --container: 1200px;
+  --nav-height: 72px;
+
+  /* Типографіка: плавні розміри (десктоп → мінімум) */
+  --fs-display: clamp(42px, 6.4vw, 92px);
+  --fs-contact: clamp(34px, 4vw, 58px);
+  --fs-section: clamp(22px, 2.5vw, 32px);
+  --fs-title: clamp(24px, 2.5vw, 32px);
+  --fs-lead: clamp(16px, 1.6vw, 20px);
+  --fs-button: clamp(16px, 1.4vw, 18px);
+  --fs-body: 16px;
+
+  /* Пропорції картинок */
+  --ratio-cover: 562 / 340;
+  --ratio-portrait: 900 / 972;
+  --ratio-brain: 332 / 284;
+
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+    /* H1 у 3 рядки на всю ширину між полями */
+    --fs-display: min(42px, calc((100vw - 32px) / 8.5));
+  }
+}
+
+/* ---------- Відкриття токенів для Tailwind (bg-surface, text-accent, ...) ---------- */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-header-bg: var(--header-bg);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-btn-bg: var(--btn-bg);
+  --color-btn-text: var(--btn-text);
+  --color-placeholder: var(--placeholder);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-text: var(--footer-text);
+  --color-danger: var(--danger);
+  --color-status-dot: var(--status-dot);
+  --color-status-ring: var(--status-ring);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-jura), system-ui, sans-serif;
+  --font-accent: var(--font-instrument-serif), Georgia, serif;
+  --font-logo: var(--font-major-mono), ui-monospace, monospace;
+
+  --text-display: var(--fs-display);
+  --text-contact: var(--fs-contact);
+  --text-section: var(--fs-section);
+  --text-title: var(--fs-title);
+  --text-lead: var(--fs-lead);
+  --text-button: var(--fs-button);
+
+  --spacing-8: var(--space-8);
+  --spacing-12: var(--space-12);
+  --spacing-16: var(--space-16);
+  --spacing-24: var(--space-24);
+  --spacing-32: var(--space-32);
+  --spacing-section: var(--section-pad);
+  --spacing-gutter: var(--gutter);
+
+  /* Радіуси: control — пігулка (перемикач, статус), card — прямі кути */
+  --radius-control: 100px;
+  --radius-card: 0px;
+
+  --tracking-tight: -0.06em;
+}
+
+/* ---------- База ---------- */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
