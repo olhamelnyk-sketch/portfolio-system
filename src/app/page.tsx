@@ -1,3 +1,4 @@
+import { ArrowLink } from "@/components/ArrowLink";
 import { Button } from "@/components/Button";
 
 const colors = [
@@ -39,6 +40,11 @@ export default function Home() {
         <Button variant="outline">Download CV</Button>
         <Button href="#contact">As link</Button>
         <Button disabled>Disabled</Button>
+      </div>
+
+      <div className="mt-24 flex gap-[36px]">
+        <ArrowLink href="#work">see all</ArrowLink>
+        <ArrowLink href="#about">read more</ArrowLink>
       </div>
 
       <ul className="mt-32 grid grid-cols-2 gap-16 sm:grid-cols-4">
