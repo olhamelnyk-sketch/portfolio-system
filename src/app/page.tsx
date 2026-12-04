@@ -1,4 +1,5 @@
 import { ArrowLink } from "@/components/ArrowLink";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/Button";
 
 const colors = [
@@ -45,6 +46,10 @@ export default function Home() {
       <div className="mt-24 flex gap-[36px]">
         <ArrowLink href="#work">see all</ArrowLink>
         <ArrowLink href="#about">read more</ArrowLink>
+      </div>
+
+      <div className="mt-24">
+        <ThemeToggle />
       </div>
 
       <ul className="mt-32 grid grid-cols-2 gap-16 sm:grid-cols-4">

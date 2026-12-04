@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: працює від <html data-theme="dark">, який ставить скрипт теми */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /*
  * Токени дизайн-системи. Джерело опису: docs/design-system.md.
  * Нове значення додаємо тут і в доку, а не пишемо числа в компонентах.
