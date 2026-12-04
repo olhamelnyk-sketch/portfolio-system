@@ -1,3 +1,5 @@
+import { Button } from "@/components/Button";
+
 const colors = [
   ["bg", "bg-bg"],
   ["surface", "bg-surface"],
@@ -31,6 +33,13 @@ export default function Home() {
         Jura — основний текст, меню, кнопки.
       </p>
       <p className="mt-8 font-logo text-[26px] tracking-[-0.1em]">olha melnyk</p>
+
+      <div className="mt-32 flex flex-wrap gap-[20px]">
+        <Button>View work</Button>
+        <Button variant="outline">Download CV</Button>
+        <Button href="#contact">As link</Button>
+        <Button disabled>Disabled</Button>
+      </div>
 
       <ul className="mt-32 grid grid-cols-2 gap-16 sm:grid-cols-4">
         {colors.map(([name, cls]) => (
