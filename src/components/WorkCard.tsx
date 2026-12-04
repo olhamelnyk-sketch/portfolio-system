@@ -37,7 +37,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
         {heading}
       </h3>
 
-      <div className="relative mt-16 aspect-[562/340] w-full overflow-hidden rounded-card bg-placeholder">
+      <div className="relative mt-[5px] aspect-[562/340] w-full overflow-hidden rounded-card bg-placeholder">
         {image && (
           <Image
             src={image.src}
@@ -49,11 +49,11 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
         )}
       </div>
 
-      <p className="mt-[26px] flex flex-col gap-x-24 font-body text-lead font-bold uppercase leading-[1.4] text-accent min-[861px]:flex-row min-[861px]:justify-between">
+      <p className="mt-[26px] flex flex-col gap-x-24 font-body text-lead font-bold uppercase leading-[1.2] text-accent min-[861px]:flex-row min-[861px]:justify-between">
         <span>{meta}</span>
         {metaEnd && <span>{metaEnd}</span>}
       </p>
-      <p className="mt-8 font-body text-lead font-medium leading-[1.5] text-text">
+      <p className="mt-[6px] font-body text-lead font-medium leading-[1.4] text-text-muted">
         {description}
       </p>
     </article>

@@ -5,6 +5,8 @@ type Variant = "primary" | "outline";
 
 type Common = {
   variant?: Variant;
+  /** Нижча кнопка (40px замість 47px), напр. CV в блоці контактів. */
+  compact?: boolean;
   /** Кнопка на всю ширину (на телефоні в hero). */
   fullWidth?: boolean;
   className?: string;
@@ -20,19 +22,19 @@ export type ButtonProps = AsLink | AsButton;
 // З рамкою: рамка 1px text, наведення змінює рамку й текст на accent.
 const variants: Record<Variant, string> = {
   primary:
-    "border border-btn-bg bg-btn-bg text-btn-text hover:border-accent hover:bg-accent hover:text-on-accent",
+    "gap-8 bg-btn-bg text-btn-text hover:bg-accent hover:text-on-accent",
   outline:
-    "border border-text bg-transparent text-text hover:border-accent hover:text-accent",
+    "gap-[2px] border border-text bg-transparent text-text hover:border-accent hover:text-accent",
 };
 
 const base =
-  "inline-flex min-h-[47px] items-center justify-center gap-8 rounded-card px-24 py-[10px] " +
+  "inline-flex items-center justify-center rounded-card px-24 " +
   "font-body text-button font-semibold leading-[1.4] transition-colors cursor-pointer " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
 export function Button(props: ButtonProps) {
-  const { variant = "primary", fullWidth, className, children, ...rest } = props;
-  const classes = [base, variants[variant], fullWidth && "w-full", className]
+  const { variant = "primary", compact, fullWidth, className, children, ...rest } = props;
+  const classes = [base, compact ? "min-h-[40px] py-[6px]" : "min-h-[47px] py-[10px]", variants[variant], fullWidth && "w-full", className]
     .filter(Boolean)
     .join(" ");
 
