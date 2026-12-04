@@ -1,5 +1,6 @@
 import { ArrowLink } from "@/components/ArrowLink";
 import { StatusBadge } from "@/components/StatusBadge";
+import { WorkCard } from "@/components/WorkCard";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/Button";
 
@@ -52,6 +53,20 @@ export default function Home() {
       <div className="mt-24 flex items-center gap-24">
         <ThemeToggle />
         <StatusBadge />
+      </div>
+
+      <div className="mt-32 grid gap-x-[76px] gap-y-32 sm:grid-cols-2">
+        <WorkCard
+          href="#work-1"
+          title="Project name"
+          meta="Product design · 2024"
+          description="Короткий опис роботи: що за проєкт і яка була моя роль."
+        />
+        <WorkCard
+          title="Without link"
+          meta="Branding · 2023"
+          description="Картка без посилання, з заглушкою замість обкладинки."
+        />
       </div>
 
       <ul className="mt-32 grid grid-cols-2 gap-16 sm:grid-cols-4">
