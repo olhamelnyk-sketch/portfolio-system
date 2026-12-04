@@ -1,0 +1,14 @@
+/**
+ * Футер: «© 2026 Olha Melnyk» ліворуч, «Tallinn, Estonia» праворуч.
+ * Фон `footer-bg`, текст `footer-text`, 16px Jura. Пошту тут не дублюємо.
+ */
+export function Footer() {
+  return (
+    <footer className="bg-footer-bg px-gutter py-24 text-footer-text">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-24 gap-y-8 font-body text-[16px] leading-[1.5]">
+        <p>© 2026 Olha Melnyk</p>
+        <p>Tallinn, Estonia</p>
+      </div>
+    </footer>
+  );
+}

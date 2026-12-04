@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Jura, Instrument_Serif, Major_Mono_Display } from "next/font/google";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import "./globals.css";
 
@@ -49,9 +50,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
+      <body className="flex min-h-screen flex-col">
         <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );

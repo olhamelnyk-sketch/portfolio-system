@@ -23,7 +23,7 @@ const colors = [
 
 export default function Home() {
   return (
-    <main>
+    <main className="flex-1">
       <div className="mx-auto max-w-[1200px] px-gutter py-section">
         <p className="font-body text-section font-semibold uppercase text-accent">
           design tokens
