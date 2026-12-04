@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 
 const paths = {
-  "arrow-right": <path d="M4 10h12m0 0-5-5m5 5-5 5" />,
+  "arrow-up-right": <path d="M5 15 15 5m0 0H7.5M15 5v7.5" />,
 } as const;
 
 export type IconName = keyof typeof paths;
