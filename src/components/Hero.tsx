@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section
       aria-label="Intro"
-      className="px-gutter pt-[40px] pb-section"
+      className="border-b border-line px-gutter pt-[40px] pb-section"
     >
       <div className="mx-auto max-w-[1200px]">
         <div className="flex flex-wrap items-center justify-between gap-x-24 gap-y-8">

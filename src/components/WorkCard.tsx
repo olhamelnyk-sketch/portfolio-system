@@ -5,6 +5,8 @@ type WorkCardProps = {
   title: string;
   /** Мета-рядок (accent, UPPERCASE): напр. «Product design · 2024». */
   meta: string;
+  /** Правий край мета-рядка (напр. «Team of 3»); на вузьких екранах переходить під meta. */
+  metaEnd?: string;
   description: string;
   /** Якщо є — назва стає посиланням, а картка клікабельною. */
   href?: string;
@@ -17,7 +19,7 @@ type WorkCardProps = {
  * Картка роботи: назва, обкладинка (562 / 340), мета-рядок, опис.
  * Прямі кути (`rounded-card`), кольори тільки з токенів.
  */
-export function WorkCard({ title, meta, description, href, image, className }: WorkCardProps) {
+export function WorkCard({ title, meta, metaEnd, description, href, image, className }: WorkCardProps) {
   const heading = href ? (
     <Link
       href={href}
@@ -47,8 +49,9 @@ export function WorkCard({ title, meta, description, href, image, className }: W
         )}
       </div>
 
-      <p className="mt-[26px] font-body text-lead font-bold uppercase leading-[1.4] text-accent">
-        {meta}
+      <p className="mt-[26px] flex flex-col gap-x-24 font-body text-lead font-bold uppercase leading-[1.4] text-accent min-[861px]:flex-row min-[861px]:justify-between">
+        <span>{meta}</span>
+        {metaEnd && <span>{metaEnd}</span>}
       </p>
       <p className="mt-8 font-body text-lead font-medium leading-[1.5] text-text">
         {description}
