@@ -9,6 +9,13 @@ const paths = {
     </>
   ),
   download: <path d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12" />,
+  copy: (
+    <>
+      <rect x="7" y="3" width="10" height="10" rx="1.5" />
+      <path d="M13 13v2.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 15.5v-7A1.5 1.5 0 0 1 4.5 7H7" />
+    </>
+  ),
+  check: <path d="M4 10.5l4 4 8-9" />,
   "arrow-up-right": <path d="M5 15 15 5m0 0H7.5M15 5v7.5" />,
 } as const;
 
