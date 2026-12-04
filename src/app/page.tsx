@@ -1,4 +1,5 @@
 import { ArrowLink } from "@/components/ArrowLink";
+import { StatusBadge } from "@/components/StatusBadge";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/Button";
 
@@ -48,8 +49,9 @@ export default function Home() {
         <ArrowLink href="#about">read more</ArrowLink>
       </div>
 
-      <div className="mt-24">
+      <div className="mt-24 flex items-center gap-24">
         <ThemeToggle />
+        <StatusBadge />
       </div>
 
       <ul className="mt-32 grid grid-cols-2 gap-16 sm:grid-cols-4">
