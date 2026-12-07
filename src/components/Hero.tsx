@@ -21,7 +21,7 @@ export function Hero() {
         </div>
 
         <div className="mt-24 flex flex-col items-center gap-24 min-[641px]:flex-row min-[641px]:items-center min-[641px]:justify-between min-[861px]:mt-[12px]">
-          <h1 className="self-stretch font-display text-display font-bold leading-[1.05] tracking-tight text-text min-[641px]:leading-[1.1]">
+          <h1 className="self-stretch [word-spacing:0.03em] font-display text-display font-bold leading-[1.05] tracking-tight text-text min-[641px]:leading-[1.1]">
             From complex problems to{" "}
             <em className="font-accent font-normal text-accent">clear</em>{" "}
             <span className="whitespace-nowrap">digital experiences.</span>
