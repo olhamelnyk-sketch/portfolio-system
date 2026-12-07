@@ -36,8 +36,9 @@ export function Hero() {
               Junior UX/UI Designer
             </p>
             <p className="mt-8 font-body text-body font-normal leading-[1.5] text-text-body">
-              My approach combines UX thinking, visual design and AI engineering to
-              create clear, intuitive digital products.
+              My approach combines UX thinking, visual design{" "}
+              <br className="hidden min-[861px]:block" />
+              and AI engineering to create clear, intuitive digital products.
             </p>
           </div>
 
