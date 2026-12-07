@@ -31,18 +31,21 @@ export function Contact() {
       </p>
 
       <div className="mt-32 flex flex-col gap-24 min-[861px]:mt-16 min-[861px]:min-h-[110px] min-[861px]:max-w-[839px] min-[861px]:flex-row min-[861px]:items-center min-[861px]:justify-between">
-        <CopyEmail email={EMAIL} />
+        {/* Мобільна: колонка шириною пошти, «CV» притиснута до правого краю кнопки копіювання. */}
+        <div className="flex w-fit flex-col gap-24 min-[861px]:contents">
+          <CopyEmail email={EMAIL} />
 
-        <div className="flex items-center gap-24">
-          <a href={LINKEDIN_URL} target="_blank" rel="noopener" aria-label="LinkedIn" className={social}>
-            <LinkedInIcon />
-          </a>
-          <a href={BEHANCE_URL} target="_blank" rel="noopener" aria-label="Behance" className={social}>
-            <BehanceIcon />
-          </a>
-          <Button href="/cv.pdf" download variant="outline" compact>
-            CV <Icon name="download" size={16} strokeWidth={1.875} />
-          </Button>
+          <div className="flex items-center gap-24">
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener" aria-label="LinkedIn" className={social}>
+              <LinkedInIcon />
+            </a>
+            <a href={BEHANCE_URL} target="_blank" rel="noopener" aria-label="Behance" className={social}>
+              <BehanceIcon />
+            </a>
+            <Button href="/cv.pdf" download variant="outline" compact className="ml-auto min-[861px]:ml-0">
+              CV <Icon name="download" size={16} strokeWidth={1.875} />
+            </Button>
+          </div>
         </div>
       </div>
     </Section>
