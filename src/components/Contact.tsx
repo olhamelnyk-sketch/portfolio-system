@@ -41,7 +41,7 @@ export function Contact() {
             <BehanceIcon />
           </a>
           <Button href="/cv.pdf" download variant="outline" compact className="ml-[12px]">
-            CV <Icon name="download" size={16} strokeWidth={2.5} />
+            CV <Icon name="download" size={16} strokeWidth={1.875} />
           </Button>
         </div>
       </div>

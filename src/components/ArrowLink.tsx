@@ -19,7 +19,7 @@ export function ArrowLink({ children, className, ...props }: ArrowLinkProps) {
   return (
     <Link className={classes} {...props}>
       {children}
-      <Icon name="arrow-up-right" strokeWidth={2} />
+      <Icon name="arrow-up-right" />
     </Link>
   );
 }

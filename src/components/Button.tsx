@@ -19,12 +19,12 @@ type AsButton = Common & { href?: undefined } & Omit<ComponentPropsWithoutRef<"b
 export type ButtonProps = AsLink | AsButton;
 
 // Заповнена: btn-bg, наведення → accent + on-accent.
-// З рамкою: рамка 2px text (як штрих жирного тексту), наведення змінює рамку й текст на accent.
+// З рамкою: рамка 1.5px text, наведення змінює рамку й текст на accent.
 const variants: Record<Variant, string> = {
   primary:
     "gap-8 bg-btn-bg text-btn-text hover:bg-accent hover:text-on-accent",
   outline:
-    "gap-[2px] border-2 border-text bg-transparent text-text hover:border-accent hover:text-accent",
+    "gap-[2px] border-[1.5px] border-text bg-transparent text-text hover:border-accent hover:text-accent",
 };
 
 const base =
