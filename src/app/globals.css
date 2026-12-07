@@ -210,3 +210,71 @@ body {
     display: none;
   }
 }
+
+/* ---------- Анімація: мозок малюється від початку до кінця ---------- */
+/* Малюється з кінця контуру до початку (offset від -1 до 0). Кадри: старт і фініш як у плавної кривої (повільно),
+   середина розтягнута ×1.25, тому там лінія повільніша. */
+@keyframes brain-draw {
+  0% { stroke-dashoffset: -1; }
+  2.08% { stroke-dashoffset: -0.999; }
+  4.17% { stroke-dashoffset: -0.9959; }
+  6.25% { stroke-dashoffset: -0.9905; }
+  8.33% { stroke-dashoffset: -0.9824; }
+  10.42% { stroke-dashoffset: -0.9713; }
+  12.5% { stroke-dashoffset: -0.9568; }
+  14.58% { stroke-dashoffset: -0.9386; }
+  16.67% { stroke-dashoffset: -0.916; }
+  18.75% { stroke-dashoffset: -0.8925; }
+  20.83% { stroke-dashoffset: -0.8674; }
+  22.92% { stroke-dashoffset: -0.8387; }
+  25% { stroke-dashoffset: -0.8064; }
+  27.08% { stroke-dashoffset: -0.7704; }
+  29.17% { stroke-dashoffset: -0.7309; }
+  31.25% { stroke-dashoffset: -0.6884; }
+  33.33% { stroke-dashoffset: -0.6436; }
+  35.42% { stroke-dashoffset: -0.5974; }
+  37.5% { stroke-dashoffset: -0.5508; }
+  39.58% { stroke-dashoffset: -0.5049; }
+  41.67% { stroke-dashoffset: -0.4605; }
+  43.75% { stroke-dashoffset: -0.4182; }
+  45.83% { stroke-dashoffset: -0.3785; }
+  47.92% { stroke-dashoffset: -0.3414; }
+  50% { stroke-dashoffset: -0.3071; }
+  52.08% { stroke-dashoffset: -0.2754; }
+  54.17% { stroke-dashoffset: -0.2464; }
+  56.25% { stroke-dashoffset: -0.2198; }
+  58.33% { stroke-dashoffset: -0.1954; }
+  60.42% { stroke-dashoffset: -0.1732; }
+  62.5% { stroke-dashoffset: -0.1529; }
+  64.58% { stroke-dashoffset: -0.1344; }
+  66.67% { stroke-dashoffset: -0.1177; }
+  68.75% { stroke-dashoffset: -0.1024; }
+  70.83% { stroke-dashoffset: -0.0886; }
+  72.92% { stroke-dashoffset: -0.0761; }
+  75% { stroke-dashoffset: -0.0648; }
+  77.08% { stroke-dashoffset: -0.0547; }
+  79.17% { stroke-dashoffset: -0.0457; }
+  81.25% { stroke-dashoffset: -0.0376; }
+  83.33% { stroke-dashoffset: -0.0299; }
+  85.42% { stroke-dashoffset: -0.0223; }
+  87.5% { stroke-dashoffset: -0.016; }
+  89.58% { stroke-dashoffset: -0.0109; }
+  91.67% { stroke-dashoffset: -0.0068; }
+  93.75% { stroke-dashoffset: -0.0037; }
+  95.83% { stroke-dashoffset: -0.0016; }
+  97.92% { stroke-dashoffset: -0.0004; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.brain-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: -1;
+  animation: brain-draw 6.9s linear 0.3s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brain-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

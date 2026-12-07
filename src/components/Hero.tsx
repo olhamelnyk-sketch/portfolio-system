@@ -1,10 +1,11 @@
+import { BrainDrawing } from "./BrainDrawing";
 import { Button } from "./Button";
 import { Icon } from "./Icon";
 import { StatusBadge } from "./StatusBadge";
 
 /**
  * Перший екран: місто + статус, заголовок з мозком, роль, опис і дві дії.
- * Мозок — лінійний малюнок-маска (332 / 284), колір береться з `text`, тому йде за темою.
+ * Мозок — лінія, що малюється при завантаженні (BrainDrawing), колір `text`.
  */
 export function Hero() {
   return (
@@ -26,11 +27,7 @@ export function Hero() {
             <em className="font-accent font-normal text-accent">clear</em>{" "}
             <span className="whitespace-nowrap">digital experiences.</span>
           </h1>
-          <div
-            role="img"
-            aria-label="Line drawing of a brain"
-            className="aspect-[332/284] w-[240px] shrink-0 bg-text [mask-image:url(/images/brain.png)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-image:url(/images/brain.png)] [-webkit-mask-position:center] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain] min-[641px]:w-[332px]"
-          />
+          <BrainDrawing className="aspect-[332/284] w-[240px] shrink-0 text-text min-[641px]:w-[332px]" />
         </div>
 
         <div className="mt-32 flex flex-col gap-32 min-[861px]:mt-[56px] min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
