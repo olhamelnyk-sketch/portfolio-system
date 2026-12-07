@@ -13,7 +13,7 @@ export function Hero() {
       aria-label="Intro"
       className="px-gutter"
     >
-      <div className="mx-auto max-w-[1200px] border-b border-line pt-[40px] pb-section min-[861px]:pt-[64px]">
+      <div className="mx-auto max-w-[1200px] border-b border-line pt-[40px] pb-section">
         <div className="flex flex-wrap items-center justify-between gap-x-24 gap-y-8">
           <p className="font-body text-[16px] uppercase leading-[1.5] text-text">
             Tallinn, Estonia
@@ -21,7 +21,7 @@ export function Hero() {
           <StatusBadge />
         </div>
 
-        <div className="mt-24 flex flex-col items-center gap-24 min-[641px]:flex-row min-[641px]:items-center min-[641px]:justify-between min-[861px]:mt-[12px]">
+        <div className="mt-24 flex flex-col items-center gap-24 min-[641px]:flex-row min-[641px]:items-center min-[641px]:justify-between">
           <h1 className="self-stretch [word-spacing:0.03em] font-display text-display font-bold leading-[1.05] tracking-tight text-text min-[641px]:leading-[1.1]">
             From complex problems to{" "}
             <em className="font-accent font-normal text-accent">clear</em>{" "}
