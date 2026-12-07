@@ -33,7 +33,8 @@ export function Hero() {
         <div className="mt-32 flex flex-col gap-32 min-[861px]:mt-[80px] min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
           <div className="max-w-[646px]">
             <p className="font-display text-title font-medium leading-[1.4] tracking-tight text-text">
-              Junior UX/UI Designer
+              {/* Тиха плашка: акцент 8%; на десктопі край плашки на лінії сітки, на мобілці текст на лінії сітки, а плашка виступає на 8px. */}
+              <span className="-ml-8 inline-block bg-accent/8 px-8 min-[641px]:ml-0">Junior UX/UI Designer</span>
             </p>
             <p className="mt-8 font-body text-body font-normal leading-[1.5] text-text-body">
               My approach combines UX thinking, visual design{" "}
