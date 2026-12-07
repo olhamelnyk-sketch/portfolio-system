@@ -14,8 +14,30 @@ export function SmartHeader({ className, children }: { className?: string; child
   useEffect(() => {
     let last = window.scrollY;
     let ticking = false;
+    let locked = false;
+    let unlockTimer: ReturnType<typeof setTimeout> | undefined;
+
+    // Скрол по кліку на «contact»: хедер лишається видимим, поки скрол не закінчиться.
+    function unlock() {
+      clearTimeout(unlockTimer);
+      locked = false;
+      last = window.scrollY;
+    }
+    function onScrollEnd() {
+      if (locked) unlock(); // scrollend без блокування ігноруємо, щоб не скидати відлік напрямку
+    }
+    function keepVisible() {
+      locked = true;
+      setHidden(false);
+      clearTimeout(unlockTimer);
+      unlockTimer = setTimeout(unlock, 2000); // запасний варіант, якщо немає події scrollend
+    }
 
     function update() {
+      if (locked) {
+        ticking = false;
+        return;
+      }
       const y = Math.max(window.scrollY, 0);
       const delta = y - last;
       const height = ref.current?.offsetHeight ?? 72;
@@ -34,7 +56,14 @@ export function SmartHeader({ className, children }: { className?: string; child
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scrollend", onScrollEnd);
+    window.addEventListener("header:keep-visible", keepVisible);
+    return () => {
+      clearTimeout(unlockTimer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scrollend", onScrollEnd);
+      window.removeEventListener("header:keep-visible", keepVisible);
+    };
   }, []);
 
   return (

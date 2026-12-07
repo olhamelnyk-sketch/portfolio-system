@@ -1,12 +1,11 @@
 import Link from "next/link";
+import { ContactNavLink } from "./ContactNavLink";
 import { SmartHeader } from "./SmartHeader";
 import { ThemeToggle } from "./ThemeToggle";
 
-const links = [
-  { href: "/#work", label: "work" },
-  { href: "/#about", label: "about" },
-  { href: "/#contact", label: "contact" },
-];
+/** work і about — окремі сторінки; contact — плавний скрол до блоку Contact. */
+const linkClass =
+  "font-body text-button font-normal leading-[1.4] text-text transition-colors hover:text-accent";
 
 /**
  * Хедер: логотип «olha melnyk» у два рядки ліворуч, праворуч меню і перемикач теми.
@@ -29,16 +28,19 @@ export function Header() {
         <div className="flex items-center gap-[16px] min-[381px]:gap-[24px] lg:gap-[37px]">
           <nav aria-label="Основна навігація">
             <ul className="flex items-center gap-[16px] min-[381px]:gap-[24px] min-[641px]:gap-[36px] lg:gap-[40px]">
-              {links.map(({ href, label }) => (
-                <li key={label}>
-                  <Link
-                    href={href}
-                    className="font-body text-button font-normal leading-[1.4] text-text transition-colors hover:text-accent"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link href="/work" className={linkClass}>
+                  work
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className={linkClass}>
+                  about
+                </Link>
+              </li>
+              <li>
+                <ContactNavLink className={linkClass}>contact</ContactNavLink>
+              </li>
             </ul>
           </nav>
           <ThemeToggle />
