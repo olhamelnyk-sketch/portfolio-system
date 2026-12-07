@@ -24,7 +24,7 @@ const variants: Record<Variant, string> = {
   primary:
     "gap-8 bg-btn-bg text-btn-text hover:bg-accent hover:text-on-accent",
   outline:
-    "gap-[2px] border-[1.5px] border-text bg-transparent text-text hover:border-accent hover:text-accent",
+    "gap-[2px] border-[1.5px] border-text bg-transparent text-text transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent",
 };
 
 const base =

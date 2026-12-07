@@ -49,7 +49,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
         )}
       </div>
 
-      <p className="mt-[26px] flex flex-col gap-x-24 font-body text-lead font-normal uppercase leading-[1.2] text-accent min-[861px]:flex-row min-[861px]:justify-between">
+      <p className="mt-[26px] flex flex-wrap justify-between gap-x-24 font-body text-lead font-normal uppercase leading-[1.2] text-accent">
         <span>{meta}</span>
         {metaEnd && <span>{metaEnd}</span>}
       </p>

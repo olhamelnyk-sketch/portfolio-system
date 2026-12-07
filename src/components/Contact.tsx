@@ -27,10 +27,10 @@ export function Contact() {
       </h3>
       <p className="mt-16 max-w-[728px] font-body text-body font-normal leading-[1.4] text-text">
         Interested in opportunities with product companies and digital agencies.
-        Based in Tallinn, open to hybrid and remote roles
+        Based in Tallinn, open to hybrid and remote roles.
       </p>
 
-      <div className="mt-16 flex flex-col gap-24 min-[861px]:min-h-[110px] min-[861px]:max-w-[839px] min-[861px]:flex-row min-[861px]:items-center min-[861px]:justify-between">
+      <div className="mt-32 flex flex-col gap-24 min-[861px]:mt-16 min-[861px]:min-h-[110px] min-[861px]:max-w-[839px] min-[861px]:flex-row min-[861px]:items-center min-[861px]:justify-between">
         <CopyEmail email={EMAIL} />
 
         <div className="flex items-center gap-24">
@@ -40,7 +40,7 @@ export function Contact() {
           <a href={BEHANCE_URL} target="_blank" rel="noopener" aria-label="Behance" className={social}>
             <BehanceIcon />
           </a>
-          <Button href="/cv.pdf" download variant="outline" compact className="ml-[12px]">
+          <Button href="/cv.pdf" download variant="outline" compact>
             CV <Icon name="download" size={16} strokeWidth={1.875} />
           </Button>
         </div>
