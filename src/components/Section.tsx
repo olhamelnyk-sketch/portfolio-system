@@ -27,14 +27,20 @@ export function Section({ label, id, action, divider = true, className, contentC
       id={id}
       aria-labelledby={labelId}
       className={[
-        "px-gutter py-section",
-        divider && "border-b border-line",
+        "px-gutter",
         className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      <div className="mx-auto max-w-[1200px]">
+      <div
+        className={[
+          "mx-auto max-w-[1200px] py-section",
+          divider && "border-b border-line",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <div className="flex items-center justify-between gap-24">
           <h2
             id={labelId}

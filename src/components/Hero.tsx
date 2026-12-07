@@ -10,9 +10,9 @@ export function Hero() {
   return (
     <section
       aria-label="Intro"
-      className="border-b border-line px-gutter pt-[40px] pb-section min-[861px]:pt-[64px]"
+      className="px-gutter"
     >
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-[1200px] border-b border-line pt-[40px] pb-section min-[861px]:pt-[64px]">
         <div className="flex flex-wrap items-center justify-between gap-x-24 gap-y-8">
           <p className="font-body text-[16px] uppercase leading-[1.5] text-text">
             Tallinn, Estonia
@@ -38,7 +38,7 @@ export function Hero() {
             <p className="font-display text-title font-semibold leading-[1.4] tracking-tight text-text">
               Junior UX/UI Designer
             </p>
-            <p className="mt-8 font-body text-lead font-medium leading-[1.5] text-text">
+            <p className="mt-8 font-body text-body font-medium leading-[1.5] text-text">
               My approach combines UX thinking, visual design and AI engineering to
               create clear, intuitive digital products.
             </p>

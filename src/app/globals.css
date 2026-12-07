@@ -98,9 +98,8 @@
   --fs-lead: clamp(16px, 1.6vw, 20px);
   --fs-button: clamp(16px, 1.4vw, 18px);
   --fs-about-lead: clamp(22px, 2.2vw, 28px);
-  --fs-about: clamp(17px, 1.9vw, 24px);
   --fs-email: clamp(20px, 2.5vw, 32px);
-  --fs-body: 16px;
+  --fs-body: 18px; /* усі описи (Jura) */
 
   /* Пропорції картинок */
   --ratio-cover: 562 / 340;
@@ -152,7 +151,7 @@
   --text-button: var(--fs-button);
   --text-email: var(--fs-email);
   --text-about-lead: var(--fs-about-lead);
-  --text-about: var(--fs-about);
+  --text-body: var(--fs-body);
 
   --spacing-8: var(--space-8);
   --spacing-12: var(--space-12);

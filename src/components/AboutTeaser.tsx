@@ -20,7 +20,7 @@ export function AboutTeaser() {
             I’m a Junior UX/UI Designer with a background in architecture.
           </p>
           <div className="mt-16 flex flex-col items-start gap-24 min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
-            <p className="max-w-[572px] font-body text-about font-normal leading-[1.4] text-text">
+            <p className="max-w-[572px] font-body text-body font-normal leading-[1.4] text-text">
               My architectural background shaped the way I approach design — thinking
               in systems, understanding structure and paying attention to detail.
               <br />
