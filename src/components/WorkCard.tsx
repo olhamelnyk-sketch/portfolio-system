@@ -33,7 +33,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
 
   return (
     <article className={["relative flex flex-col", className].filter(Boolean).join(" ")}>
-      <h3 className="font-display text-title font-semibold leading-[1.4] tracking-tight text-text">
+      <h3 className="font-display text-about-lead font-semibold leading-[1.4] tracking-tight text-text">
         {heading}
       </h3>
 
