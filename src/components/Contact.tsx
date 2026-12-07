@@ -25,7 +25,7 @@ export function Contact() {
         UX/UI{" "}
         <span className="font-accent font-normal text-accent">designer</span> roles.
       </h3>
-      <p className="mt-32 max-w-[728px] font-body text-body font-normal leading-[1.4] text-text">
+      <p className="mt-16 max-w-[728px] font-body text-body font-normal leading-[1.4] text-text">
         Interested in opportunities with product companies and digital agencies.
         Based in Tallinn, open to hybrid and remote roles
       </p>
@@ -41,7 +41,7 @@ export function Contact() {
             <BehanceIcon />
           </a>
           <Button href="/cv.pdf" download variant="outline" compact className="ml-[12px]">
-            CV <Icon name="download" size={16} />
+            CV <Icon name="download" size={16} strokeWidth={2.5} />
           </Button>
         </div>
       </div>

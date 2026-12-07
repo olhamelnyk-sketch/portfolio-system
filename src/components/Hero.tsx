@@ -46,7 +46,7 @@ export function Hero() {
 
           <div className="flex flex-col gap-[20px] min-[641px]:flex-row">
             <Button href="#work" fullWidth className="min-[641px]:w-auto">
-              see work <Icon name="arrow-up-right" />
+              see work <Icon name="arrow-up-right" strokeWidth={2} />
             </Button>
             <Button
               href="/cv.pdf"
@@ -55,7 +55,7 @@ export function Hero() {
               fullWidth
               className="min-[641px]:w-auto"
             >
-              CV <Icon name="download" size={16} />
+              CV <Icon name="download" size={16} strokeWidth={2.5} />
             </Button>
           </div>
         </div>

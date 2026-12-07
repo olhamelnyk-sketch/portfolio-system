@@ -2,18 +2,21 @@ import { ArrowLink } from "./ArrowLink";
 import { Section } from "./Section";
 
 /**
- * About me (тизер на головній): лінійний портрет-маска (900 / 972, колір `text`,
+ * About me (тизер на головній): лінійний портрет-маска (колір `text`, по висоті тексту,
  * файл public/images/portrait-line.png уже віддзеркалений), лід, текст і «read more».
  */
 export function AboutTeaser() {
   return (
     <Section id="about" label="about me">
-      <div className="grid items-start gap-x-[79px] gap-y-32 min-[641px]:grid-cols-[235px_minmax(0,1fr)]">
-        <div
-          role="img"
-          aria-label="Line drawing portrait of Olha Melnyk"
-          className="aspect-[900/972] w-full max-w-[260px] bg-text [mask-image:url(/images/portrait-line.png)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-image:url(/images/portrait-line.png)] [-webkit-mask-position:center] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain] min-[641px]:aspect-auto min-[641px]:h-[298px] min-[641px]:max-w-none"
-        />
+      <div className="grid gap-x-[79px] gap-y-32 min-[641px]:grid-cols-[235px_minmax(0,1fr)]">
+        {/* Висоту ряду задає текст; портрет розтягується до неї (на мобільному — за пропорцією). */}
+        <div className="relative aspect-[900/972] w-full max-w-[260px] min-[641px]:aspect-auto min-[641px]:max-w-none">
+          <div
+            role="img"
+            aria-label="Line drawing portrait of Olha Melnyk"
+            className="absolute inset-0 bg-text [mask-image:url(/images/portrait-line.png)] [mask-position:left_top] [mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-image:url(/images/portrait-line.png)] [-webkit-mask-position:left_top] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain]"
+          />
+        </div>
 
         <div className="flex flex-col">
           <p className="max-w-[407px] font-display text-about-lead font-semibold leading-[1.4] tracking-tight text-text">

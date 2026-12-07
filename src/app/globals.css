@@ -98,7 +98,7 @@
   --fs-lead: clamp(16px, 1.6vw, 20px);
   --fs-button: clamp(16px, 1.4vw, 18px);
   --fs-about-lead: clamp(22px, 2.2vw, 28px);
-  --fs-email: clamp(20px, 2.5vw, 32px);
+  --fs-email: clamp(22px, 2.2vw, 28px);
   --fs-body: 18px; /* усі описи (Jura) */
 
   /* Пропорції картинок */
@@ -169,6 +169,11 @@
 }
 
 /* ---------- База ---------- */
+html {
+  /* якорі не ховаються під розумним хедером */
+  scroll-padding-top: var(--nav-height);
+}
+
 body {
   background: var(--bg);
   color: var(--text);

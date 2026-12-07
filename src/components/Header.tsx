@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SmartHeader } from "./SmartHeader";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
@@ -10,10 +11,11 @@ const links = [
 /**
  * Хедер: логотип «olha melnyk» у два рядки ліворуч, праворуч меню і перемикач теми.
  * Фон `header-bg`, висота `--nav-height`, лінії під ним немає.
+ * «Розумний»: ховається при прокрутці вниз, зʼявляється при прокрутці вгору (SmartHeader).
  */
 export function Header() {
   return (
-    <header className="bg-header-bg px-gutter">
+    <SmartHeader className="bg-header-bg px-gutter">
       <div className="mx-auto flex h-[var(--nav-height)] max-w-[1200px] items-center justify-between">
         <Link
           href="/"
@@ -31,7 +33,7 @@ export function Header() {
                 <li key={label}>
                   <Link
                     href={href}
-                    className="font-body text-button font-semibold leading-[1.4] text-text transition-colors hover:text-accent"
+                    className="font-body text-button font-normal leading-[1.4] text-text transition-colors hover:text-accent"
                   >
                     {label}
                   </Link>
@@ -42,6 +44,6 @@ export function Header() {
           <ThemeToggle />
         </div>
       </div>
-    </header>
+    </SmartHeader>
   );
 }
