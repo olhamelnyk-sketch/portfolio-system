@@ -25,7 +25,7 @@ export function Contact() {
         UX/UI{" "}
         <span className="font-accent font-normal text-accent">designer</span> roles.
       </h3>
-      <p className="mt-32 max-w-[728px] font-body text-body font-medium leading-[1.4] text-text">
+      <p className="mt-32 max-w-[728px] font-body text-body font-normal leading-[1.4] text-text">
         Interested in opportunities with product companies and digital agencies.
         Based in Tallinn, open to hybrid and remote roles
       </p>

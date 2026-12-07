@@ -1,5 +1,5 @@
 /**
- * Статус «open to work»: пігулка з рамкою `text` і зеленою крапкою 16px,
+ * Статус «open to work»: пігулка з рамкою `text` і зеленою крапкою 10px,
  * що пульсує. Крапка — фіксований статусний колір, не залежить від теми.
  */
 export function StatusBadge({
@@ -11,7 +11,7 @@ export function StatusBadge({
 }) {
   const classes = [
     "inline-flex items-center gap-4 rounded-control border border-text",
-    "px-12 py-[6px] font-body text-[15px] font-normal leading-[19px] text-text",
+    "px-12 py-[6px] font-body text-[16px] font-normal leading-[19px] text-text",
     className,
   ]
     .filter(Boolean)
@@ -19,7 +19,7 @@ export function StatusBadge({
 
   return (
     <span className={classes}>
-      <span className="relative inline-flex size-[16px]" aria-hidden="true">
+      <span className="relative inline-flex size-[10px]" aria-hidden="true">
         <span className="status-dot-ring absolute inset-0 rounded-full bg-status-ring" />
         <span className="relative size-full rounded-full bg-status-dot" />
       </span>

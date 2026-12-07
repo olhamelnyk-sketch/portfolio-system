@@ -38,7 +38,7 @@ export function Hero() {
             <p className="font-display text-title font-semibold leading-[1.4] tracking-tight text-text">
               Junior UX/UI Designer
             </p>
-            <p className="mt-8 font-body text-body font-medium leading-[1.5] text-text">
+            <p className="mt-8 font-body text-body font-normal leading-[1.5] text-text">
               My approach combines UX thinking, visual design and AI engineering to
               create clear, intuitive digital products.
             </p>
