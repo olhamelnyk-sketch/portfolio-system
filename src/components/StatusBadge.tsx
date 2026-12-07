@@ -10,7 +10,7 @@ export function StatusBadge({
   className?: string;
 }) {
   const classes = [
-    "inline-flex items-center gap-4 rounded-control border border-text",
+    "inline-flex items-center gap-4 rounded-control border border-status-border",
     "px-12 py-[6px] font-body text-[16px] font-normal leading-[19px] text-text",
     className,
   ]

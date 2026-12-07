@@ -7,6 +7,8 @@ type Common = {
   variant?: Variant;
   /** Нижча кнопка (40px замість 47px), напр. CV в блоці контактів. */
   compact?: boolean;
+  /** Тонка: рамка 1px і тонкий текст (блок Contact). */
+  thin?: boolean;
   /** Кнопка на всю ширину (на телефоні в hero). */
   fullWidth?: boolean;
   className?: string;
@@ -29,12 +31,13 @@ const variants: Record<Variant, string> = {
 
 const base =
   "inline-flex items-center justify-center rounded-card px-24 " +
-  "font-body text-button font-bold leading-[1.4] transition-colors cursor-pointer " +
+  "font-body text-button leading-[1.4] transition-colors cursor-pointer " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
 export function Button(props: ButtonProps) {
-  const { variant = "primary", compact, fullWidth, className, children, ...rest } = props;
-  const classes = [base, compact ? (variant === "outline" ? "min-h-[40px] py-[4px]" : "min-h-[40px] py-[6px]") : (variant === "outline" ? "min-h-[47px] py-[8px]" : "min-h-[47px] py-[10px]"), variants[variant], fullWidth && "w-full", className]
+  const { variant = "primary", compact, thin, fullWidth, className, children, ...rest } = props;
+  const outlineClass = thin ? variants.outline.replace("border-[1.5px]", "border") : variants.outline;
+  const classes = [base, thin ? "font-light" : "font-bold", compact ? (variant === "outline" ? "min-h-[40px] py-[4px]" : "min-h-[40px] py-[6px]") : (variant === "outline" ? "min-h-[47px] py-[8px]" : "min-h-[47px] py-[10px]"), variant === "outline" ? outlineClass : variants[variant], fullWidth && "w-full", className]
     .filter(Boolean)
     .join(" ");
 

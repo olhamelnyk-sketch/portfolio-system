@@ -27,8 +27,9 @@
   --footer-bg: #6f6a68;
   --footer-text: #ffffff;
   --danger: #c41e5a;
+  --status-border: #d8d8d8;
 
-  /* Фіксований статусний колір «open to work» (не залежить від теми) */
+  /* Фіксований статусний колір «open to work» (не залежить від теми): крапка й кільце */
   --status-dot: #388a3e;
   --status-ring: #97b99a;
 
@@ -52,6 +53,7 @@
     --footer-bg: #202125;
     --footer-text: #b5b2af;
     --danger: #ff6b9a;
+    --status-border: #3f4147;
     color-scheme: dark;
   }
 }
@@ -72,6 +74,7 @@
   --footer-bg: #202125;
   --footer-text: #b5b2af;
   --danger: #ff6b9a;
+  --status-border: #3f4147;
   color-scheme: dark;
 }
 
@@ -135,6 +138,7 @@
   --color-danger: var(--danger);
   --color-status-dot: var(--status-dot);
   --color-status-ring: var(--status-ring);
+  --color-status-border: var(--status-border);
   --color-transparent: transparent;
   --color-current: currentColor;
 
