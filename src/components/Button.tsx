@@ -29,7 +29,7 @@ const variants: Record<Variant, string> = {
 
 const base =
   "inline-flex items-center justify-center rounded-card px-24 " +
-  "font-body text-button font-semibold leading-[1.4] transition-colors cursor-pointer " +
+  "font-body text-button font-bold leading-[1.4] transition-colors cursor-pointer " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
 export function Button(props: ButtonProps) {
