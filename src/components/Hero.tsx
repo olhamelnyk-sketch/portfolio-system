@@ -30,7 +30,7 @@ export function Hero() {
           <BrainDrawing className="aspect-[332/284] w-[240px] shrink-0 text-text min-[641px]:w-[332px]" />
         </div>
 
-        <div className="mt-32 flex flex-col gap-32 min-[861px]:mt-[56px] min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
+        <div className="mt-32 flex flex-col gap-32 min-[861px]:mt-[80px] min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
           <div className="max-w-[646px]">
             <p className="font-display text-title font-medium leading-[1.4] tracking-tight text-text">
               Junior UX/UI Designer
