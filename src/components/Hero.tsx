@@ -32,10 +32,10 @@ export function Hero() {
 
         <div className="mt-32 flex flex-col gap-32 min-[861px]:mt-[56px] min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
           <div className="max-w-[646px]">
-            <p className="font-display text-title font-semibold leading-[1.4] tracking-tight text-text">
+            <p className="font-display text-title font-medium leading-[1.4] tracking-tight text-text">
               Junior UX/UI Designer
             </p>
-            <p className="mt-8 font-body text-body font-normal leading-[1.5] text-text">
+            <p className="mt-8 font-body text-body font-normal leading-[1.5] text-text-body">
               My approach combines UX thinking, visual design and AI engineering to
               create clear, intuitive digital products.
             </p>

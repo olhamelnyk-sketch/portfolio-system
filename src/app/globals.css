@@ -19,6 +19,7 @@
   --line: #cbcbcb;
   --text: #272a30;
   --text-muted: #545454;
+  --text-body: #4e5158;
   --accent: #c4471f;
   --on-accent: #ffffff;
   --btn-bg: #272a30;
@@ -45,6 +46,7 @@
     --line: #34363b;
     --text: #eceae7;
     --text-muted: #a9a7a4;
+    --text-body: #c6c3bf;
     --accent: #f0764d;
     --on-accent: #141517;
     --btn-bg: #eceae7;
@@ -66,6 +68,7 @@
   --line: #34363b;
   --text: #eceae7;
   --text-muted: #a9a7a4;
+  --text-body: #c6c3bf;
   --accent: #f0764d;
   --on-accent: #141517;
   --btn-bg: #eceae7;
@@ -97,7 +100,7 @@
   --fs-display: clamp(42px, 6.4vw, 92px);
   --fs-contact: clamp(34px, 4vw, 58px);
   --fs-section: clamp(22px, 2.5vw, 32px);
-  --fs-title: clamp(24px, 2.5vw, 32px);
+  --fs-title: clamp(26px, 2.78vw, 40px);
   --fs-lead: clamp(16px, 1.6vw, 20px);
   --fs-button: clamp(16px, 1.4vw, 18px);
   --fs-about-lead: clamp(22px, 2.2vw, 28px);
@@ -128,6 +131,7 @@
   --color-line: var(--line);
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
+  --color-text-body: var(--text-body);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-btn-bg: var(--btn-bg);

@@ -19,11 +19,11 @@ export function AboutTeaser() {
         </div>
 
         <div className="flex flex-col">
-          <p className="max-w-[407px] font-display text-about-lead font-semibold leading-[1.4] tracking-tight text-text">
-            I’m a Junior UX/UI Designer with a background in architecture.
+          <p className="max-w-[407px] font-display text-about-lead font-medium leading-[1.4] tracking-tight text-text">
+            I’m a Junior UX/UI Designer with a background in architecture
           </p>
           <div className="mt-16 flex flex-col items-start gap-24 min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
-            <p className="max-w-[572px] font-body text-body font-normal leading-[1.4] text-text">
+            <p className="max-w-[572px] font-body text-body font-normal leading-[1.4] text-text-body">
               My architectural background shaped the way I approach design — thinking
               in systems, understanding structure and paying attention to detail.
               <br />

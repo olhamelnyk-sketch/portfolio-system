@@ -11,6 +11,7 @@ const colors = [
   ["line", "bg-line"],
   ["text", "bg-text"],
   ["text-muted", "bg-text-muted"],
+  ["text-body", "bg-text-body"],
   ["accent", "bg-accent"],
   ["on-accent", "bg-on-accent"],
   ["btn-bg", "bg-btn-bg"],
