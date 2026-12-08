@@ -64,7 +64,7 @@
 | `--fs-about-lead` (лід About без крапки в кінці, назва роботи) | 28px → 22px | Inter 500 | 1,4 | −0,06em |
 | `--fs-body` (**усі описи**) | 18px | Jura 400, колір `text-body` | 1,4–1,5 | 0 |
 | `--fs-lead` (мета-рядок картки, UPPERCASE, accent) | 20px → 16px | Jura 400 | 1,2 | 0 |
-| `--fs-button` (кнопки, «see all», «read more», меню) | 18px → 16px | кнопки й стрілочні посилання Jura 700; меню Jura 400; тонка кнопка в Contact Jura 300 | 1,4 | 0 |
+| `--fs-button` (кнопки, «see all», меню) | 18px → 16px | кнопки й стрілочні посилання Jura 700; меню Jura 400; тонка кнопка в Contact Jura 300 | 1,4 | 0 |
 | `--fs-email` | 28px → 22px | Jura 400 | 1,4 | −0,06em |
 | Основний (місто, футер) | 16px | Jura 400 | 1,5 | 0 |
 | Статус «open to work» | 16px | Jura 400 | 19px | 0 |
@@ -121,7 +121,7 @@
 Усі компоненти лежать у `src/components`.
 
 - **Button**: варіанти `primary` (заповнена: `btn-bg`, висота від 47px, відступ 24px, наведення `accent` з `on-accent`) і `outline` (рамка `text` 1,5px, наведення змінює рамку й текст на `accent`, фон `accent` 10%). Властивості: `compact` (висота 40px), `thin` (рамка 1px і Jura 300, блок Contact), `fullWidth`, `href` (посилання) або кнопка. Текст Jura 700.
-- **ArrowLink**: «see all», «read more», іконка стрілки 20px (штрих 1,5), наведення `accent`.
+- **ArrowLink**: «see all», іконка стрілки 20px (штрих 1,5), наведення `accent`.
 - **Icon**: `moon`, `sun`, `download`, `copy`, `check`, `arrow-up-right`, малюються `currentColor`, тому йдуть за темою.
 - **StatusBadge**: пігулка 16px, рамка `status-border`, зелена крапка 10px, що пульсує (кільце ×2,2 за 2 с; вимикається при `prefers-reduced-motion`).
 - **ThemeToggle**: коло 42px (36px на мобільній), місяць у світлій і сонце в темній.

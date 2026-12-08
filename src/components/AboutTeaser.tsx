@@ -1,9 +1,8 @@
-import { ArrowLink } from "./ArrowLink";
 import { Section } from "./Section";
 
 /**
  * About me (тизер на головній): лінійний портрет-маска (колір `text`, по висоті тексту,
- * файл public/images/portrait-line.png уже віддзеркалений), лід, текст і «read more».
+ * файл public/images/portrait-line.png уже віддзеркалений), лід і текст.
  */
 export function AboutTeaser() {
   return (
@@ -22,16 +21,13 @@ export function AboutTeaser() {
           <p className="max-w-[407px] font-display text-about-lead font-medium leading-[1.4] tracking-tight text-text">
             I’m a Junior UX/UI Designer with a background in architecture
           </p>
-          <div className="mt-16 flex flex-col items-start gap-24 min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
-            <p className="max-w-[572px] font-body text-body font-normal leading-[1.4] text-text-body">
-              My architectural background shaped the way I approach design — thinking
-              in systems, understanding structure and paying attention to detail.
-              <br />
-              Today, I apply this perspective to creating clear, intuitive digital
-              products.
-            </p>
-            <ArrowLink href="/about" className="shrink-0">read more</ArrowLink>
-          </div>
+          <p className="mt-16 max-w-[572px] font-body text-body font-normal leading-[1.4] text-text-body">
+            My architectural background shaped the way I approach design — thinking
+            in systems, understanding structure and paying attention to detail.
+            <br />
+            Today, I apply this perspective to creating clear, intuitive digital
+            products.
+          </p>
         </div>
       </div>
     </Section>
