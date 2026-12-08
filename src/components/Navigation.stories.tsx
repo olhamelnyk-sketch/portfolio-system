@@ -1,7 +1,11 @@
+import type { ComponentProps } from 'react';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Navigation } from './Navigation';
+import { ThemeToggle } from './ThemeToggle';
 
-const meta = {
+type Args = ComponentProps<typeof Navigation> & { themeInMenu: boolean };
+
+const meta: Meta<Args> = {
   title: 'Components/Navigation',
   component: Navigation,
   tags: ['autodocs'],
@@ -9,11 +13,12 @@ const meta = {
     docs: {
       description: {
         component: `
-**Що це.** Меню сайту: «work», «about», «contact». Пункти завжди стоять у рядок.
+**Що це.** Меню сайту: «work», «about», «contact». Від 370px пункти стоять у рядок, на вужчому екрані меню згортається в бургер.
 
 **Параметри.**
-- \`items\`: пункти \`{ label, href }\`. За замовчуванням три пункти сайту.
+- \`items\`: пункти \`{ label, href }\`. За замовчуванням три пункти сайту. Адреса виду \`/#секція\` плавно скролить до секції головної.
 - \`active\`: \`label\` активного пункту; він отримує \`aria-current="page"\`.
+- \`menuExtra\`: додатковий вміст у бургер-меню під пунктами (на сайті там перемикач теми).
 - \`className\`.
 
 **Варіанти й стани.**
@@ -21,11 +26,12 @@ const meta = {
 - Hover: текст \`accent\`.
 - Focus: контур \`accent\` з відступом (видно при Tab).
 - Активний пункт: текст \`accent\` і підкреслення.
-- Усі екрани: пункти завжди в рядок, без згортання. Проміжок між ними: 16px, від 381px — 24px, від 641px — 32px.
+- Від 370px: пункти в рядок. Проміжок між ними 16px, від 381px 24px, від 641px 36px, від 1024px 40px.
+- Вужче 370px: бургер-кнопка без рамки (три лінії, при відкритті хрестик) з \`aria-expanded\` і \`aria-label\`. Відкрите меню лежить поверх контенту (не зсуває сторінку), фон \`header-bg\`, рамка \`line\`. Закривається клавішею Escape (фокус повертається на кнопку), кліком поза меню або вибором пункту.
 
-**Токени.** \`text\`, \`accent\`, \`font-body\`, \`text-button\`.
+**Токени.** \`text\`, \`accent\`, \`line\`, \`header-bg\`, \`font-body\`, \`text-button\`, \`rounded-card\`.
 
-**Коли використовувати.** Для головного меню сайту в шапці. Для посилання зі стрілкою в тексті бери \`ArrowLink\`, для дії — \`Button\`. Більше чотирьох-п'яти пунктів у рядок на телефоні не вміщається.
+**Коли використовувати.** Для головного меню сайту в шапці. Для посилання зі стрілкою в тексті бери \`ArrowLink\`, для дії — \`Button\`. Більше чотирьох-п'яти пунктів у рядок не вміщається.
 
 **Як брати в код.**
 \`\`\`tsx
@@ -34,6 +40,7 @@ import { Navigation } from "@/components/Navigation";
 <Navigation active="about" />
 <Navigation items={[{ label: "work", href: "/work" }]} />
 \`\`\`
+Вужчий екран перевіряйте через Viewport у тулбарі Storybook.
 `,
       },
     },
@@ -41,8 +48,10 @@ import { Navigation } from "@/components/Navigation";
   argTypes: {
     active: { control: 'select', options: ['', 'work', 'about', 'contact'], description: 'Активний пункт' },
     items: { table: { disable: true } },
+    menuExtra: { table: { disable: true } },
+    themeInMenu: { control: 'boolean', description: 'Перемикач теми всередині бургер-меню' },
   },
-  args: { active: 'about' },
+  args: { active: 'about', themeInMenu: true },
   decorators: [
     (Story) => (
       <div className="flex justify-end bg-header-bg p-4">
@@ -50,9 +59,19 @@ import { Navigation } from "@/components/Navigation";
       </div>
     ),
   ],
-} satisfies Meta<typeof Navigation>;
+  render: ({ themeInMenu, ...args }) => (
+    <Navigation
+      {...args}
+      menuExtra={
+        themeInMenu ? (
+          <ThemeToggle className="border-transparent! hover:border-transparent!" />
+        ) : undefined
+      }
+    />
+  ),
+};
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<Args>;
 
 export const Playground: Story = {};

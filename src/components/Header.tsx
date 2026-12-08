@@ -1,11 +1,7 @@
 import Link from "next/link";
-import { SectionNavLink } from "./SectionNavLink";
+import { Navigation } from "./Navigation";
 import { SmartHeader } from "./SmartHeader";
 import { ThemeToggle } from "./ThemeToggle";
-
-/** work — окрема сторінка (буде пізніше); about і contact — плавний скрол до секцій головної. */
-const linkClass =
-  "font-body text-button font-normal leading-text text-text transition-colors hover:text-accent";
 
 /**
  * Хедер: логотип «olha melnyk» у два рядки ліворуч, праворуч меню і перемикач теми.
@@ -26,26 +22,15 @@ export function Header() {
         </Link>
 
         <div className="flex items-center gap-[16px] min-[381px]:gap-[24px] lg:gap-[40px]">
-          <nav aria-label="Основна навігація">
-            <ul className="flex items-center gap-[16px] min-[381px]:gap-[24px] min-[641px]:gap-[36px] lg:gap-[40px]">
-              <li>
-                <Link href="/work" className={linkClass}>
-                  work
-                </Link>
-              </li>
-              <li>
-                <SectionNavLink section="about" className={linkClass}>
-                  about
-                </SectionNavLink>
-              </li>
-              <li>
-                <SectionNavLink section="contact" className={linkClass}>
-                  contact
-                </SectionNavLink>
-              </li>
-            </ul>
-          </nav>
-          <ThemeToggle />
+          <Navigation
+            menuExtra={
+              <ThemeToggle className="border-transparent! hover:border-transparent!" />
+            }
+          />
+          {/* Вужче 370px перемикач теми лежить усередині бургер-меню */}
+          <div className="hidden min-[370px]:flex">
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </SmartHeader>

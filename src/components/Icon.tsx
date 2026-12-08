@@ -16,6 +16,8 @@ const paths = {
     </>
   ),
   check: <path d="M4 10.5l4 4 8-9" />,
+  menu: <path d="M3 5.5h14M3 10h14M3 14.5h14" />,
+  close: <path d="M5 5l10 10M15 5 5 15" />,
   error: (
     <>
       <circle cx="10" cy="10" r="7.5" />
