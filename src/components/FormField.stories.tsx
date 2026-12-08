@@ -21,7 +21,7 @@ const meta: Meta<Args> = {
 - \`defaultValue\` / \`value\`, \`placeholder\`, \`type\`, \`name\`, \`id\` та решта атрибутів \`<input>\`.
 
 **Варіанти й стани.**
-- Default: межа \`text-body\`, фон \`surface\`, кути \`rounded-control\`.
+- Default: межа \`text-body\`, фон \`surface\`, кути \`rounded-card\` (прямі).
 - Hover: межа стає \`text\`.
 - Focus: контур \`accent\` з відступом від поля (видно при Tab і кліку).
 - Заповнене: текст \`text\`. У Controls змініть \`defaultValue\`.
@@ -29,7 +29,7 @@ const meta: Meta<Args> = {
 - Disabled: напівпрозоре, \`cursor-not-allowed\`, без наведення.
 - Підпис: \`font-body\`, \`text-small\`, жирність 700, колір \`text\`, відступ до поля 8px.
 
-**Токени.** \`surface\`, \`text\`, \`text-body\`, \`danger\`, \`accent\`, \`font-body\`, \`text-body\`, \`text-small\`, \`rounded-control\`.
+**Токени.** \`surface\`, \`text\`, \`text-body\`, \`danger\`, \`accent\`, \`font-body\`, \`text-body\`, \`text-small\`, \`rounded-card\`.
 
 **Коли використовувати.** Для будь-якого короткого текстового введення з підписом. Підпис не замінюй placeholder-ом. Помилку пиши так, щоб було зрозуміло, що виправити («Введіть пошту у форматі name@mail.com»). Для багаторядкового тексту це поле не підходить.
 

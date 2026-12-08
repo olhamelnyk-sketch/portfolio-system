@@ -30,7 +30,7 @@ export function FormField({ label, error, className, id, disabled, ...input }: F
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={[
-          "w-full rounded-control border bg-surface px-6 py-3 font-body text-body leading-text text-text",
+          "w-full rounded-card border bg-surface px-6 py-3 font-body text-body leading-text text-text",
           "transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
           "disabled:cursor-not-allowed disabled:opacity-50",
           error ? "border-danger" : "border-text-body hover:border-text",
