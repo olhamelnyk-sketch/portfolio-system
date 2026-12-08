@@ -68,11 +68,11 @@ export function Button(props: ButtonProps) {
   return (
     <>
       <button
-        type={type}
+        type={disabled ? "button" : type}
         className={classes}
         aria-disabled={disabled || undefined}
         aria-describedby={disabled && disabledReason ? reasonId : undefined}
-        onClick={disabled ? (e) => e.preventDefault() : onClick}
+        onClick={disabled ? undefined : onClick}
         {...button}
       >
         {children}
