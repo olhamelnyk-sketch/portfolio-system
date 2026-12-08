@@ -125,7 +125,7 @@
 
 Усі компоненти лежать у `src/components`.
 
-- **Button**: варіанти `primary` (заповнена: `btn-bg`, висота від 47px, бічний відступ 24px, від 861px 32px, наведення `accent` з `on-accent`) і `outline` (рамка `text` 1,5px, наведення змінює рамку й текст на `accent`, фон `accent` 10%). Властивості: `compact` (висота 40px), `thin` (рамка 1px і Jura 300, блок Contact), `fullWidth`, `href` (посилання) або кнопка. Текст Jura 700, без переносу (`whitespace-nowrap`).
+- **Button**: варіанти `primary` (заповнена: `btn-bg`, висота від 47px, бічний відступ 24px, від 861px 32px, наведення `accent` з `on-accent`) і `outline` (рамка `text` 1,5px, наведення змінює рамку й текст на `accent`, фон `accent` 10%). Властивості: `compact` (висота 40px), `thin` (рамка 1px і Jura 300, блок Contact), `fullWidth`, `href` (посилання) або кнопка. Текст Jura 700, без переносу (`whitespace-nowrap`). Кнопка без `href` має `disabled` (через `aria-disabled`, лишається у фокусі, без наведення, клік блокується) і `disabledReason` (пояснення під нею, зв'язане через `aria-describedby`). Контур фокусу з клавіатури: `accent`, відступ 16px. Історія й docs у Storybook: Components/Button.
 - **ArrowLink**: «view all projects» (стоїть під картками робіт, по правому краю на всіх екранах), іконка стрілки 20px (штрих 1,5), наведення `accent`.
 - **Icon**: `moon`, `sun`, `download`, `copy`, `check`, `arrow-up-right`, малюються `currentColor`, тому йдуть за темою.
 - **StatusBadge**: пігулка 16px, рамка `status-border`, зелена крапка 10px, що пульсує (кільце ×2,2 за 2 с; вимикається при `prefers-reduced-motion`).
