@@ -5,7 +5,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 /** work — окрема сторінка (буде пізніше); about і contact — плавний скрол до секцій головної. */
 const linkClass =
-  "font-body text-button font-normal leading-[1.4] text-text transition-colors hover:text-accent";
+  "font-body text-button font-normal leading-text text-text transition-colors hover:text-accent";
 
 /**
  * Хедер: логотип «olha melnyk» у два рядки ліворуч, праворуч меню і перемикач теми.

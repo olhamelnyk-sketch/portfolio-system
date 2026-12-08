@@ -26,12 +26,12 @@ const variants: Record<Variant, string> = {
   primary:
     "gap-8 bg-btn-bg text-btn-text hover:bg-accent hover:text-on-accent",
   outline:
-    "gap-[2px] border-[1.5px] border-text bg-transparent text-text transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent",
+    "gap-[2px] border-[1.5px] border-text bg-transparent text-text transition-colors hover:border-accent hover:bg-accent-tint hover:text-accent",
 };
 
 const base =
   "inline-flex items-center justify-center rounded-card px-24 min-[861px]:px-32 " +
-  "font-body text-button leading-[1.4] transition-colors cursor-pointer " +
+  "font-body text-button leading-text transition-colors cursor-pointer " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
 export function Button(props: ButtonProps) {

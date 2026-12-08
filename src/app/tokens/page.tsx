@@ -10,7 +10,6 @@ const colors = [
   ["header-bg", "bg-header-bg"],
   ["line", "bg-line"],
   ["text", "bg-text"],
-  ["text-muted", "bg-text-muted"],
   ["text-body", "bg-text-body"],
   ["accent", "bg-accent"],
   ["on-accent", "bg-on-accent"],
@@ -37,7 +36,7 @@ export default function Tokens() {
         <p className="mt-24 font-display text-title font-semibold tracking-tight">
           Inter — заголовки
         </p>
-        <p className="mt-8 font-body text-lead font-medium text-text-muted">
+        <p className="mt-8 font-body text-lead font-medium text-text-body">
           Jura — основний текст, меню, кнопки.
         </p>
         <p className="mt-8 font-logo text-[26px] tracking-[-0.1em]">

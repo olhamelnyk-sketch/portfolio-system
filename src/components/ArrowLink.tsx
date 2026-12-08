@@ -10,7 +10,7 @@ type ArrowLinkProps = Omit<ComponentPropsWithoutRef<typeof Link>, "children"> & 
 export function ArrowLink({ children, className, ...props }: ArrowLinkProps) {
   const classes = [
     "inline-flex items-center gap-[4px] font-body text-button font-bold",
-    "leading-[1.4] text-text transition-colors hover:text-accent",
+    "leading-text text-text transition-colors hover:text-accent",
     className,
   ]
     .filter(Boolean)

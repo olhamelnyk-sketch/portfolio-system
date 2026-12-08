@@ -11,7 +11,7 @@ export function AboutTeaser() {
     <Section id="about" label="about me">
       {/* Телефон: портрет, текст, кнопка CV на всю ширину. Від 641px: портрет і CV в лівій колонці, текст праворуч. */}
       <div className="grid gap-x-[80px] gap-y-32 min-[641px]:grid-cols-[235px_minmax(0,1fr)] min-[641px]:grid-rows-[auto_1fr] min-[641px]:gap-y-16">
-        <div className="relative aspect-[900/972] w-full max-w-[260px] min-[641px]:col-start-1 min-[641px]:row-start-1 min-[641px]:max-w-none">
+        <div className="relative aspect-portrait w-full max-w-[260px] min-[641px]:col-start-1 min-[641px]:row-start-1 min-[641px]:max-w-none">
           <div
             role="img"
             aria-label="Line drawing portrait of Olha Melnyk"
@@ -20,10 +20,10 @@ export function AboutTeaser() {
         </div>
 
         <div className="flex flex-col min-[641px]:col-start-2 min-[641px]:row-span-2 min-[641px]:row-start-1">
-          <p className="max-w-[407px] font-display text-about-lead font-medium leading-[1.4] tracking-tight text-text">
+          <p className="max-w-[407px] font-display text-about-lead font-medium leading-text tracking-tight text-text">
             I’m a Junior UX/UI Designer with a background in architecture
           </p>
-          <p className="mt-16 max-w-[572px] font-body text-body font-normal leading-[1.4] text-text-body">
+          <p className="mt-16 max-w-[572px] font-body text-body font-normal leading-text text-text-body">
             My architectural background shaped the way I approach design — thinking
             in systems, understanding structure and paying attention to detail.
             <br />

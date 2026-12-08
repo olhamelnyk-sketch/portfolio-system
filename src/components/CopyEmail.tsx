@@ -25,7 +25,7 @@ export function CopyEmail({ email }: { email: string }) {
     <div className="flex items-center gap-24">
       <a
         href={`mailto:${email}`}
-        className="font-body text-email font-normal leading-[1.4] tracking-tight text-text underline decoration-1 underline-offset-4 transition-colors hover:text-accent"
+        className="font-body text-email font-normal leading-text tracking-tight text-text underline decoration-1 underline-offset-4 transition-colors hover:text-accent"
       >
         {email}
       </a>
@@ -33,7 +33,7 @@ export function CopyEmail({ email }: { email: string }) {
         type="button"
         onClick={copy}
         aria-label="Copy email address"
-        className="inline-flex h-[40px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-card border border-text text-text transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
+        className="inline-flex h-[40px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-card border border-text text-text transition-colors hover:border-accent hover:bg-accent-tint hover:text-accent"
       >
         <Icon name={copied ? "check" : "copy"} size={16} strokeWidth={1.25} />
       </button>

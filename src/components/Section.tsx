@@ -44,13 +44,13 @@ export function Section({ label, id, action, divider = true, className, contentC
         <div className="flex items-center justify-between gap-24">
           <h2
             id={labelId}
-            className="font-body text-section font-light uppercase leading-[1.2] text-accent"
+            className="font-body text-section font-light uppercase leading-label text-accent"
           >
             {label}
           </h2>
           {action}
         </div>
-        <div className={contentClassName ?? "mt-32 min-[641px]:mt-[64px]"}>{children}</div>
+        <div className={contentClassName ?? "mt-32 min-[641px]:mt-64"}>{children}</div>
       </div>
     </section>
   );

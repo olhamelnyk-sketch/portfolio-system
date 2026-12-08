@@ -18,9 +18,8 @@
   --header-bg: #fefefe;
   --line: #cbcbcb;
   --text: #272a30;
-  --text-muted: #545454;
   --text-body: #4e5158;
-  --accent: #c4471f;
+  --accent: #b9401a;
   --on-accent: #ffffff;
   --btn-bg: #272a30;
   --btn-text: #ffffff;
@@ -45,7 +44,6 @@
     --header-bg: #1b1c1f;
     --line: #34363b;
     --text: #eceae7;
-    --text-muted: #a9a7a4;
     --text-body: #c6c3bf;
     --accent: #f0764d;
     --on-accent: #141517;
@@ -67,7 +65,6 @@
   --header-bg: #1b1c1f;
   --line: #34363b;
   --text: #eceae7;
-  --text-muted: #a9a7a4;
   --text-body: #c6c3bf;
   --accent: #f0764d;
   --on-accent: #141517;
@@ -90,6 +87,8 @@
   --space-24: 24px;
   --space-32: 32px;
   --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
 
   /* Адаптивні відступи й розміри колонки */
   --section-pad: clamp(56px, 7vw, 100px);
@@ -107,6 +106,16 @@
   --fs-about-lead: clamp(22px, 2.2vw, 28px);
   --fs-email: clamp(22px, 2.2vw, 28px);
   --fs-body: 18px; /* усі описи (Jura) */
+  --fs-small: 16px; /* дрібні підписи: місто, статус, футер */
+
+  /* Висоти рядка */
+  --lh-heading: 1.1; /* великі заголовки */
+  --lh-label: 1.2; /* мітки, мета-рядки, футер */
+  --lh-text: 1.4; /* описи, кнопки, середні заголовки */
+  --lh-loose: 1.5; /* дрібні підписи й база */
+
+  /* Акцентний відтінок: фон плашки ролі й наведення на кнопку з рамкою (акцент 12% на прозорому) */
+  --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
 
   /* Пропорції картинок */
   --ratio-cover: 562 / 340;
@@ -131,9 +140,9 @@
   --color-header-bg: var(--header-bg);
   --color-line: var(--line);
   --color-text: var(--text);
-  --color-text-muted: var(--text-muted);
   --color-text-body: var(--text-body);
   --color-accent: var(--accent);
+  --color-accent-tint: var(--accent-tint);
   --color-on-accent: var(--on-accent);
   --color-btn-bg: var(--btn-bg);
   --color-btn-text: var(--btn-text);
@@ -161,6 +170,16 @@
   --text-email: var(--fs-email);
   --text-about-lead: var(--fs-about-lead);
   --text-body: var(--fs-body);
+  --text-small: var(--fs-small);
+
+  --leading-heading: var(--lh-heading);
+  --leading-label: var(--lh-label);
+  --leading-text: var(--lh-text);
+  --leading-loose: var(--lh-loose);
+
+  --aspect-cover: var(--ratio-cover);
+  --aspect-portrait: var(--ratio-portrait);
+  --aspect-brain: var(--ratio-brain);
 
   --spacing-8: var(--space-8);
   --spacing-12: var(--space-12);
@@ -168,6 +187,8 @@
   --spacing-24: var(--space-24);
   --spacing-32: var(--space-32);
   --spacing-48: var(--space-48);
+  --spacing-64: var(--space-64);
+  --spacing-80: var(--space-80);
   --spacing-section: var(--section-pad);
   --spacing-gutter: var(--gutter);
 
