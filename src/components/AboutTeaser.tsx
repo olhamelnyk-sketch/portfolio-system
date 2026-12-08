@@ -11,11 +11,13 @@ export function AboutTeaser() {
     <Section id="about" label="about me">
       {/* Телефон: портрет, текст, кнопка CV на всю ширину. Від 641px: портрет і CV в лівій колонці, текст праворуч. */}
       <div className="grid gap-x-[80px] gap-y-8 min-[641px]:grid-cols-[235px_minmax(0,1fr)] min-[641px]:grid-rows-[auto_1fr] min-[641px]:gap-y-4">
-        <div className="relative aspect-portrait w-full max-w-[260px] min-[641px]:col-start-1 min-[641px]:row-start-1 min-[641px]:max-w-none">
+        <div className="relative aspect-portrait w-full min-[641px]:col-start-1 min-[641px]:row-start-1">
+          {/* Поки фото немає: сіра заглушка `placeholder`, як в обкладинок робіт. Коли з'явиться
+              public/images/portrait-line.png, тут знову малюється лінійний портрет (маска bg-text). */}
           <div
             role="img"
-            aria-label="Line drawing portrait of Olha Melnyk"
-            className="absolute inset-0 bg-text [mask-image:url(/images/portrait-line.png)] [mask-position:left_top] [mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-image:url(/images/portrait-line.png)] [-webkit-mask-position:left_top] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain]"
+            aria-label="Portrait of Olha Melnyk (placeholder)"
+            className="absolute inset-0 bg-placeholder"
           />
         </div>
 
