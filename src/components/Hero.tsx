@@ -33,8 +33,8 @@ export function Hero() {
         <div className="mt-32 flex flex-col gap-32 min-[861px]:mt-[80px] min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
           <div className="max-w-[646px]">
             <p className="font-display text-title font-medium leading-[1.4] tracking-tight text-text">
-              {/* Тиха плашка: акцент 8%; на десктопі край плашки на лінії сітки, на мобілці текст на лінії сітки, а плашка виступає на 8px. */}
-              <span className="-ml-8 inline-block bg-accent/8 px-8 min-[641px]:ml-0">Junior UX/UI Designer</span>
+              {/* Тиха плашка: акцент 8%; край плашки на лінії сітки, відступ тексту 8px. */}
+              <span className="inline-block bg-accent/8 px-8">Junior UX/UI Designer</span>
             </p>
             <p className="mt-8 font-body text-body font-normal leading-[1.5] text-text-body">
               My approach combines UX thinking, visual design{" "}
@@ -44,7 +44,7 @@ export function Hero() {
           </div>
 
           <div className="flex flex-col gap-[20px] min-[641px]:flex-row">
-            <Button href="#work" fullWidth className="min-[641px]:w-auto">
+            <Button href="#work" fullWidth className="max-[640px]:dark:bg-accent max-[640px]:dark:text-on-accent min-[641px]:w-auto">
               see work <Icon name="arrow-up-right" />
             </Button>
             <Button

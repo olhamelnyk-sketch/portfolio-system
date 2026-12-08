@@ -42,7 +42,7 @@ export function Contact() {
             <a href={BEHANCE_URL} target="_blank" rel="noopener" aria-label="Behance" className={social}>
               <BehanceIcon />
             </a>
-            <Button href="/cv.pdf" download variant="outline" compact thin className="ml-auto min-[861px]:ml-0">
+            <Button href="/cv.pdf" download variant="outline" compact thin className="max-[860px]:hidden">
               CV <Icon name="download" size={16} strokeWidth={1.25} />
             </Button>
           </div>
