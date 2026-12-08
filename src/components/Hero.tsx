@@ -48,13 +48,12 @@ export function Hero() {
               see work <Icon name="arrow-up-right" />
             </Button>
             <Button
-              href="/cv.pdf"
-              download
+              href="#contact"
               variant="outline"
               fullWidth
               className="min-[641px]:w-auto"
             >
-              CV <Icon name="download" size={16} strokeWidth={1.875} />
+              contact me
             </Button>
           </div>
         </div>

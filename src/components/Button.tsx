@@ -5,7 +5,7 @@ type Variant = "primary" | "outline";
 
 type Common = {
   variant?: Variant;
-  /** Нижча кнопка (40px замість 47px), напр. CV в блоці контактів. */
+  /** Нижча кнопка (40px замість 47px), напр. тонкі кнопки. */
   compact?: boolean;
   /** Тонка: рамка 1px і тонкий текст (блок Contact). */
   thin?: boolean;

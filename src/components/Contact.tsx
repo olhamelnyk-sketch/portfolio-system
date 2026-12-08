@@ -1,6 +1,4 @@
-import { Button } from "./Button";
 import { CopyEmail } from "./CopyEmail";
-import { Icon } from "./Icon";
 import { Section } from "./Section";
 import { BehanceIcon, LinkedInIcon } from "./SocialIcons";
 
@@ -31,7 +29,7 @@ export function Contact() {
       </p>
 
       <div className="mt-32 flex flex-col gap-24 min-[861px]:mt-16 min-[861px]:min-h-[110px] min-[861px]:max-w-[839px] min-[861px]:flex-row min-[861px]:items-center min-[861px]:justify-between">
-        {/* Мобільна: колонка шириною пошти, «CV» притиснута до правого краю кнопки копіювання. */}
+        {/* Мобільна: колонка шириною пошти. */}
         <div className="flex w-fit flex-col gap-24 min-[861px]:contents">
           <CopyEmail email={EMAIL} />
 
@@ -42,9 +40,6 @@ export function Contact() {
             <a href={BEHANCE_URL} target="_blank" rel="noopener" aria-label="Behance" className={social}>
               <BehanceIcon />
             </a>
-            <Button href="/cv.pdf" download variant="outline" compact thin className="max-[860px]:hidden">
-              CV <Icon name="download" size={16} strokeWidth={1.25} />
-            </Button>
           </div>
         </div>
       </div>
