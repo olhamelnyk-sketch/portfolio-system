@@ -29,14 +29,27 @@ export function CopyEmail({ email }: { email: string }) {
       >
         {email}
       </a>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label="Copy email address"
-        className="inline-flex h-[40px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-card border border-text text-text transition-colors hover:border-accent hover:bg-accent-tint hover:text-accent"
-      >
-        <Icon name={copied ? "check" : "copy"} size={16} strokeWidth={1.25} />
-      </button>
+      <span className="group relative inline-flex shrink-0">
+        <button
+          type="button"
+          onClick={copy}
+          aria-label="Copy email address"
+          className="inline-flex h-[40px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-card border border-text text-text transition-colors hover:border-accent hover:bg-accent-tint hover:text-accent"
+        >
+          <Icon name={copied ? "check" : "copy"} size={16} strokeWidth={1.25} />
+        </button>
+        {/* Підказка над кнопкою: при наведенні й фокусі, після копіювання лишається 2 с */}
+        <span
+          aria-hidden="true"
+          className={[
+            "pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap bg-text px-3 py-2",
+            "font-body text-small leading-label text-bg transition-opacity",
+            copied ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
+          ].join(" ")}
+        >
+          {copied ? "copied" : "copy"}
+        </span>
+      </span>
       <span className="sr-only" role="status">
         {copied ? "Email address copied" : ""}
       </span>
