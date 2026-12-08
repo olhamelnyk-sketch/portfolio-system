@@ -1,35 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, Jura, Instrument_Serif, Major_Mono_Display } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { inter, instrumentSerif, jura, majorMono } from "./fonts";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "cyrillic"],
-  display: "swap",
-});
-
-const jura = Jura({
-  variable: "--font-jura",
-  subsets: ["latin", "cyrillic"],
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-  display: "swap",
-});
-
-const majorMono = Major_Mono_Display({
-  variable: "--font-major-mono",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
 
 // Виконується до малювання сторінки: ставить data-theme зі збереженого
 // вибору (localStorage "theme") або з системної теми — щоб не було миготіння.

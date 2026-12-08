@@ -22,7 +22,7 @@ export function CopyEmail({ email }: { email: string }) {
   }
 
   return (
-    <div className="flex items-center gap-24">
+    <div className="flex items-center gap-6">
       <a
         href={`mailto:${email}`}
         className="font-body text-email font-normal leading-text tracking-tight text-text underline decoration-1 underline-offset-4 transition-colors hover:text-accent"

@@ -80,20 +80,9 @@
 
 /* ---------- Не залежать від теми: розміри, відступи, радіуси ---------- */
 :root {
-  /* Відступи (кроки) */
-  --space-8: 8px;
-  --space-12: 12px;
-  --space-16: 16px;
-  --space-24: 24px;
-  --space-32: 32px;
-  --space-48: 48px;
-  --space-64: 64px;
-  --space-80: 80px;
-
   /* Адаптивні відступи й розміри колонки */
   --section-pad: clamp(56px, 7vw, 100px);
   --gutter: clamp(20px, 8.34vw, 120px);
-  --container: 1200px;
   --nav-height: 72px;
 
   /* Типографіка: плавні розміри (десктоп → мінімум) */
@@ -134,7 +123,7 @@
 
 /* ---------- Відкриття токенів для Tailwind (bg-surface, text-accent, ...) ---------- */
 @theme inline {
-  --color-*: initial;
+  --color-*: initial; /* стандартну палітру Tailwind скинуто, лишаються тільки ролі нижче */
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-header-bg: var(--header-bg);
@@ -161,16 +150,32 @@
   --font-accent: var(--font-instrument-serif), Georgia, serif;
   --font-logo: var(--font-major-mono), ui-monospace, monospace;
 
+  --text-*: initial; /* стандартні розміри скинуто; нижче розмір + висота рядка + трекінг */
   --text-display: var(--fs-display);
+  --text-display--line-height: var(--lh-heading);
+  --text-display--letter-spacing: var(--tracking-tight);
   --text-contact: var(--fs-contact);
+  --text-contact--line-height: 1.3;
+  --text-contact--letter-spacing: var(--tracking-tight);
   --text-section: var(--fs-section);
+  --text-section--line-height: var(--lh-label);
   --text-title: var(--fs-title);
+  --text-title--line-height: var(--lh-text);
+  --text-title--letter-spacing: var(--tracking-tight);
   --text-lead: var(--fs-lead);
+  --text-lead--line-height: var(--lh-label);
   --text-button: var(--fs-button);
+  --text-button--line-height: var(--lh-text);
   --text-email: var(--fs-email);
+  --text-email--line-height: var(--lh-text);
+  --text-email--letter-spacing: var(--tracking-tight);
   --text-about-lead: var(--fs-about-lead);
+  --text-about-lead--line-height: var(--lh-text);
+  --text-about-lead--letter-spacing: var(--tracking-tight);
   --text-body: var(--fs-body);
+  --text-body--line-height: var(--lh-text);
   --text-small: var(--fs-small);
+  --text-small--line-height: var(--lh-loose);
 
   --leading-heading: var(--lh-heading);
   --leading-label: var(--lh-label);
@@ -181,18 +186,15 @@
   --aspect-portrait: var(--ratio-portrait);
   --aspect-brain: var(--ratio-brain);
 
-  --spacing-8: var(--space-8);
-  --spacing-12: var(--space-12);
-  --spacing-16: var(--space-16);
-  --spacing-24: var(--space-24);
-  --spacing-32: var(--space-32);
-  --spacing-48: var(--space-48);
-  --spacing-64: var(--space-64);
-  --spacing-80: var(--space-80);
-  --spacing-section: var(--section-pad);
-  --spacing-gutter: var(--gutter);
+  /* Відступи беремо зі стандартної шкали Tailwind (крок 4px): 2 = 8px, 3 = 12px, 4 = 16px, 6 = 24px, 8 = 32px, 12 = 48px, 16 = 64px, 20 = 80px (p-4, mt-6, gap-8). Власні --spacing-* лише для сторінок: */
+  --spacing-section: var(--section-pad); /* лише для сторінок, не для компонентів */
+  --spacing-gutter: var(--gutter); /* лише для сторінок, не для компонентів */
+
+  /* Ширина колонки сторінки (max-w-page); лише для сторінок, не для компонентів */
+  --container-page: 1200px;
 
   /* Радіуси: control — пігулка (перемикач, статус), card — прямі кути */
+  --radius-*: initial; /* стандартні радіуси скинуто */
   --radius-control: 100px;
   --radius-card: 0px;
 

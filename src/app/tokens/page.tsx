@@ -26,51 +26,51 @@ export const metadata = { title: "Design tokens" };
 export default function Tokens() {
   return (
     <main className="flex-1">
-      <div className="mx-auto max-w-[1200px] px-gutter py-section">
+      <div className="mx-auto max-w-page px-gutter py-section">
         <p className="font-body text-section font-semibold uppercase text-accent">
           design tokens
         </p>
-        <h1 className="mt-16 font-display text-display font-bold leading-[1.185] tracking-tight">
+        <h1 className="mt-4 font-display text-display font-bold leading-[1.185] tracking-tight">
           Make it <em className="font-accent font-normal text-accent">clear</em>
         </h1>
-        <p className="mt-24 font-display text-title font-semibold tracking-tight">
+        <p className="mt-6 font-display text-title font-semibold tracking-tight">
           Inter — заголовки
         </p>
-        <p className="mt-8 font-body text-lead font-medium text-text-body">
+        <p className="mt-2 font-body text-lead font-medium text-text-body">
           Jura — основний текст, меню, кнопки.
         </p>
-        <p className="mt-8 font-logo text-[26px] tracking-[-0.1em]">
+        <p className="mt-2 font-logo text-[26px] tracking-[-0.1em]">
           olha melnyk
         </p>
 
-        <div className="mt-32 flex flex-wrap gap-[20px]">
+        <div className="mt-8 flex flex-wrap gap-[20px]">
           <Button>View work</Button>
           <Button variant="outline">Download CV</Button>
           <Button href="#contact">As link</Button>
           <Button disabled>Disabled</Button>
         </div>
 
-        <div className="mt-24 flex gap-[36px]">
+        <div className="mt-6 flex gap-[36px]">
           <ArrowLink href="#work">view all projects</ArrowLink>
           <ArrowLink href="#about">read more</ArrowLink>
         </div>
 
-        <div className="mt-24 flex items-center gap-24">
+        <div className="mt-6 flex items-center gap-6">
             <StatusBadge />
         </div>
 
-        <ul className="mt-32 grid grid-cols-2 gap-16 sm:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {colors.map(([name, cls]) => (
             <li key={name} className="text-[14px]">
               <div className={`h-[64px] border border-text/30 ${cls}`} />
-              <span className="mt-8 block">{name}</span>
+              <span className="mt-2 block">{name}</span>
             </li>
           ))}
         </ul>
       </div>
 
       <Section id="work" label="selected work">
-        <div className="grid gap-x-[76px] gap-y-32 sm:grid-cols-2">
+        <div className="grid gap-x-[76px] gap-y-8 sm:grid-cols-2">
           <WorkCard
             href="#work-1"
             title="Project name"

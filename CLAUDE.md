@@ -18,9 +18,12 @@
 
 Усі значення оголошені в `src/app/globals.css`, опис і таблиці контрастів у [docs/design-system.md](docs/design-system.md). У компонентах не пиши числа й hex напряму, а бери токен.
 
-- Кольори за ролями: `bg`, `surface`, `line`, `text` (заголовки), `text-body` (описи), `accent`, `btn-bg`, `status-border` та інші. Темна тема описана двічі (системна й ручна), правити треба в обох місцях.
-- Розміри шрифтів: `--fs-*`, плавні через `clamp()`. Усі описи Jura мають 18px (`text-body`).
-- Відступи: `--space-8…32`, `--section-pad`, `--gutter`, `--container`; утиліти названі за px (`p-16` = 16px).
+- Кольори (`--color-*`, стандартну палітру скинуто): `bg`, `surface`, `header-bg`, `line`, `status-border`, `text` (заголовки), `text-body` (описи), `accent`, `accent-tint`, `on-accent`, `btn-bg`, `btn-text`, `danger` (помилка), `placeholder`, `footer-bg`, `footer-text`, `status-dot`, `status-ring`. Темна тема описана двічі (системна й ручна), правити треба в обох місцях.
+- Розміри тексту (`--text-*`, стандартні скинуто; кожен має висоту рядка, частина й трекінг): `display`, `contact`, `section`, `title`, `about-lead`, `email`, `lead`, `button`, `body`, `small`. Висоти рядка: `leading-heading`, `leading-label`, `leading-text`, `leading-loose`. Трекінг: `tracking-tight`. Усі описи Jura мають 18px (`text-body`).
+- Шрифти (`--font-*`, підключені в `src/app/fonts.ts`): `display` (Inter), `body` (Jura), `accent` (Instrument Serif), `logo` (Major Mono Display).
+- Радіуси (`--radius-*`, стандартні скинуто): `control` (пігулка, 100px), `card` (прямі кути, 0).
+- Пропорції (`--aspect-*`): `cover`, `portrait`, `brain`.
+- Відступи: стандартна шкала Tailwind, крок 4px: `2` = 8px, `3` = 12px, `4` = 16px, `6` = 24px, `8` = 32px, `12` = 48px, `16` = 64px, `20` = 80px (`p-4`, `mt-6`, `gap-8`). Лише для сторінок: `py-section`, `px-gutter`, `max-w-page` (1200px); у компонентах їх не бери.
 - Нове значення спершу додай у `globals.css` і в `docs/design-system.md`.
 
 ## Компоненти

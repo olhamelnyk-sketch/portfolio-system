@@ -15,7 +15,7 @@ const linkClass =
 export function Header() {
   return (
     <SmartHeader className="bg-header-bg px-gutter">
-      <div className="mx-auto flex h-[var(--nav-height)] max-w-[1200px] items-center justify-between">
+      <div className="mx-auto flex h-[var(--nav-height)] max-w-page items-center justify-between">
         <Link
           href="/"
           aria-label="olha melnyk — на головну"

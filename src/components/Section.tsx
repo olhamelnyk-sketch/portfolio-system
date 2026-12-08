@@ -17,7 +17,7 @@ type SectionProps = {
 
 /**
  * Секція: мітка + вміст. Вертикальний відступ `--section-pad`,
- * бічне поле `--gutter`, колонка до `--container`, внизу лінія `line`.
+ * бічне поле `--gutter`, колонка до `--container-page`, внизу лінія `line`.
  */
 export function Section({ label, id, action, divider = true, className, contentClassName, children }: SectionProps) {
   const labelId = id ? `${id}-label` : undefined;
@@ -35,13 +35,13 @@ export function Section({ label, id, action, divider = true, className, contentC
     >
       <div
         className={[
-          "mx-auto max-w-[1200px] py-section",
+          "mx-auto max-w-page py-section",
           divider && "border-b border-line",
         ]
           .filter(Boolean)
           .join(" ")}
       >
-        <div className="flex items-center justify-between gap-24">
+        <div className="flex items-center justify-between gap-6">
           <h2
             id={labelId}
             className="font-body text-section font-light uppercase leading-label text-accent"
@@ -50,7 +50,7 @@ export function Section({ label, id, action, divider = true, className, contentC
           </h2>
           {action}
         </div>
-        <div className={contentClassName ?? "mt-32 min-[641px]:mt-64"}>{children}</div>
+        <div className={contentClassName ?? "mt-8 min-[641px]:mt-16"}>{children}</div>
       </div>
     </section>
   );

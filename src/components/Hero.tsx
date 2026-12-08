@@ -13,15 +13,15 @@ export function Hero() {
       aria-label="Intro"
       className="px-gutter"
     >
-      <div className="mx-auto max-w-[1200px] border-b border-line pt-[40px] pb-section">
-        <div className="flex flex-wrap items-center justify-between gap-x-24 gap-y-8">
+      <div className="mx-auto max-w-page border-b border-line pt-[40px] pb-section">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <p className="font-body text-small uppercase leading-loose text-text-body">
             Tallinn, Estonia
           </p>
           <StatusBadge />
         </div>
 
-        <div className="mt-24 flex flex-col items-center gap-24 min-[861px]:mt-32 min-[641px]:flex-row min-[641px]:items-center min-[641px]:justify-between">
+        <div className="mt-6 flex flex-col items-center gap-6 min-[861px]:mt-8 min-[641px]:flex-row min-[641px]:items-center min-[641px]:justify-between">
           <h1 className="self-stretch [word-spacing:0.03em] font-display text-display font-bold leading-[1.05] tracking-tight text-text min-[641px]:leading-heading">
             From complex problems to{" "}
             <em className="font-accent font-normal text-accent">clear</em>{" "}
@@ -30,13 +30,13 @@ export function Hero() {
           <BrainDrawing className="aspect-brain w-[240px] shrink-0 text-text min-[641px]:w-[332px]" />
         </div>
 
-        <div className="mt-32 flex flex-col gap-32 min-[861px]:mt-80 min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
+        <div className="mt-8 flex flex-col gap-8 min-[861px]:mt-20 min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
           <div className="max-w-[646px]">
             <p className="font-display text-title font-medium leading-text tracking-tight text-text">
               {/* Тиха плашка: акцент 12%; край плашки на лінії сітки, відступ тексту 8px. */}
-              <span className="inline-block bg-accent-tint px-8">Junior UX/UI Designer</span>
+              <span className="inline-block bg-accent-tint px-2">Junior UX/UI Designer</span>
             </p>
-            <p className="mt-8 font-body text-body font-normal leading-loose text-text-body">
+            <p className="mt-2 font-body text-body font-normal leading-loose text-text-body">
               My approach combines UX thinking, visual design{" "}
               <br className="hidden min-[861px]:block" />
               and AI engineering to create clear, intuitive digital products.
