@@ -37,9 +37,9 @@ export function AboutTeaser() {
           download
           variant="outline"
           fullWidth
-          className="min-[641px]:col-start-1 min-[641px]:row-start-2"
+          className="min-[641px]:col-start-1 min-[641px]:row-start-2 min-[641px]:self-start"
         >
-          CV <Icon name="download" size={16} strokeWidth={1.875} />
+          download CV <Icon name="download" size={16} strokeWidth={1.875} />
         </Button>
       </div>
     </Section>

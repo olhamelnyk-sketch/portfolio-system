@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**Що це.** Кнопка й посилання-кнопка сайту: «see work», «contact me», «CV». Без \`href\` це \`<button>\`, з \`href\` — посилання (\`next/link\`).
+**Що це.** Кнопка й посилання-кнопка сайту: «see work», «contact me», «download CV». Без \`href\` це \`<button>\`, з \`href\` — посилання (\`next/link\`).
 
 **Параметри.**
 - \`variant\`: \`primary\` (за замовчуванням) або \`outline\`.
