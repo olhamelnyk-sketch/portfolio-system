@@ -25,7 +25,7 @@ export function Header() {
           <span className="block">melnyk</span>
         </Link>
 
-        <div className="flex items-center gap-[16px] min-[381px]:gap-[24px] lg:gap-[37px]">
+        <div className="flex items-center gap-[16px] min-[381px]:gap-[24px] lg:gap-[40px]">
           <nav aria-label="Основна навігація">
             <ul className="flex items-center gap-[16px] min-[381px]:gap-[24px] min-[641px]:gap-[36px] lg:gap-[40px]">
               <li>

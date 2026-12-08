@@ -53,7 +53,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
         <span>{meta}</span>
         {metaEnd && <span>{metaEnd}</span>}
       </p>
-      <p className="mt-[6px] font-body text-body font-normal leading-[1.4] text-text-body">
+      <p className="mt-8 font-body text-body font-normal leading-[1.4] text-text-body">
         {description}
       </p>
     </article>

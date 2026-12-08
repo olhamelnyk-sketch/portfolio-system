@@ -16,7 +16,7 @@ export function Contact() {
       id="contact"
       label="contact"
       divider={false}
-      contentClassName="mt-32 min-[641px]:mt-[45px]"
+      contentClassName="mt-32 min-[641px]:mt-48"
     >
       <h3 className="font-display text-contact font-bold leading-[1.3] tracking-tight text-text">
         Open to Junior <br className="min-[641px]:hidden" />

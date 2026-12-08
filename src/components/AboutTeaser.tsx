@@ -10,7 +10,7 @@ export function AboutTeaser() {
   return (
     <Section id="about" label="about me">
       {/* Телефон: портрет, текст, кнопка CV на всю ширину. Від 641px: портрет і CV в лівій колонці, текст праворуч. */}
-      <div className="grid gap-x-[79px] gap-y-32 min-[641px]:grid-cols-[235px_minmax(0,1fr)] min-[641px]:grid-rows-[auto_1fr] min-[641px]:gap-y-16">
+      <div className="grid gap-x-[80px] gap-y-32 min-[641px]:grid-cols-[235px_minmax(0,1fr)] min-[641px]:grid-rows-[auto_1fr] min-[641px]:gap-y-16">
         <div className="relative aspect-[900/972] w-full max-w-[260px] min-[641px]:col-start-1 min-[641px]:row-start-1 min-[641px]:max-w-none">
           <div
             role="img"
