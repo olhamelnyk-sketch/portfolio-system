@@ -25,7 +25,7 @@ export function SelectedWork() {
       id="work"
       label="selected work"
     >
-      <div className="grid gap-x-[76px] gap-y-12 min-[641px]:grid-cols-2">
+      <div className="grid gap-x-[min(76px,var(--gutter))] gap-y-12 min-[641px]:grid-cols-2">
         {projects.map((p) => (
           <WorkCard key={p.title} {...p} />
         ))}

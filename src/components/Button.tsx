@@ -30,7 +30,7 @@ const variants: Record<Variant, string> = {
 };
 
 const base =
-  "inline-flex items-center justify-center rounded-card px-6 min-[861px]:px-8 " +
+  "inline-flex items-center justify-center whitespace-nowrap rounded-card px-6 min-[861px]:px-8 " +
   "font-body text-button leading-text transition-colors cursor-pointer " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 

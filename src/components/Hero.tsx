@@ -23,14 +23,17 @@ export function Hero() {
 
         <div className="mt-6 flex flex-col items-center gap-6 min-[861px]:mt-8 lg:flex-row lg:items-center lg:justify-between">
           <h1 className="self-stretch [word-spacing:0.03em] font-display text-display font-bold leading-[1.05] tracking-tight text-text min-[641px]:leading-heading">
-            From complex problems to{" "}
-            <em className="font-accent font-normal text-accent">clear</em>{" "}
+            From complex problems{" "}
+            {/* На планшеті «to» тримається разом із «clear» і йде на другий рядок. */}
+            <span className="min-[641px]:max-[1024px]:whitespace-nowrap">
+              to <em className="font-accent font-normal text-accent">clear</em>
+            </span>{" "}
             <span className="whitespace-nowrap">digital experiences.</span>
           </h1>
           <BrainDrawing className="aspect-brain w-[240px] shrink-0 text-text lg:w-[332px]" />
         </div>
 
-        <div className="mt-8 flex flex-col gap-8 min-[861px]:mt-20 min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
+        <div className="mt-8 flex flex-col gap-8 min-[861px]:mt-20 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[646px]">
             <p className="font-display text-title font-medium leading-text tracking-tight text-text">
               {/* Тиха плашка: акцент 12%; край плашки на лінії сітки, відступ тексту 8px. */}
@@ -38,13 +41,13 @@ export function Hero() {
             </p>
             <p className="mt-2 font-body text-body font-normal leading-loose text-text-body">
               My approach combines UX thinking, visual design{" "}
-              <br className="hidden min-[861px]:block" />
+              <br className="hidden min-[861px]:block lg:hidden xl:block" />
               and AI engineering to create clear, intuitive digital products.
             </p>
           </div>
 
-          <div className="flex flex-col gap-[20px] min-[641px]:flex-row">
-            <Button href="#work" fullWidth className="max-[640px]:dark:bg-accent max-[640px]:dark:text-on-accent min-[641px]:w-auto">
+          <div className="flex shrink-0 flex-col gap-[20px] min-[641px]:flex-row">
+            <Button href="#work" fullWidth className="max-[641px]:dark:bg-accent max-[641px]:dark:text-on-accent min-[641px]:w-auto">
               see work <Icon name="arrow-up-right" />
             </Button>
             <Button
