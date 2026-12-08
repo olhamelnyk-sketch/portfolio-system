@@ -23,7 +23,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
   const heading = href ? (
     <Link
       href={href}
-      className="transition-colors hover:text-accent after:absolute after:inset-0 after:content-['']"
+      className="transition-colors hover:text-accent focus-visible:outline-none! after:absolute after:inset-0 after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
     >
       {title}
     </Link>
