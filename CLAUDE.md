@@ -25,7 +25,7 @@
 
 ## Компоненти
 
-Лежать у `src/components`: `Button` (`primary`, `outline`, `compact`, `thin`), `ArrowLink`, `Icon`, `StatusBadge`, `ThemeToggle`, `WorkCard`, `Section`, `Header` + `SmartHeader` + `ContactNavLink`, `Footer`, `BrainDrawing`, `CopyEmail`, `SocialIcons`; секції головної: `Hero`, `SelectedWork`, `AboutTeaser`, `Contact`. Перш ніж робити нове, перевір, чи немає вже такого.
+Лежать у `src/components`: `Button` (`primary`, `outline`, `compact`, `thin`), `ArrowLink`, `Icon`, `StatusBadge`, `ThemeToggle`, `WorkCard`, `Section`, `Header` + `SmartHeader` + `SectionNavLink`, `Footer`, `BrainDrawing`, `CopyEmail`, `SocialIcons`; секції головної: `Hero`, `SelectedWork`, `AboutTeaser`, `Contact`. Перш ніж робити нове, перевір, чи немає вже такого.
 
 ## Правила
 

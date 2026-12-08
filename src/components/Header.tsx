@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ContactNavLink } from "./ContactNavLink";
+import { SectionNavLink } from "./SectionNavLink";
 import { SmartHeader } from "./SmartHeader";
 import { ThemeToggle } from "./ThemeToggle";
 
-/** work і about — окремі сторінки; contact — плавний скрол до блоку Contact. */
+/** work — окрема сторінка (буде пізніше); about і contact — плавний скрол до секцій головної. */
 const linkClass =
   "font-body text-button font-normal leading-[1.4] text-text transition-colors hover:text-accent";
 
@@ -34,12 +34,14 @@ export function Header() {
                 </Link>
               </li>
               <li>
-                <Link href="/about" className={linkClass}>
+                <SectionNavLink section="about" className={linkClass}>
                   about
-                </Link>
+                </SectionNavLink>
               </li>
               <li>
-                <ContactNavLink className={linkClass}>contact</ContactNavLink>
+                <SectionNavLink section="contact" className={linkClass}>
+                  contact
+                </SectionNavLink>
               </li>
             </ul>
           </nav>
