@@ -1,0 +1,98 @@
+{/* Значень тут немає: усе береться зі змінних @theme у src/app/globals.css. */}
+import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Усі значення живуть у `@theme` у `src/app/globals.css`. Ця сторінка читає ті самі змінні, тож не розходиться з сайтом. Темну тему можна перемкнути атрибутом `data-theme` на `<html>`.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem title="Поверхні" subtitle="bg, surface, header-bg, footer-bg" colors={{
+    bg: 'var(--color-bg)',
+    surface: 'var(--color-surface)',
+    'header-bg': 'var(--color-header-bg)',
+    'footer-bg': 'var(--color-footer-bg)',
+  }} />
+  <ColorItem title="Текст" subtitle="text, text-body, footer-text, placeholder" colors={{
+    text: 'var(--color-text)',
+    'text-body': 'var(--color-text-body)',
+    'footer-text': 'var(--color-footer-text)',
+    placeholder: 'var(--color-placeholder)',
+  }} />
+  <ColorItem title="Акцент" subtitle="accent, accent-tint, on-accent, danger" colors={{
+    accent: 'var(--color-accent)',
+    'accent-tint': 'var(--color-accent-tint)',
+    'on-accent': 'var(--color-on-accent)',
+    danger: 'var(--color-danger)',
+  }} />
+  <ColorItem title="Кнопки і лінії" subtitle="btn-bg, btn-text, line, status-*" colors={{
+    'btn-bg': 'var(--color-btn-bg)',
+    'btn-text': 'var(--color-btn-text)',
+    line: 'var(--color-line)',
+    'status-border': 'var(--color-status-border)',
+    'status-dot': 'var(--color-status-dot)',
+    'status-ring': 'var(--color-status-ring)',
+  }} />
+</ColorPalette>
+
+## Шрифти
+
+<Typeset fontFamily="var(--font-display)" fontSizes={['var(--text-title)']} fontWeight={700} sampleText="Display, Inter: From complex problems to clear digital experiences" />
+<Typeset fontFamily="var(--font-body)" fontSizes={['var(--text-body)']} fontWeight={400} sampleText="Body, Jura: Мій підхід поєднує UX-мислення, візуальний дизайн і AI-інженерію." />
+<Typeset fontFamily="var(--font-accent)" fontSizes={['var(--text-title)']} fontWeight={400} sampleText="Accent, Instrument Serif: clear" />
+<Typeset fontFamily="var(--font-logo)" fontSizes={['var(--text-title)']} fontWeight={400} sampleText="Logo, Major Mono: OM" />
+
+## Шкала розмірів
+
+<div className="flex flex-col gap-6">
+  {[
+    ['display', 'text-display'],
+    ['contact', 'text-contact'],
+    ['section', 'text-section'],
+    ['title', 'text-title'],
+    ['about-lead', 'text-about-lead'],
+    ['email', 'text-email'],
+    ['lead', 'text-lead'],
+    ['button', 'text-button'],
+    ['body', 'text-body'],
+    ['small', 'text-small'],
+  ].map(([name, cls]) => (
+    <div key={name} className="flex items-baseline gap-6 border-b border-line pb-4">
+      <code className="w-32 shrink-0 text-small text-text-body">{name}</code>
+      <span className={`${cls} font-display text-text`}>Junior UX/UI Designer</span>
+    </div>
+  ))}
+</div>
+
+## Радіуси
+
+<div className="flex gap-8">
+  <div className="flex flex-col items-start gap-3">
+    <div className="h-16 w-40 rounded-control border border-text bg-surface" />
+    <code className="text-small text-text-body">rounded-control</code>
+  </div>
+  <div className="flex flex-col items-start gap-3">
+    <div className="h-16 w-40 rounded-card border border-text bg-surface" />
+    <code className="text-small text-text-body">rounded-card</code>
+  </div>
+</div>
+
+## Пропорції
+
+<div className="flex items-end gap-8">
+  <div className="flex flex-col items-start gap-3">
+    <div className="aspect-cover w-56 border border-text bg-surface" />
+    <code className="text-small text-text-body">aspect-cover</code>
+  </div>
+  <div className="flex flex-col items-start gap-3">
+    <div className="aspect-portrait w-40 border border-text bg-surface" />
+    <code className="text-small text-text-body">aspect-portrait</code>
+  </div>
+  <div className="flex flex-col items-start gap-3">
+    <div className="aspect-brain w-40 border border-text bg-surface" />
+    <code className="text-small text-text-body">aspect-brain</code>
+  </div>
+</div>
