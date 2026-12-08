@@ -52,7 +52,7 @@ export default function Tokens() {
         </div>
 
         <div className="mt-24 flex gap-[36px]">
-          <ArrowLink href="#work">see all</ArrowLink>
+          <ArrowLink href="#work">view all projects</ArrowLink>
           <ArrowLink href="#about">read more</ArrowLink>
         </div>
 

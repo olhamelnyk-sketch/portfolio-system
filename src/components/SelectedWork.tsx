@@ -24,17 +24,15 @@ export function SelectedWork() {
     <Section
       id="work"
       label="selected work"
-      action={
-        // TODO: посилання «see all» додамо пізніше
-        <ArrowLink href="#">
-          see all
-        </ArrowLink>
-      }
     >
-      <div className="grid gap-x-[76px] gap-y-32 min-[641px]:grid-cols-2">
+      <div className="grid gap-x-[76px] gap-y-48 min-[641px]:grid-cols-2">
         {projects.map((p) => (
           <WorkCard key={p.title} {...p} />
         ))}
+      </div>
+      {/* TODO: посилання «view all projects» додамо пізніше */}
+      <div className="mt-32 min-[641px]:mt-48">
+        <ArrowLink href="#">view all projects</ArrowLink>
       </div>
     </Section>
   );

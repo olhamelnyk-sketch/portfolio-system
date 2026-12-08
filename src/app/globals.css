@@ -89,6 +89,7 @@
   --space-16: 16px;
   --space-24: 24px;
   --space-32: 32px;
+  --space-48: 48px;
 
   /* Адаптивні відступи й розміри колонки */
   --section-pad: clamp(56px, 7vw, 100px);
@@ -166,6 +167,7 @@
   --spacing-16: var(--space-16);
   --spacing-24: var(--space-24);
   --spacing-32: var(--space-32);
+  --spacing-48: var(--space-48);
   --spacing-section: var(--section-pad);
   --spacing-gutter: var(--gutter);
 

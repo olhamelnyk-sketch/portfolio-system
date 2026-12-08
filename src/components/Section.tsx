@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 type SectionProps = {
   /** Мітка секції (accent, UPPERCASE), напр. «selected work». */
   label: string;
-  /** Дія праворуч від мітки (напр. «see all»). */
+  /** Дія праворуч від мітки (напр. «view all projects»). */
   action?: ReactNode;
   /** id для якірних посилань з меню. */
   id?: string;
