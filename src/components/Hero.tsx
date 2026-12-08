@@ -21,13 +21,13 @@ export function Hero() {
           <StatusBadge />
         </div>
 
-        <div className="mt-6 flex flex-col items-center gap-6 min-[861px]:mt-8 min-[641px]:flex-row min-[641px]:items-center min-[641px]:justify-between">
+        <div className="mt-6 flex flex-col items-center gap-6 min-[861px]:mt-8 lg:flex-row lg:items-center lg:justify-between">
           <h1 className="self-stretch [word-spacing:0.03em] font-display text-display font-bold leading-[1.05] tracking-tight text-text min-[641px]:leading-heading">
             From complex problems to{" "}
             <em className="font-accent font-normal text-accent">clear</em>{" "}
             <span className="whitespace-nowrap">digital experiences.</span>
           </h1>
-          <BrainDrawing className="aspect-brain w-[240px] shrink-0 text-text min-[641px]:w-[332px]" />
+          <BrainDrawing className="aspect-brain w-[240px] shrink-0 text-text lg:w-[332px]" />
         </div>
 
         <div className="mt-8 flex flex-col gap-8 min-[861px]:mt-20 min-[861px]:flex-row min-[861px]:items-end min-[861px]:justify-between">
