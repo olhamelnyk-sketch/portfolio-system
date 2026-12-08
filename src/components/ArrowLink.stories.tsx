@@ -1,0 +1,48 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { ArrowLink } from './ArrowLink';
+
+const meta = {
+  title: 'Components/ArrowLink',
+  component: ArrowLink,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+**Що це.** Посилання зі стрілкою вгору-вправо: «view all projects», «read more». Менш важлива дія, ніж кнопка.
+
+**Параметри.**
+- \`children\`: текст посилання (рядок).
+- \`href\`: адреса (як у \`next/link\`).
+- \`className\` та решта атрибутів посилання.
+
+**Варіанти й стани.**
+- Default: текст \`text\`, жирність 700, шрифт \`font-body\`, розмір \`text-button\`, стрілка \`Icon\` у кольорі тексту.
+- Hover: текст і стрілка стають \`accent\`.
+- Focus (Tab): стандартний контур сайту \`accent\`.
+
+**Токени.** \`text\`, \`accent\`, \`font-body\`, \`text-button\`.
+
+**Коли використовувати.** Для переходу до списку чи сторінки поруч із контентом. Головна дія блоку — це \`Button\`. Текст пиши малими літерами, 2–3 слова.
+
+**Як брати в код.**
+\`\`\`tsx
+import { ArrowLink } from "@/components/ArrowLink";
+
+<ArrowLink href="/work">view all projects</ArrowLink>
+\`\`\`
+`,
+      },
+    },
+  },
+  argTypes: {
+    children: { control: 'text', description: 'Текст' },
+    href: { control: 'text' },
+  },
+  args: { children: 'view all projects', href: '#' },
+} satisfies Meta<typeof ArrowLink>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};
