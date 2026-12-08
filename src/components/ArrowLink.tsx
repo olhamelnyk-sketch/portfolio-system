@@ -9,7 +9,7 @@ type ArrowLinkProps = Omit<ComponentPropsWithoutRef<typeof Link>, "children"> & 
 /** Посилання зі стрілкою: «view all projects», «read more». Наведення — accent. */
 export function ArrowLink({ children, className, ...props }: ArrowLinkProps) {
   const classes = [
-    "inline-flex items-center gap-[4px] font-body text-button font-bold",
+    "inline-flex items-center gap-1 font-body text-button font-bold",
     "leading-text text-text transition-colors hover:text-accent",
     className,
   ]

@@ -21,7 +21,7 @@ export function Header() {
           <span className="block">melnyk</span>
         </Link>
 
-        <div className="flex items-center gap-[16px] min-[381px]:gap-[24px] lg:gap-[40px]">
+        <div className="flex items-center gap-4 min-[381px]:gap-6 lg:gap-10">
           <Navigation
             menuExtra={
               <ThemeToggle className="border-transparent! hover:border-transparent!" />

@@ -13,7 +13,7 @@ export function Hero() {
       aria-label="Intro"
       className="px-gutter"
     >
-      <div className="mx-auto max-w-page border-b border-line pt-[40px] pb-section">
+      <div className="mx-auto max-w-page border-b border-line pt-10 pb-section">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <p className="font-body text-small uppercase leading-loose text-text-body">
             Tallinn, Estonia
@@ -46,7 +46,7 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="flex shrink-0 flex-col gap-[20px] min-[641px]:flex-row">
+          <div className="flex shrink-0 flex-col gap-5 min-[641px]:flex-row">
             <Button href="#work" fullWidth className="max-[1024px]:dark:bg-accent max-[1024px]:dark:text-on-accent min-[641px]:w-auto">
               see work <Icon name="arrow-up-right" />
             </Button>

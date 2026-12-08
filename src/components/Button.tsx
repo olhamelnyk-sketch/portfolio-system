@@ -31,7 +31,7 @@ export type ButtonProps = AsLink | AsButton;
 // З рамкою: рамка 1.5px text, наведення змінює рамку й текст на accent.
 const variants: Record<Variant, string> = {
   primary: "gap-2 bg-btn-bg text-btn-text",
-  outline: "gap-[2px] border-[1.5px] border-text bg-transparent text-text transition-colors",
+  outline: "gap-0.5 border-[1.5px] border-text bg-transparent text-text transition-colors",
 };
 
 // Наведення вимикається разом із кнопкою (aria-disabled).
@@ -51,7 +51,7 @@ export function Button(props: ButtonProps) {
   const reasonId = useId();
   const isDisabled = props.href === undefined && Boolean(props.disabled);
   const outlineClass = thin ? variants.outline.replace("border-[1.5px]", "border") : variants.outline;
-  const classes = [base, thin ? "font-light" : "font-bold", compact ? (variant === "outline" ? "min-h-[40px] py-[4px]" : "min-h-[40px] py-[6px]") : (variant === "outline" ? "min-h-[47px] py-[8px]" : "min-h-[47px] py-[10px]"), variant === "outline" ? outlineClass : variants[variant], !isDisabled && hovers[variant], fullWidth && "w-full", className]
+  const classes = [base, thin ? "font-light" : "font-bold", compact ? (variant === "outline" ? "min-h-[40px] py-1" : "min-h-[40px] py-1.5") : (variant === "outline" ? "min-h-[47px] py-2" : "min-h-[47px] py-2.5"), variant === "outline" ? outlineClass : variants[variant], !isDisabled && hovers[variant], fullWidth && "w-full", className]
     .filter(Boolean)
     .join(" ");
 

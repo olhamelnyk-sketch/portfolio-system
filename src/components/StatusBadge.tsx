@@ -11,7 +11,7 @@ export function StatusBadge({
 }) {
   const classes = [
     "inline-flex items-center gap-4 rounded-control border border-status-border",
-    "px-3 py-[6px] font-body text-small font-normal leading-[19px] text-text-body",
+    "px-3 py-1.5 font-body text-small font-normal leading-[19px] text-text-body",
     className,
   ]
     .filter(Boolean)

@@ -21,7 +21,7 @@ Storybook показує токени й компоненти дизайн-си�
 - Кольори (стандартну палітру скинуто): `bg` (фон сторінки), `surface` (картки й поля), `header-bg` (шапка), `line` (декоративні лінії й рамки карток), `status-border` (рамка плашки статусу), `text` (заголовки), `text-body` (описи), `accent` (акцент), `accent-tint` (акцент 12% для плашки ролі й наведення), `on-accent` (текст на акценті), `btn-bg` і `btn-text` (кнопка), `danger` (помилка), `placeholder`, `footer-bg` і `footer-text` (футер), `status-dot` і `status-ring` (точка статусу). Класи: `bg-bg`, `bg-surface`, `bg-header-bg`, `border-line`, `bg-accent`, `bg-accent-tint`, `text-text`, `text-text-body`, `text-accent`, `text-on-accent`, `bg-btn-bg`, `text-btn-text`, `text-danger`, `border-danger`, `text-placeholder`, `bg-footer-bg`, `text-footer-text`. Темна тема описана в `globals.css` двічі (системна й ручна `data-theme`).
 - Межа поля форми й кнопки без заливки: `text-body` (контраст не менше 3:1), не `line`.
 - Шрифти: `font-display` (Inter, заголовки), `font-body` (Jura, описи), `font-accent` (Instrument Serif, акцентне слово), `font-logo` (Major Mono Display, лого). Підключені в `src/app/fonts.ts`.
-- Радіуси (стандартні скинуто): `rounded-control` (пігулка, кнопки й перемикачі), `rounded-card` (прямі кути, картки).
+- Радіуси (стандартні скинуто): `rounded-control` (пігулка: перемикач теми, статус), `rounded-card` (прямі кути: кнопки, картки, поле форми).
 - Розміри тексту (стандартні скинуто): `text-display`, `text-contact`, `text-section`, `text-title`, `text-about-lead`, `text-email`, `text-lead`, `text-button`, `text-body`, `text-small`. Висота рядка й трекінг задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`); окремо є `leading-heading`, `leading-label`, `leading-text`, `leading-loose` і `tracking-tight`.
 - Пропорції картинок: `aspect-cover` (обкладинка картки), `aspect-portrait`, `aspect-brain` (з `--aspect-*` в `@theme`).
 - Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
@@ -56,7 +56,7 @@ Storybook показує токени й компоненти дизайн-си�
 4. У `.storybook/preview` імпортуй головний файл стилів з токенами (наприклад, `import '../app/globals.css';`, шлях звір із проєктом).
 5. **Шрифти в Storybook.** `next/font` віддає змінні шрифтів класами на `<html>` у layout, а Storybook layout не бачить. Винеси підключення шрифтів в окремий файл `fonts.ts` поруч із layout (наприклад, `app/fonts.ts`), імпортуй його і в layout, і в `.storybook/preview.tsx`, і в preview обгорни історії декоратором з класами змінних шрифтів. Шрифти підключай з `subsets: ['latin', 'cyrillic']`: за замовчуванням `next/font` бере лише латиницю, і кирилиця непомітно показується запасним шрифтом.
 6. Якщо аддона доступності ще немає: `npx storybook add @storybook/addon-a11y`.
-7. Стартові стилі й тема `create-next-app`: змінні `--background` і `--foreground`, медіазапит темної теми, шрифти Geist. Якщо вони заважають системі токенів (перебивають `canvas` та `ink`, підміняють шрифт), прибери їх і скажи студенту, що саме видалено. Якщо не заважають, не чіпай.
+7. Стартові стилі й тема `create-next-app`: змінні `--background` і `--foreground`, медіазапит темної теми, шрифти Geist. Якщо вони заважають системі токенів (перебивають `bg` та `text`, підміняють шрифт), прибери їх і скажи студенту, що саме видалено. Якщо не заважають, не чіпай.
 8. Не вмикай і не підключай те, що ініціалізація пропонує додатково: Vitest, Playwright, MCP-аддон (`@storybook/addon-mcp`), Chromatic, команду `storybook skills setup`. Якщо вони з'явилися в проєкті, скажи студенту й запитай, що робити.
 9. У `package.json` мають бути скрипти: `storybook` (запуск, `npm run storybook`) і скрипт збірки для публікації (див. нижче).
 10. Одразу зроби сторінку «Токени» (див. нижче): це перша перевірка, що токени й шрифти в Storybook підхопились.
@@ -125,7 +125,7 @@ Hover і focus. За замовчуванням показуй їх справж
 
 Як зробити: тег `autodocs` у `tags`; JSDoc-коментарі над компонентом і над кожним пропсом; довший опис у `parameters.docs.description.component`. Коли JSDoc не вміщає структуру, зроби MDX-файл: `<Meta of={...} />`, `<Canvas of={...} />`, `<Controls />` (імпорт з `@storybook/addon-docs/blocks`).
 
-Токени називай за іменами: `accent`, `ink-muted`, `rounded-control`. Значень (hex, px) не пиши ні в `.tsx`, ні в `.mdx`: вони живуть тільки в `@theme`. Опис пиши так, щоб агент, який прочитав лише його, міг правильно взяти компонент.
+Токени називай за іменами: `accent`, `text-body`, `rounded-control`. Значень (hex, px) не пиши ні в `.tsx`, ні в `.mdx`: вони живуть тільки в `@theme`. Опис пиши так, щоб агент, який прочитав лише його, міг правильно взяти компонент.
 
 ## Після кожної зміни компонента або токенів
 
