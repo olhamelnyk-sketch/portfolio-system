@@ -21,20 +21,30 @@
 - Кольори (`--color-*`, стандартну палітру скинуто): `bg`, `surface`, `header-bg`, `line`, `status-border`, `text` (заголовки), `text-body` (описи), `accent`, `accent-tint`, `on-accent`, `btn-bg`, `btn-text`, `danger` (помилка), `placeholder`, `footer-bg`, `footer-text`, `status-dot`, `status-ring`. Темна тема описана двічі (системна й ручна), правити треба в обох місцях.
 - Розміри тексту (`--text-*`, стандартні скинуто; кожен має висоту рядка, частина й трекінг): `display`, `contact`, `section`, `title`, `about-lead`, `email`, `lead`, `button`, `body`, `small`. Висоти рядка: `leading-heading`, `leading-label`, `leading-text`, `leading-loose`. Трекінг: `tracking-tight`. Усі описи Jura мають 18px (`text-body`).
 - Шрифти (`--font-*`, підключені в `src/app/fonts.ts`): `display` (Inter), `body` (Jura), `accent` (Instrument Serif), `logo` (Major Mono Display).
-- Радіуси (`--radius-*`, стандартні скинуто): `control` (пігулка, 100px), `card` (прямі кути, 0).
+- Радіуси (`--radius-*`, стандартні скинуто): `control` (пігулка, 100px: перемикач теми, статус), `card` (прямі кути, 0: кнопки, картки, поле форми).
 - Пропорції (`--aspect-*`): `cover`, `portrait`, `brain`.
-- Відступи: стандартна шкала Tailwind, крок 4px: `2` = 8px, `3` = 12px, `4` = 16px, `6` = 24px, `8` = 32px, `12` = 48px, `16` = 64px, `20` = 80px (`p-4`, `mt-6`, `gap-8`). Лише для сторінок: `py-section`, `px-gutter`, `max-w-page` (1200px); у компонентах їх не бери.
+- Відступи: стандартна шкала Tailwind, крок 4px: `2` = 8px, `3` = 12px, `4` = 16px, `6` = 24px, `8` = 32px, `12` = 48px, `16` = 64px, `20` = 80px (`p-4`, `mt-6`, `gap-8`). У нових компонентах беремо лише 8, 12, 16, 24, 32px (`2`, `3`, `4`, `6`, `8`). Лише для сторінок: `py-section`, `px-gutter`, `max-w-page` (1200px); у компонентах їх не бери.
 - Нове значення спершу додай у `globals.css` і в `docs/design-system.md`.
 
 ## Компоненти
 
 Лежать у `src/components`: `Button` (`primary`, `outline`, `compact`, `thin`), `FormField`, `Navigation`, `ArrowLink`, `Icon`, `StatusBadge`, `ThemeToggle`, `WorkCard`, `Section`, `Header` + `SmartHeader` + `SectionNavLink`, `Footer`, `BrainDrawing`, `CopyEmail`, `SocialIcons`; секції головної: `Hero`, `SelectedWork`, `AboutTeaser`, `Contact`. Перш ніж робити нове, перевір, чи немає вже такого.
 
+## Storybook
+
+- Запуск: `npm run storybook` (http://localhost:6006). Історії лежать поруч із компонентами: `src/components/<Компонент>.stories.tsx`; сторінка токенів: `src/stories/Tokens.mdx` (Foundations/Tokens).
+- Одна історія на компонент (`Playground`) з перемикачами в Controls і docs: опис, параметри, варіанти й стани, токени за іменами, коли використовувати, як брати в код. `title` латиницею: `Components/Button`.
+- Змінив компонент чи токен: оновлюй його історію, docs і `docs/design-system.md`.
+- У історіях тільки токени з `@theme`: без hex, класів зі стандартної палітри (`text-white`, `bg-black`, `text-sm`) і значень у квадратних дужках.
+- Нова історія іноді не підхоплює стилі Tailwind: якщо клас «не працює», перезапусти Storybook.
+
 ## Правила
 
 - Товщини: описи Jura 400, кнопки й посилання зі стрілкою 700, мітки секцій 300, меню 400. Тонкі лінії 1–1,5px.
 - Розділювачі секцій йдуть по сітці колонки 1200px, а не на всю ширину екрана.
 - Після зміни токена чи компонента онови `docs/design-system.md`.
+- Перед пушем запусти `npm run build`: пуш у `main` публікує сайт, і збірка має проходити.
+- Нового компонента не створюй, якщо схожий уже є: розшир наявний або зроби для нього історію.
 
 ## Посилання
 
