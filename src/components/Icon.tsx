@@ -16,6 +16,12 @@ const paths = {
     </>
   ),
   check: <path d="M4 10.5l4 4 8-9" />,
+  error: (
+    <>
+      <circle cx="10" cy="10" r="7.5" />
+      <path d="M10 6v4.5M10 13.5h.01" />
+    </>
+  ),
   "arrow-up-right": <path d="M5 15 15 5m0 0H7.5M15 5v7.5" />,
 } as const;
 
