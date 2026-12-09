@@ -20,7 +20,7 @@ const meta: Meta<Args> = {
 
 **Варіанти й стани.**
 - Значок сам не інтерактивний і має \`aria-hidden\`. Клікабельним його робить посилання навколо: дай йому \`aria-label\` («LinkedIn», «Behance»).
-- Колір \`currentColor\`: \`text\` за замовчуванням, \`hover:text-accent\` на посиланні.
+- Колір \`currentColor\`: \`text\` за замовчуванням, \`hover:text-accent-hover\` на посиланні (у Contact іконки \`accent\`, при наведенні \`accent-hover\`: #b62d02 в обох темах).
 
 **Токени.** \`text\`, \`accent\` (через клас на посиланні).
 
@@ -30,7 +30,7 @@ const meta: Meta<Args> = {
 \`\`\`tsx
 import { LinkedInIcon } from "@/components/SocialIcons";
 
-<a href="https://linkedin.com/in/…" aria-label="LinkedIn" className="text-text hover:text-accent">
+<a href="https://linkedin.com/in/…" aria-label="LinkedIn" className="text-text hover:text-accent-hover">
   <LinkedInIcon />
 </a>
 \`\`\`

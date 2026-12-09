@@ -13,9 +13,10 @@
 | `--text` | `#272a30` | `#eceae7` | заголовки, меню, основний текст, межі кнопок і перемикача, мозок |
 | `--text-body` | `#4e5158` | `#c6c3bf` | **описи**: Hero, картки робіт, About, Contact |
 | `--accent` | `#b9401a` | `#f0764d` | мітки секцій, мета-рядок картки, слова *clear* і *designer*, наведення, фокус |
-| `--on-accent` | `#ffffff` | `#141517` | текст на заливці акценту (наведення на заповнену кнопку) |
+| `--on-accent` | `#ffffff` | `#141517` | текст на заливці акценту (наведення на заповнену кнопку у світлій темі) |
+| `--accent-hover` | `#b62d02` | `#b62d02` | наведення на соціконки (LinkedIn, Behance) і на заповнену кнопку в темній темі |
 | `--btn-bg` / `--btn-text` | `#272a30` / `#ffffff` | `#f0764d` / `#141517` | заповнена кнопка (у темній темі акцентного кольору, щоб не виглядала сірою й неактивною) |
-| `--btn-hover-bg` / `--btn-hover-text` | `accent` / `on-accent` | `#ff9468` (яскравіший, насиченіший `accent`) / `#141517` | наведення на заповнену кнопку (у темній темі яскравіша) |
+| `--btn-hover-bg` / `--btn-hover-text` | `accent` / `on-accent` | `accent-hover` / `#ffffff` | наведення на заповнену кнопку (у темній темі темніший `#b62d02` з білим текстом) |
 | `--status-border` | `#d8d8d8` | `#3f4147` | рамка статусу «open to work» |
 | `--placeholder` | `#bebebe` | `#2a2b30` | заглушка обкладинки роботи |
 | `--footer-bg` / `--footer-text` | `#6f6a68` / `#ffffff` | `#202125` / `#b5b2af` | футер |
@@ -36,7 +37,8 @@
 | `accent` на `bg` | 4,94 | 6,44 |
 | `accent` на `header-bg` | 5,46 | 6,01 |
 | `btn-text` на `btn-bg` | 14,38 | 6,44 |
-| `btn-text` на `btn-hover-bg` | 5,51 | 8,43 |
+| `btn-text` на `btn-hover-bg` | 5,51 | 6,24 |
+| `accent-hover` на `bg` (іконки при наведенні) | 5,59 | **2,93 ⚠️** |
 | `on-accent` на `accent` | 5,51 | 6,44 |
 | `accent` на `accent-tint` (наведення на кнопку з рамкою) | **4,18 ⚠️** | 5,48 |
 | `text` на `accent-tint` (плашка ролі) | 10,94 | 12,94 |
@@ -138,7 +140,7 @@
 
 Усі компоненти лежать у `src/components`.
 
-- **Button**: варіанти `primary` (заповнена: `btn-bg`, висота від 47px, бічний відступ 24px, від 861px 32px, наведення: `btn-hover-bg` з `btn-hover-text`, у світлій темі `accent` з `on-accent`, у темній яскравіший `accent`) `outline` (рамка `text` 1,5px, наведення змінює рамку й текст на `accent`, фон `accent` 10%) і `tertiary` (той самий вигляд, що в ArrowLink «view all projects», стрілку (за потреби) додають у вмісті кнопки, зазор 4px: текст `text` Jura 700, без підкреслення, рамки, фону, відступів і мінімальної висоти; наведення → `accent`). Властивості: `compact` (висота 40px), `thin` (рамка 1px і Jura 300, блок Contact), `fullWidth`, `href` (посилання) або кнопка. Текст Jura 700, без переносу (`whitespace-nowrap`). Кнопка без `href` має `disabled` (через `aria-disabled`, лишається у фокусі, без наведення, клік блокується) і `disabledReason` (пояснення під нею, зв'язане через `aria-describedby`). Контур фокусу з клавіатури: `accent`, відступ 16px. Історія й docs у Storybook: Components/Button.
+- **Button**: варіанти `primary` (заповнена: `btn-bg`, висота від 47px, бічний відступ 24px, від 861px 32px, наведення: `btn-hover-bg` з `btn-hover-text`, у світлій темі `accent` з `on-accent`, у темній `accent-hover` з білим текстом) `outline` (рамка `text` 1,5px, наведення змінює рамку й текст на `accent`, фон `accent` 10%) і `tertiary` (той самий вигляд, що в ArrowLink «view all projects», стрілку (за потреби) додають у вмісті кнопки, зазор 4px: текст `text` Jura 700, без підкреслення, рамки, фону, відступів і мінімальної висоти; наведення → `accent`). Властивості: `compact` (висота 40px), `thin` (рамка 1px і Jura 300, блок Contact), `fullWidth`, `href` (посилання) або кнопка. Текст Jura 700, без переносу (`whitespace-nowrap`). Кнопка без `href` має `disabled` (через `aria-disabled`, лишається у фокусі, без наведення, клік блокується) і `disabledReason` (пояснення під нею, зв'язане через `aria-describedby`). Контур фокусу з клавіатури: `accent`, відступ 16px. Історія й docs у Storybook: Components/Button.
 - **ArrowLink**: «view all projects» (стоїть під картками робіт, по правому краю на всіх екранах), іконка стрілки 20px (штрих 1,5), наведення `accent`.
 - **Icon**: `moon`, `sun`, `download`, `copy`, `check`, `arrow-up-right`, `arrow-right` (кнопка форми заявки), `error`, `menu`, `close`, малюються `currentColor`, тому йдуть за темою.
 - **StatusBadge**: пігулка 16px, рамка `status-border`, зелена крапка 10px, що пульсує (кільце ×2,2 за 2 с; вимикається при `prefers-reduced-motion`).

@@ -21,6 +21,7 @@
   --text-body: #4e5158;
   --accent: #b9401a;
   --on-accent: #ffffff;
+  --accent-hover: #b62d02; /* однаковий в обох темах: наведення на соціконки й на заповнену кнопку в темній темі */
   --btn-bg: #272a30;
   --btn-text: #ffffff;
   --btn-hover-bg: var(--accent);
@@ -52,8 +53,8 @@
     --on-accent: #141517;
     --btn-bg: #f0764d;
     --btn-text: #141517;
-    --btn-hover-bg: #ff9468;
-    --btn-hover-text: #141517;
+    --btn-hover-bg: var(--accent-hover);
+    --btn-hover-text: #ffffff;
     --placeholder: #2a2b30;
     --footer-bg: #202125;
     --footer-text: #b5b2af;
@@ -76,8 +77,8 @@
   --on-accent: #141517;
   --btn-bg: #f0764d;
   --btn-text: #141517;
-  --btn-hover-bg: #ff9468;
-  --btn-hover-text: #141517;
+  --btn-hover-bg: var(--accent-hover);
+  --btn-hover-text: #ffffff;
   --placeholder: #2a2b30;
   --footer-bg: #202125;
   --footer-text: #b5b2af;
@@ -142,6 +143,7 @@
   --color-accent: var(--accent);
   --color-accent-tint: var(--accent-tint);
   --color-on-accent: var(--on-accent);
+  --color-accent-hover: var(--accent-hover);
   --color-btn-bg: var(--btn-bg);
   --color-btn-text: var(--btn-text);
   --color-btn-hover-bg: var(--btn-hover-bg);

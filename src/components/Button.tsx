@@ -27,7 +27,7 @@ type AsButton = Common & {
 
 export type ButtonProps = AsLink | AsButton;
 
-// Заповнена: btn-bg, наведення → btn-hover-bg + btn-hover-text (світла тема: accent, темна: яскравіший accent). Третинна: текст з підкресленням, наведення → accent.
+// Заповнена: btn-bg, наведення → btn-hover-bg + btn-hover-text (світла тема: accent, темна: accent-hover #b62d02 з білим текстом). Третинна: текст з підкресленням, наведення → accent.
 // З рамкою: рамка 1.5px text, наведення змінює рамку й текст на accent.
 const variants: Record<Variant, string> = {
   primary: "gap-2 bg-btn-bg text-btn-text",

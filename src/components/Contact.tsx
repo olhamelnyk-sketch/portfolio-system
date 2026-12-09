@@ -9,7 +9,7 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/olha-melnyk-designer/";
 const BEHANCE_URL = "https://www.behance.net/olhamelnyk5";
 
 const social =
-  "inline-flex size-[40px] items-center justify-center text-accent transition-opacity hover:opacity-70";
+  "inline-flex size-[40px] items-center justify-center text-accent transition-colors hover:text-accent-hover";
 
 export function Contact() {
   return (
