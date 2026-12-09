@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**Що це.** Форма заявки в секції «contact»: заголовок, підзаголовок, поля Name, Email, Message і кнопка «Send message». Лист поки не надсилається: серверна функція \`submitContact\` (\`src/app/actions.ts\`) лише перевіряє поля й повертає успіх.
+**Що це.** Форма заявки в секції «contact»: заголовок «Hiring enquiries», підзаголовок, поля Name, Email, Message і кнопка «Send message». Лист поки не надсилається: серверна функція \`submitContact\` (\`src/app/actions.ts\`) лише перевіряє поля й повертає успіх.
 
 **Параметри.** \`className\`: відступ зверху від сусіднього блоку. Тексти, перевірки й ліміт лежать у \`src/lib/contact.ts\`.
 

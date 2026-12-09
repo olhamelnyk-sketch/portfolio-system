@@ -23,8 +23,8 @@ export const EMPTY_VALUES: ContactValues = { name: "", email: "", message: "" };
 export const INITIAL_STATE: ContactState = { status: "idle", errors: {}, values: EMPTY_VALUES };
 
 export const CONTACT_TEXT = {
-  title: "Get in touch",
-  lead: "Have an opportunity or a project in mind? I'd love to hear from you.",
+  title: "Hiring enquiries",
+  lead: "For recruitment opportunities or questions about my work, feel free to get in touch.",
   labels: { name: "Name", email: "Email", message: "Message" },
   placeholders: { name: "Your name", email: "Your email address", message: "Write your message..." },
   messageHint: "Up to 1000 characters.",
