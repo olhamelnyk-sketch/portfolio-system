@@ -30,7 +30,7 @@
 
 Лежать у `src/components`: `Button` (`primary`, `outline`, `compact`, `thin`), `FormField` (+ `ContactForm`), `Navigation`, `ArrowLink`, `Icon`, `StatusBadge`, `ThemeToggle`, `WorkCard`, `Section`, `Header` + `SmartHeader` + `SectionNavLink`, `Footer`, `BrainDrawing`, `CopyEmail`, `SocialIcons`; секції головної: `Hero`, `SelectedWork`, `AboutTeaser`, `Contact`. Перш ніж робити нове, перевір, чи немає вже такого.
 
-- `FormField`: одне поле на всі форми, нового не створюй. Підпис над полем (`label`), однорядкове або багаторядкове (`multiline`), підказка під полем (`hint`), помилка (`error`: межа й текст `danger`, `aria-invalid`, `aria-describedby`, прихований префікс «Помилка:»). Приймає атрибути поля, зокрема `autoComplete` і власний `id` (на нього ведуть посилання зі зведення помилок).
+- `FormField`: одне поле на всі форми, нового не створюй. Підпис над полем (`label`), однорядкове або багаторядкове (`multiline`), підказка під полем (`hint`), помилка (`error`: межа й текст `danger`, `aria-invalid`, `aria-describedby`, прихований префікс «Помилка:»). Приймає атрибути поля, зокрема `autoComplete` і власний `id` (за ним форма ставить фокус на перше поле з помилкою).
 
 ## Форма заявки
 

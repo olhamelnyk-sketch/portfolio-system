@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import type { FormEvent, MouseEvent } from "react";
+import type { FormEvent } from "react";
 import { submitContact } from "@/app/actions";
 import {
   CONTACT_TEXT as T,
@@ -43,39 +43,38 @@ const FIELD_ID: Record<ContactField, string> = {
   message: "contact-message",
 };
 
+/** Фокус на перше за порядком полів поле з помилкою. */
+function focusFirstInvalid(errors: ContactErrors) {
+  const first = FIELD_ORDER.find((field) => errors[field]);
+  if (first) document.getElementById(FIELD_ID[first])?.focus();
+}
+
 type ContactFormProps = { className?: string };
 
 /**
  * Форма заявки в секції contact. Перевірки на кліку кнопки (не під час набору) і ті самі на сервері.
- * Помилки: зведення над формою (отримує фокус) + текст біля кожного поля.
+ * Помилки: текст і стан «помилка» біля кожного поля, без зведення над формою; фокус на першому полі з помилкою.
  * Успіх: форма зникає, текст з'являється в контейнері role="status", який є на сторінці завжди.
  * Збій надсилання листа: форма лишається з введеним, над нею повідомлення про збій (той самий контейнер).
  */
 export function ContactForm({ className }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(submitContact, INITIAL_STATE);
   const [clientErrors, setClientErrors] = useState<ContactErrors | null>(null);
-  const [focusRequest, setFocusRequest] = useState(0);
-  const summaryRef = useRef<HTMLDivElement>(null);
   // Захист від повторного надсилання, поки відповідь сервера ще не прийшла.
   const sendingRef = useRef(false);
 
   const errors = clientErrors ?? state.errors;
-  const errorFields = FIELD_ORDER.filter((field) => errors[field]);
   // «send another message»: ховаємо успіх і показуємо порожню форму (наступна відповідь сервера — новий state).
   const [dismissed, setDismissed] = useState<ContactState | null>(null);
   const success = state.status === "success" && state !== dismissed;
   // Збій надсилання: поля в порядку, лист не пішов. Поки йде нове надсилання, повідомлення ховаємо.
   const failed = state.status === "failed" && !pending;
 
-  // Відповідь сервера: знімаємо блокування; якщо є помилки, фокус на зведення.
+  // Відповідь сервера: знімаємо блокування; якщо є помилки, фокус на перше поле з помилкою.
   useEffect(() => {
     sendingRef.current = false;
-    if (state.status === "error") setFocusRequest((n) => n + 1);
+    if (state.status === "error") focusFirstInvalid(state.errors);
   }, [state]);
-
-  useEffect(() => {
-    if (focusRequest > 0) summaryRef.current?.focus();
-  }, [focusRequest]);
 
   // Кнопка «send another message» зникає разом з успіхом, тож фокус переходить на перше поле.
   useEffect(() => {
@@ -92,16 +91,11 @@ export function ContactForm({ className }: ContactFormProps) {
       // Помилки в браузері: серверну функцію не викликаємо, введене лишається в полях.
       event.preventDefault();
       setClientErrors(found);
-      setFocusRequest((n) => n + 1);
+      focusFirstInvalid(found);
       return;
     }
     setClientErrors(null);
     sendingRef.current = true;
-  }
-
-  function focusField(event: MouseEvent<HTMLAnchorElement>, field: ContactField) {
-    event.preventDefault();
-    document.getElementById(FIELD_ID[field])?.focus();
   }
 
   return (
@@ -129,39 +123,13 @@ export function ContactForm({ className }: ContactFormProps) {
       </div>
 
       {success && (
-        <Button variant="outline" onClick={() => setDismissed(state)} className="mt-6 w-full min-[641px]:w-auto">
+        <Button onClick={() => setDismissed(state)} className="mt-6 w-full min-[641px]:w-auto">
           {T.sendAnother}
         </Button>
       )}
 
       {!success && (
         <>
-          {errorFields.length > 0 && (
-            <div
-              ref={summaryRef}
-              tabIndex={-1}
-              aria-labelledby="contact-summary-title"
-              className="mt-8 border border-danger p-6"
-            >
-              <h4 id="contact-summary-title" className="font-body text-body font-bold leading-text text-text">
-                {T.summaryTitle}
-              </h4>
-              <ul className="mt-3 flex flex-col gap-2">
-                {errorFields.map((field) => (
-                  <li key={field}>
-                    <a
-                      href={`#${FIELD_ID[field]}`}
-                      onClick={(event) => focusField(event, field)}
-                      className="font-body text-body leading-text text-danger underline decoration-1 underline-offset-4 hover:no-underline"
-                    >
-                      {T.labels[field]}: {errors[field]}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
           <form action={formAction} onSubmit={handleSubmit} noValidate className="mt-8 flex flex-col gap-6">
             <FormField
               id={FIELD_ID.name}

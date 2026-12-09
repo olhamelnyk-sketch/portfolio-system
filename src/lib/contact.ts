@@ -28,9 +28,8 @@ export const CONTACT_TEXT = {
   labels: { name: "Name", email: "Email", message: "Message" },
   placeholders: { name: "Your name", email: "Your email address", message: "Write your message..." },
   messageHint: "Up to 1000 characters.",
-  submit: "Send message",
+  submit: "send message",
   sending: "Sending…",
-  summaryTitle: "Please fix the following:",
   errors: {
     nameEmpty: "Please fill in this field.",
     emailEmpty: "Please fill in this field.",
@@ -49,7 +48,7 @@ export const CONTACT_TEXT = {
   },
 } as const;
 
-/** Порядок полів у формі: у ньому ж стоять помилки в зведенні. */
+/** Порядок полів у формі: у ньому ж фокус переходить на перше поле з помилкою. */
 export const FIELD_ORDER: ContactField[] = ["name", "email", "message"];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
