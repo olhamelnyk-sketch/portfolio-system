@@ -21,21 +21,27 @@ export function AboutTeaser() {
           />
         </div>
 
-        <div className="flex flex-col min-[641px]:col-start-2 min-[641px]:row-span-2 min-[641px]:row-start-1">
-          {/* Заголовок і текст однієї ширини (572px), тож мають спільний правий край. */}
-          <p className="max-w-[572px] font-display text-about-lead font-medium leading-text tracking-tight text-text">
-            I’m a Junior UX/UI Designer with a background in architecture
-          </p>
-          <p className="mt-4 max-w-[572px] font-body text-body font-normal leading-text text-text-body">
-            My experience in architecture taught me to look beyond individual elements
-            and understand how everything works together. I developed a structured
-            approach to problem-solving, a strong sense of visual balance and attention
-            to detail.
-          </p>
-          <p className="mt-4 max-w-[572px] font-body text-body font-normal leading-text text-text-body">
-            Now, I bring these skills into digital design, focusing on creating intuitive
-            experiences where functionality and visual clarity work hand in hand.
-          </p>
+        <div className="min-[641px]:col-start-2 min-[641px]:row-span-2 min-[641px]:row-start-1">
+          {/* Ширину блоку задає заголовок (w-fit, до 572px); абзаци не розширюють блок (w-0) і
+              тягнуться на всю його ширину (min-w-full), тож правий край у них спільний із заголовком. */}
+          <div className="flex w-fit max-w-[572px] flex-col">
+            <p className="font-display text-about-lead font-medium leading-text tracking-tight text-text">
+              {/* «a background» не розривається (телефон); з lg «in architecture» з нового рядка. */}
+              I’m a Junior UX/UI Designer with a{"\u00a0"}background{" "}
+              <br className="hidden lg:block" />
+              in architecture
+            </p>
+            <p className="mt-4 w-0 min-w-full font-body text-body font-normal leading-text text-text-body">
+              My experience in architecture taught me to look beyond individual elements
+              and understand how everything works together. I developed a structured
+              approach to problem-solving, a strong sense of visual balance and attention
+              to detail.
+            </p>
+            <p className="mt-4 w-0 min-w-full font-body text-body font-normal leading-text text-text-body">
+              Now, I bring these skills into digital design, focusing on creating intuitive
+              experiences where functionality and visual clarity work hand in hand.
+            </p>
+          </div>
         </div>
 
         <Button
