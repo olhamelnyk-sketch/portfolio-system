@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**Що це.** Кнопка й посилання-кнопка сайту: «see work», «contact me», «download CV». Без \`href\` це \`<button>\`, з \`href\` — посилання (\`next/link\`).
+**Що це.** Кнопка й посилання-кнопка сайту: «see work», «contact me». Без \`href\` це \`<button>\`, з \`href\` — посилання (\`next/link\`).
 
 **Параметри.**
 - \`variant\`: \`primary\` (за замовчуванням), \`outline\` або \`tertiary\` (той самий вигляд, що в ArrowLink «view all projects», стрілку (за потреби) додають у вмісті кнопки: текст без підкреслення, рамки, фону, відступів і мінімальної висоти; наведення → \`accent\`; для другорядних дій, напр. «send another message»).
