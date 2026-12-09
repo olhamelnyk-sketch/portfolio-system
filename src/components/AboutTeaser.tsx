@@ -22,15 +22,19 @@ export function AboutTeaser() {
         </div>
 
         <div className="flex flex-col min-[641px]:col-start-2 min-[641px]:row-span-2 min-[641px]:row-start-1">
-          <p className="max-w-[407px] font-display text-about-lead font-medium leading-text tracking-tight text-text">
+          {/* Заголовок і текст однієї ширини (572px), тож мають спільний правий край. */}
+          <p className="max-w-[572px] font-display text-about-lead font-medium leading-text tracking-tight text-text">
             I’m a Junior UX/UI Designer with a background in architecture
           </p>
           <p className="mt-4 max-w-[572px] font-body text-body font-normal leading-text text-text-body">
-            My architectural background shaped the way I approach design — thinking
-            in systems, understanding structure and paying attention to detail.
-            <br />
-            Today, I apply this perspective to creating clear, intuitive digital
-            products.
+            My experience in architecture taught me to look beyond individual elements
+            and understand how everything works together. I developed a structured
+            approach to problem-solving, a strong sense of visual balance and attention
+            to detail.
+          </p>
+          <p className="mt-4 max-w-[572px] font-body text-body font-normal leading-text text-text-body">
+            Now, I bring these skills into digital design, focusing on creating intuitive
+            experiences where functionality and visual clarity work hand in hand.
           </p>
         </div>
 
