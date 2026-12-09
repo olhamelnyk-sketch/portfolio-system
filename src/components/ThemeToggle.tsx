@@ -20,7 +20,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   const classes = [
     "inline-flex size-[36px] cursor-pointer items-center justify-center rounded-control",
     "border border-text bg-transparent text-text transition-colors sm:size-[42px]",
-    "hover:border-accent hover:text-accent",
+    "hover:border-accent hover:bg-accent-tint hover:text-accent",
     className,
   ]
     .filter(Boolean)
