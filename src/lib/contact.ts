@@ -39,9 +39,10 @@ export const CONTACT_TEXT = {
     messageTooLong: "Message must be 1000 characters or fewer.",
   },
   success: {
-    title: "Message sent successfully",
-    text: "Thank you for reaching out. I'll get back to you within one business day.",
+    title: "Thank you for your message",
+    text: "Your message has been received. I will respond within one business day.",
   },
+  sendAnother: "send another message",
   failure: {
     title: "Something went wrong",
     text: "Your message couldn't be sent. Please try again or contact me directly by email.",

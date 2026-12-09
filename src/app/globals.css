@@ -27,6 +27,7 @@
   --footer-bg: #6f6a68;
   --footer-text: #ffffff;
   --danger: #c41e5a;
+  --success: #276b2b;
   --status-border: #d8d8d8;
 
   /* Фіксований статусний колір «open to work» (не залежить від теми): крапка й кільце */
@@ -53,6 +54,7 @@
     --footer-bg: #202125;
     --footer-text: #b5b2af;
     --danger: #ff6b9a;
+    --success: #5fb768;
     --status-border: #3f4147;
     color-scheme: dark;
   }
@@ -74,6 +76,7 @@
   --footer-bg: #202125;
   --footer-text: #b5b2af;
   --danger: #ff6b9a;
+  --success: #5fb768;
   --status-border: #3f4147;
   color-scheme: dark;
 }
@@ -139,6 +142,7 @@
   --color-footer-bg: var(--footer-bg);
   --color-footer-text: var(--footer-text);
   --color-danger: var(--danger);
+  --color-success: var(--success);
   --color-status-dot: var(--status-dot);
   --color-status-ring: var(--status-ring);
   --color-status-border: var(--status-border);
@@ -242,6 +246,34 @@ body {
   .status-dot-ring {
     animation: none;
     display: none;
+  }
+}
+
+/* ---------- Анімація: успіх форми (кружечок, потім галочка) ---------- */
+/* Контури мають pathLength=1: штрих «малюється» зміною stroke-dashoffset від 1 до 0. */
+@keyframes success-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.success-mark-circle,
+.success-mark-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: success-draw 0.5s ease-out forwards;
+}
+
+.success-mark-check {
+  animation-duration: 0.35s;
+  animation-delay: 0.45s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success-mark-circle,
+  .success-mark-check {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
 

@@ -11,10 +11,31 @@ import {
   readValues,
   validateContact,
 } from "@/lib/contact";
-import type { ContactErrors, ContactField } from "@/lib/contact";
+import type { ContactErrors, ContactField, ContactState } from "@/lib/contact";
 import { Button } from "./Button";
 import { FormField } from "./FormField";
 import { Icon } from "./Icon";
+
+/** Кружечок (`line`) і галочка (`success`), що малюються по черзі (анімація в globals.css). */
+function SuccessMark() {
+  return (
+    <svg
+      width={28}
+      height={28}
+      viewBox="0 0 28 28"
+      fill="none"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className="shrink-0"
+    >
+      <circle className="success-mark-circle stroke-line" cx="14" cy="14" r="12.5" pathLength={1} />
+      <path className="success-mark-check stroke-success" d="M8.5 14.5l3.8 3.8 7.2-8" pathLength={1} />
+    </svg>
+  );
+}
 
 const FIELD_ID: Record<ContactField, string> = {
   name: "contact-name",
@@ -40,7 +61,9 @@ export function ContactForm({ className }: ContactFormProps) {
 
   const errors = clientErrors ?? state.errors;
   const errorFields = FIELD_ORDER.filter((field) => errors[field]);
-  const success = state.status === "success";
+  // «send another message»: ховаємо успіх і показуємо порожню форму (наступна відповідь сервера — новий state).
+  const [dismissed, setDismissed] = useState<ContactState | null>(null);
+  const success = state.status === "success" && state !== dismissed;
   // Збій надсилання: поля в порядку, лист не пішов. Поки йде нове надсилання, повідомлення ховаємо.
   const failed = state.status === "failed" && !pending;
 
@@ -53,6 +76,11 @@ export function ContactForm({ className }: ContactFormProps) {
   useEffect(() => {
     if (focusRequest > 0) summaryRef.current?.focus();
   }, [focusRequest]);
+
+  // Кнопка «send another message» зникає разом з успіхом, тож фокус переходить на перше поле.
+  useEffect(() => {
+    if (dismissed) document.getElementById(FIELD_ID.name)?.focus();
+  }, [dismissed]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     if (pending || sendingRef.current) {
@@ -85,7 +113,10 @@ export function ContactForm({ className }: ContactFormProps) {
       <div role="status" className="font-body text-body leading-text text-text">
         {success && (
           <div className="mt-8">
-            <p className="font-bold">{T.success.title}</p>
+            <p className="flex items-center gap-3 font-bold text-success">
+              <SuccessMark />
+              {T.success.title}
+            </p>
             <p className="mt-2 text-text-body">{T.success.text}</p>
           </div>
         )}
@@ -96,6 +127,12 @@ export function ContactForm({ className }: ContactFormProps) {
           </div>
         )}
       </div>
+
+      {success && (
+        <Button variant="outline" onClick={() => setDismissed(state)} className="mt-6 w-full min-[641px]:w-auto">
+          {T.sendAnother}
+        </Button>
+      )}
 
       {!success && (
         <>
