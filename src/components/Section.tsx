@@ -12,6 +12,8 @@ type SectionProps = {
   className?: string;
   /** Відступ між міткою й вмістом (за замовчуванням 32px, від 641px — 64px). */
   contentClassName?: string;
+  /** Нижній відступ секції (за замовчуванням `--section-pad`); для останньої секції перед футером. */
+  bottomClassName?: string;
   children: ReactNode;
 };
 
@@ -19,7 +21,7 @@ type SectionProps = {
  * Секція: мітка + вміст. Вертикальний відступ `--section-pad`,
  * бічне поле `--gutter`, колонка до `--container-page`, внизу лінія `line`.
  */
-export function Section({ label, id, action, divider = true, className, contentClassName, children }: SectionProps) {
+export function Section({ label, id, action, divider = true, className, contentClassName, bottomClassName, children }: SectionProps) {
   const labelId = id ? `${id}-label` : undefined;
 
   return (
@@ -35,7 +37,8 @@ export function Section({ label, id, action, divider = true, className, contentC
     >
       <div
         className={[
-          "mx-auto max-w-page py-section",
+          "mx-auto max-w-page pt-section",
+          bottomClassName ?? "pb-section",
           divider && "border-b border-line",
         ]
           .filter(Boolean)

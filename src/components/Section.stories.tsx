@@ -22,6 +22,7 @@ const meta: Meta<Args> = {
 - \`action\`: дія праворуч від мітки (наприклад, посилання).
 - \`divider\`: лінія \`line\` внизу секції (за замовчуванням є; для останньої секції перед футером вимикай).
 - \`contentClassName\`: відступ між міткою й вмістом (за замовчуванням 32px, від 641px 64px).
+- \`bottomClassName\`: нижній відступ секції (за замовчуванням \`--section-pad\`); Contact ставить 100px до футера на всіх екранах.
 - \`className\`, \`children\`.
 
 **Варіанти й стани.**
@@ -53,6 +54,7 @@ import { Section } from "@/components/Section";
     action: { table: { disable: true } },
     className: { table: { disable: true } },
     contentClassName: { table: { disable: true } },
+    bottomClassName: { table: { disable: true } },
     children: { table: { disable: true } },
   },
   args: { label: 'selected work', divider: true, hasAction: false, id: 'demo' },
