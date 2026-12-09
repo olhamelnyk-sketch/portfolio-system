@@ -75,7 +75,7 @@ export function ContactForm({ className }: ContactFormProps) {
 
   return (
     <div className={["max-w-[728px]", className].filter(Boolean).join(" ")}>
-      <h3 className="font-display text-title font-bold text-text">{T.title}</h3>
+      <h3 className="font-display text-about-lead font-medium leading-text tracking-tight text-text">{T.title}</h3>
       <p className="mt-4 font-body text-body font-normal leading-text text-text-body">{T.lead}</p>
 
       <div role="status" className="font-body text-body leading-text text-text">
