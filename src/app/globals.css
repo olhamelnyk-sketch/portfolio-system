@@ -21,7 +21,7 @@
   --text-body: #4e5158;
   --accent: #b9401a;
   --on-accent: #ffffff;
-  --accent-hover: #b62d02; /* наведення на соціконки; у темній темі трохи темніший accent */
+  --accent-hover: #b62d02; /* наведення на соціконки лише в темній темі (там трохи темніший accent); у світлій соціконки при наведенні колір не міняють */
   --btn-bg: #272a30;
   --btn-text: #ffffff;
   --btn-hover-bg: var(--accent);
