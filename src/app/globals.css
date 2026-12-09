@@ -21,7 +21,7 @@
   --text-body: #4e5158;
   --accent: #b9401a;
   --on-accent: #ffffff;
-  --accent-hover: #b62d02; /* однаковий в обох темах: наведення на соціконки */
+  --accent-hover: #b62d02; /* наведення на соціконки; у темній темі трохи темніший accent */
   --btn-bg: #272a30;
   --btn-text: #ffffff;
   --btn-hover-bg: var(--accent);
@@ -53,7 +53,8 @@
     --on-accent: #141517;
     --btn-bg: #f0764d;
     --btn-text: #141517;
-    --btn-hover-bg: #de623a;
+    --accent-hover: #de623a;
+    --btn-hover-bg: var(--accent-hover);
     --btn-hover-text: #141517;
     --placeholder: #2a2b30;
     --footer-bg: #202125;
@@ -77,7 +78,8 @@
   --on-accent: #141517;
   --btn-bg: #f0764d;
   --btn-text: #141517;
-  --btn-hover-bg: #de623a;
+  --accent-hover: #de623a;
+  --btn-hover-bg: var(--accent-hover);
   --btn-hover-text: #141517;
   --placeholder: #2a2b30;
   --footer-bg: #202125;

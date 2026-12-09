@@ -20,7 +20,7 @@ const meta: Meta<Args> = {
 
 **Варіанти й стани.**
 - Значок сам не інтерактивний і має \`aria-hidden\`. Клікабельним його робить посилання навколо: дай йому \`aria-label\` («LinkedIn», «Behance»).
-- Колір \`currentColor\`: \`text\` за замовчуванням, \`hover:text-accent-hover\` на посиланні (у Contact іконки \`accent\`, при наведенні \`accent-hover\`: #b62d02 в обох темах).
+- Колір \`currentColor\`: \`text\` за замовчуванням, \`hover:text-accent-hover\` на посиланні (у Contact іконки \`accent\`, при наведенні \`accent-hover\`: у світлій темі #b62d02, у темній трохи темніший акцент #de623a, як на кнопці).
 
 **Токени.** \`text\`, \`accent\` (через клас на посиланні).
 
