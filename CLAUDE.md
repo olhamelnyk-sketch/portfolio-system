@@ -28,7 +28,7 @@
 
 ## Компоненти
 
-Лежать у `src/components`: `Button` (`primary`, `outline`, `compact`, `thin`), `FormField`, `Navigation`, `ArrowLink`, `Icon`, `StatusBadge`, `ThemeToggle`, `WorkCard`, `Section`, `Header` + `SmartHeader` + `SectionNavLink`, `Footer`, `BrainDrawing`, `CopyEmail`, `SocialIcons`; секції головної: `Hero`, `SelectedWork`, `AboutTeaser`, `Contact`. Перш ніж робити нове, перевір, чи немає вже такого.
+Лежать у `src/components`: `Button` (`primary`, `outline`, `compact`, `thin`), `FormField` (+ `ContactForm`), `Navigation`, `ArrowLink`, `Icon`, `StatusBadge`, `ThemeToggle`, `WorkCard`, `Section`, `Header` + `SmartHeader` + `SectionNavLink`, `Footer`, `BrainDrawing`, `CopyEmail`, `SocialIcons`; секції головної: `Hero`, `SelectedWork`, `AboutTeaser`, `Contact`. Перш ніж робити нове, перевір, чи немає вже такого.
 
 ## Storybook
 

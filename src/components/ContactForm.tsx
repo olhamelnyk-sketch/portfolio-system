@@ -1,0 +1,166 @@
+"use client";
+
+import { useActionState, useEffect, useRef, useState } from "react";
+import type { FormEvent, MouseEvent } from "react";
+import { submitContact } from "@/app/actions";
+import {
+  CONTACT_TEXT as T,
+  FIELD_ORDER,
+  INITIAL_STATE,
+  TRAP_FIELD,
+  readValues,
+  validateContact,
+} from "@/lib/contact";
+import type { ContactErrors, ContactField } from "@/lib/contact";
+import { Button } from "./Button";
+import { FormField } from "./FormField";
+import { Icon } from "./Icon";
+
+const FIELD_ID: Record<ContactField, string> = {
+  name: "contact-name",
+  email: "contact-email",
+  message: "contact-message",
+};
+
+type ContactFormProps = { className?: string };
+
+/**
+ * Форма заявки в секції contact. Перевірки на кліку кнопки (не під час набору) і ті самі на сервері.
+ * Помилки: зведення над формою (отримує фокус) + текст біля кожного поля.
+ * Успіх: форма зникає, текст з'являється в контейнері role="status", який є на сторінці завжди.
+ */
+export function ContactForm({ className }: ContactFormProps) {
+  const [state, formAction, pending] = useActionState(submitContact, INITIAL_STATE);
+  const [clientErrors, setClientErrors] = useState<ContactErrors | null>(null);
+  const [focusRequest, setFocusRequest] = useState(0);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  // Захист від повторного надсилання, поки відповідь сервера ще не прийшла.
+  const sendingRef = useRef(false);
+
+  const errors = clientErrors ?? state.errors;
+  const errorFields = FIELD_ORDER.filter((field) => errors[field]);
+  const success = state.status === "success";
+
+  // Відповідь сервера: знімаємо блокування; якщо є помилки, фокус на зведення.
+  useEffect(() => {
+    sendingRef.current = false;
+    if (state.status === "error") setFocusRequest((n) => n + 1);
+  }, [state]);
+
+  useEffect(() => {
+    if (focusRequest > 0) summaryRef.current?.focus();
+  }, [focusRequest]);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    if (pending || sendingRef.current) {
+      event.preventDefault();
+      return;
+    }
+    const found = validateContact(readValues(new FormData(event.currentTarget)));
+    if (Object.keys(found).length > 0) {
+      // Помилки в браузері: серверну функцію не викликаємо, введене лишається в полях.
+      event.preventDefault();
+      setClientErrors(found);
+      setFocusRequest((n) => n + 1);
+      return;
+    }
+    setClientErrors(null);
+    sendingRef.current = true;
+  }
+
+  function focusField(event: MouseEvent<HTMLAnchorElement>, field: ContactField) {
+    event.preventDefault();
+    document.getElementById(FIELD_ID[field])?.focus();
+  }
+
+  return (
+    <div className={["max-w-[728px]", className].filter(Boolean).join(" ")}>
+      <h3 className="font-display text-title font-bold text-text">{T.title}</h3>
+      <p className="mt-4 font-body text-body font-normal leading-text text-text-body">{T.lead}</p>
+
+      <div role="status" className="font-body text-body leading-text text-text">
+        {success && <p className="mt-8">{T.success}</p>}
+      </div>
+
+      {!success && (
+        <>
+          {errorFields.length > 0 && (
+            <div
+              ref={summaryRef}
+              tabIndex={-1}
+              aria-labelledby="contact-summary-title"
+              className="mt-8 border border-danger p-6"
+            >
+              <h4 id="contact-summary-title" className="font-body text-body font-bold leading-text text-text">
+                {T.summaryTitle}
+              </h4>
+              <ul className="mt-3 flex flex-col gap-2">
+                {errorFields.map((field) => (
+                  <li key={field}>
+                    <a
+                      href={`#${FIELD_ID[field]}`}
+                      onClick={(event) => focusField(event, field)}
+                      className="font-body text-body leading-text text-danger underline decoration-1 underline-offset-4 hover:no-underline"
+                    >
+                      {errors[field]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <form action={formAction} onSubmit={handleSubmit} noValidate className="mt-8 flex flex-col gap-6">
+            <FormField
+              id={FIELD_ID.name}
+              name="name"
+              label={T.labels.name}
+              placeholder={T.placeholders.name}
+              autoComplete="name"
+              defaultValue={state.values.name}
+              error={errors.name}
+            />
+            <FormField
+              id={FIELD_ID.email}
+              name="email"
+              type="email"
+              label={T.labels.email}
+              placeholder={T.placeholders.email}
+              autoComplete="email"
+              defaultValue={state.values.email}
+              error={errors.email}
+            />
+            <FormField
+              multiline
+              id={FIELD_ID.message}
+              name="message"
+              label={T.labels.message}
+              placeholder={T.placeholders.message}
+              hint={T.messageHint}
+              defaultValue={state.values.message}
+              error={errors.message}
+            />
+
+            {/* Пастка для ботів: не видно, не в Tab, прихована від скрінрідерів. */}
+            <div aria-hidden="true" className="sr-only">
+              <label htmlFor="contact-check">Не заповнюйте це поле</label>
+              <input id="contact-check" name={TRAP_FIELD} type="text" tabIndex={-1} autoComplete="off" />
+            </div>
+
+            <div className="pt-2">
+              <Button type="submit" disabled={pending} className="w-full min-[641px]:w-auto">
+                {pending ? (
+                  T.sending
+                ) : (
+                  <>
+                    {T.submit} <Icon name="arrow-right" />
+                  </>
+                )}
+              </Button>
+            </div>
+          </form>
+        </>
+      )}
+    </div>
+  );
+}

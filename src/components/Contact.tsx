@@ -1,3 +1,4 @@
+import { ContactForm } from "./ContactForm";
 import { CopyEmail } from "./CopyEmail";
 import { Section } from "./Section";
 import { BehanceIcon, LinkedInIcon } from "./SocialIcons";
@@ -47,6 +48,8 @@ export function Contact() {
           </div>
         </div>
       </div>
+
+      <ContactForm className="mt-12 min-[641px]:mt-16" />
     </Section>
   );
 }

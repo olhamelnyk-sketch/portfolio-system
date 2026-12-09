@@ -12,7 +12,7 @@ const meta = {
 **Що це.** Набір лінійних іконок сайту. Малюються кольором тексту (\`currentColor\`), тому йдуть за темою й станом елемента.
 
 **Параметри.**
-- \`name\`: \`moon\`, \`sun\`, \`download\`, \`copy\`, \`check\`, \`arrow-up-right\`, \`error\`, \`menu\`, \`close\`.
+- \`name\`: \`moon\`, \`sun\`, \`download\`, \`copy\`, \`check\`, \`arrow-up-right\`, \`arrow-right\`, \`error\`, \`menu\`, \`close\`.
 - \`size\`: розмір у px (за замовчуванням 20).
 - Решта атрибутів \`<svg>\` (наприклад, \`className\`, \`strokeWidth\`).
 
@@ -39,7 +39,7 @@ import { Icon } from "@/components/Icon";
   argTypes: {
     name: {
       control: 'select',
-      options: ['moon', 'sun', 'download', 'copy', 'check', 'arrow-up-right', 'error', 'menu', 'close'],
+      options: ['moon', 'sun', 'download', 'copy', 'check', 'arrow-up-right', 'arrow-right', 'error', 'menu', 'close'],
     },
     size: { control: { type: 'number', min: 12, max: 64, step: 4 } },
   },
