@@ -22,7 +22,7 @@ const meta = {
 - Пастка для ботів: приховане поле \`form_check\`; якщо заповнене, сервер відповідає успіхом і нічого не робить.
 - Адаптив: одна колонка до 728px; на телефоні (до 640px) кнопка на всю ширину.
 
-**Токени.** \`text\`, \`text-body\`, \`danger\`, \`success\`, \`font-display\`, \`font-body\`, \`text-about-lead\`, \`tracking-tight\`, \`text-body\`, \`text-small\`, \`rounded-card\`.
+**Токени.** \`text\`, \`text-body\`, \`danger\`, \`success\`, \`font-display\`, \`font-body\`, \`text-title\`, \`text-body\`, \`text-small\`, \`rounded-card\`.
 
 **Коли використовувати.** Один раз, у секції Contact на головній.
 
