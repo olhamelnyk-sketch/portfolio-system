@@ -113,22 +113,34 @@ export function ContactForm({ className }: ContactFormProps) {
       el.style.width = `${MARK_SIZE}px`;
       el.style.height = `${MARK_SIZE}px`;
     }
-    // Висота блоку плавно йде від поточної до природної (висоти успіху) за той самий час, що й згортання полів,
-    // тож футер підтягується разом із зникненням форми, а не після появи тексту.
+    // Висота блоку (з тією самою кривою, що й згортання полів) йде від поточної до висоти успіху,
+    // тож футер підтягується рівно ту секунду, поки форма зникає, і зупиняється разом з нею.
     const root = rootRef.current;
-    if (root && !reduce) {
+    const form = root?.querySelector("form");
+    const placeholder = root?.querySelector<HTMLElement>("[data-success-space]");
+    if (root && form && placeholder && !reduce) {
+      const from = root.offsetHeight;
+      // Висота успіху = поточна висота блоку мінус форма (з її верхнім відступом) плюс невидимий дубль успіху.
+      const formBox = form.offsetHeight + parseFloat(getComputedStyle(form).marginTop);
+      const to = from - formBox + placeholder.offsetHeight;
       root.style.transition = "none";
-      root.style.minHeight = `${root.offsetHeight}px`;
+      root.style.height = `${from}px`;
       void root.offsetHeight;
-      root.style.transition = `min-height ${LEAVE_MS}ms ease-in-out`;
-      root.style.minHeight = "0px";
+      root.style.transition = `height ${LEAVE_MS}ms ease-in-out`;
+      root.style.height = `${to}px`;
     }
-    const timer = setTimeout(() => setShown(state), reduce ? 0 : LEAVE_MS);
+    const timer = setTimeout(() => {
+      setShown(state);
+      if (root) {
+        root.style.transition = "";
+        root.style.height = "";
+      }
+    }, reduce ? 0 : LEAVE_MS);
     return () => {
       clearTimeout(timer);
       if (root) {
         root.style.transition = "";
-        root.style.minHeight = "";
+        root.style.height = "";
       }
     };
   }, [succeeded, state]);
@@ -192,7 +204,7 @@ export function ContactForm({ className }: ContactFormProps) {
           вже дорівнює висоті успіху (невидимий дубль), тож текст при появі нічого не зсуває. */}
       <div className="grid">
         {leaving && (
-          <div aria-hidden="true" className="invisible col-start-1 row-start-1">
+          <div aria-hidden="true" data-success-space className="invisible col-start-1 row-start-1 self-start">
             <div className="mt-8 font-body text-body leading-text">
               <p className="flex items-center gap-3 font-bold">
                 <span className="size-7 shrink-0" />
