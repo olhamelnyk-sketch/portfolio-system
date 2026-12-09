@@ -55,6 +55,13 @@ function focusFirstInvalid(errors: ContactErrors) {
  * (рамка `line`), потім ще 1000 у ньому малюється галочка. Далі проявляється текст (1000, див. .fade-in).
  */
 const LEAVE_MS = 2000;
+/**
+ * Висота блоку форми тримається незмінною на весь перехід, щоб футер і сторінка не стрибали (і щоб браузер
+ * не підтягував прокрутку, коли сторінка раптом коротшає). Після появи тексту й кнопки висота ще HOLD_MS
+ * стоїть, потім за RELEASE_MS плавно стає природною.
+ */
+const HOLD_MS = 2500;
+const RELEASE_MS = 1500;
 /** Діаметр кружечка (px): збігається з SuccessMark. */
 const MARK_SIZE = 28;
 
@@ -73,6 +80,7 @@ export function ContactForm({ className }: ContactFormProps) {
   // Захист від повторного надсилання, поки відповідь сервера ще не прийшла.
   const sendingRef = useRef(false);
   const morphRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   const errors = clientErrors ?? state.errors;
   // «send another message»: ховаємо успіх і показуємо порожню форму (наступна відповідь сервера — новий state).
@@ -105,8 +113,25 @@ export function ContactForm({ className }: ContactFormProps) {
       el.style.width = `${MARK_SIZE}px`;
       el.style.height = `${MARK_SIZE}px`;
     }
+    const root = rootRef.current;
+    if (root && !reduce) {
+      root.style.transition = "none";
+      root.style.minHeight = `${root.offsetHeight}px`;
+    }
     const timer = setTimeout(() => setShown(state), reduce ? 0 : LEAVE_MS);
-    return () => clearTimeout(timer);
+    const release = setTimeout(() => {
+      if (!root) return;
+      root.style.transition = `min-height ${RELEASE_MS}ms ease-in-out`;
+      root.style.minHeight = "0px";
+    }, LEAVE_MS + HOLD_MS);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(release);
+      if (root) {
+        root.style.transition = "";
+        root.style.minHeight = "";
+      }
+    };
   }, [succeeded, state]);
 
   // Кнопка «send another message» зникає разом з успіхом, тож фокус переходить на перше поле.
@@ -132,7 +157,7 @@ export function ContactForm({ className }: ContactFormProps) {
   }
 
   return (
-    <div className={["max-w-[728px]", className].filter(Boolean).join(" ")}>
+    <div ref={rootRef} className={["max-w-[728px]", className].filter(Boolean).join(" ")}>
       <h3 className="font-display text-about-lead font-medium leading-text tracking-tight text-text">{T.title}</h3>
       <p className="mt-4 font-body text-body font-normal leading-text text-text-body">{T.lead}</p>
 
