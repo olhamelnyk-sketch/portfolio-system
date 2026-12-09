@@ -28,7 +28,9 @@ const meta: Meta<Args> = {
 - \`multiline\`: багаторядкове поле (\`<textarea>\`, 5 рядків, висоту можна тягнути).
 - \`hint\`: підказка під полем (\`text-small\`, \`text-body\`), напр. ліміт символів. Поки є помилка, замість підказки показано помилку; \`aria-describedby\` веде на те, що видно.
 - \`disabled\`: вимкнене поле.
-- \`defaultValue\` / \`value\`, \`placeholder\`, \`type\`, \`name\`, \`id\` та решта атрибутів \`<input>\`.
+- \`id\`: власний id поля. Потрібен, коли на поле веде посилання, напр. зі зведення помилок форми (\`href="#contact-email"\`). Без нього id створюється автоматично. Від нього утворюються id помилки (\`<id>-error\`) і підказки (\`<id>-hint\`).
+- \`autoComplete\`: підказка браузеру для автозаповнення (\`name\`, \`email\`); для поля-пастки \`off\`.
+- \`defaultValue\` / \`value\`, \`placeholder\`, \`type\`, \`name\` та решта атрибутів \`<input>\` (або \`<textarea>\` з \`multiline\`).
 
 **Варіанти й стани.**
 - Default: межа \`text-body\`, фон \`surface\`, кути \`rounded-card\` (прямі).
@@ -47,7 +49,7 @@ const meta: Meta<Args> = {
 \`\`\`tsx
 import { FormField } from "@/components/FormField";
 
-<FormField label="Email" name="email" type="email" />
+<FormField id="contact-email" label="Email" name="email" type="email" autoComplete="email" />
 <FormField label="Email" error="Введіть пошту у форматі name@mail.com" />
 <FormField label="Message" name="message" multiline hint="Up to 1000 characters." />
 \`\`\`
