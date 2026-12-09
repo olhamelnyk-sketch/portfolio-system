@@ -9,11 +9,20 @@ type Common = {
   error?: string;
   /** Підказка під полем (напр. ліміт символів). Поки є помилка, замість неї показано помилку. */
   hint?: string;
+  /**
+   * Лічильник символів під полем справа, скільки ще лишилось: «763 left». Показується, поки немає помилки
+   * (замість `hint`). Коли лишається менше 100 символів, стає жирнішим і кольору заголовків;
+   * при перевищенні: «over by 5», `danger` з іконкою.
+   */
+  counter?: { value: number; max: number };
   className?: string;
 };
 
 type InputFieldProps = Common & { multiline?: false } & Omit<ComponentPropsWithoutRef<"input">, "className">;
 type TextareaFieldProps = Common & { multiline: true } & Omit<ComponentPropsWithoutRef<"textarea">, "className">;
+
+/** Скільки символів лишається до ліміту, коли лічильник стає помітнішим. */
+const COUNTER_WARN = 100;
 
 export type FormFieldProps = InputFieldProps | TextareaFieldProps;
 
@@ -23,12 +32,15 @@ export type FormFieldProps = InputFieldProps | TextareaFieldProps;
  * перед нею візуально прихований префікс «Помилка:». Без помилки `aria-describedby` веде на підказку.
  */
 export function FormField(props: FormFieldProps) {
-  const { label, error, hint, className, id, multiline, ...field } = props;
+  const { label, error, hint, counter, className, id, multiline, ...field } = props;
   const autoId = useId();
   const fieldId = id ?? autoId;
   const errorId = `${fieldId}-error`;
   const hintId = `${fieldId}-hint`;
-  const describedBy = error ? errorId : hint ? hintId : undefined;
+  const counterId = `${fieldId}-counter`;
+  const describedBy = error ? errorId : counter ? counterId : hint ? hintId : undefined;
+  const over = counter ? counter.value > counter.max : false;
+  const near = counter ? counter.max - counter.value < COUNTER_WARN : false;
 
   const fieldClass = [
     "w-full rounded-card border bg-surface px-6 py-3 font-body text-body leading-text text-text",
@@ -69,6 +81,18 @@ export function FormField(props: FormFieldProps) {
             </span>
             {error}
           </span>
+        </p>
+      ) : counter ? (
+        <p
+          id={counterId}
+          aria-live={over ? "polite" : undefined}
+          className={[
+            "mt-2 flex items-center justify-end gap-2 font-body text-small leading-loose",
+            over ? "font-bold text-danger" : near ? "font-bold text-text" : "text-text-body",
+          ].join(" ")}
+        >
+          {over && <Icon name="error" size={20} />}
+          {over ? `over by ${counter.value - counter.max}` : `${counter.max - counter.value} left`}
         </p>
       ) : (
         hint && (

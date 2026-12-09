@@ -8,6 +8,7 @@ import {
   EMPTY_VALUES,
   FIELD_ORDER,
   INITIAL_STATE,
+  MESSAGE_MAX,
   TRAP_FIELD,
   readValues,
   validateContact,
@@ -79,6 +80,8 @@ export function ContactForm({ className }: ContactFormProps) {
   const [clientErrors, setClientErrors] = useState<ContactErrors | null>(null);
   // Захист від повторного надсилання, поки відповідь сервера ще не прийшла.
   const sendingRef = useRef(false);
+  // Скільки символів у полі message зараз (null: ще не друкували, беремо збережене значення).
+  const [typedLength, setTypedLength] = useState<number | null>(null);
   const morphRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -93,6 +96,7 @@ export function ContactForm({ className }: ContactFormProps) {
   // Форма щойно повернулась після «send another message»: поля плавно розкриваються (.form-reveal).
   const reopened = state === dismissed;
   const values = reopened ? EMPTY_VALUES : state.values;
+  const messageLength = typedLength ?? Array.from(values.message).length;
   // Збій надсилання: поля в порядку, лист не пішов. Поки йде нове надсилання, повідомлення ховаємо.
   const failed = state.status === "failed" && !pending;
 
@@ -183,7 +187,10 @@ export function ContactForm({ className }: ContactFormProps) {
       </div>
 
       {success && (
-        <Button variant="tertiary" onClick={() => setDismissed(state)} className="fade-in-delayed mt-6">
+        <Button variant="tertiary" onClick={() => {
+            setTypedLength(null);
+            setDismissed(state);
+          }} className="fade-in-delayed mt-6">
           {T.sendAnother} <Icon name="arrow-right" />
         </Button>
       )}
@@ -251,7 +258,8 @@ export function ContactForm({ className }: ContactFormProps) {
                     name="message"
                     label={T.labels.message}
                     placeholder={T.placeholders.message}
-                    hint={T.messageHint}
+                    counter={{ value: messageLength, max: MESSAGE_MAX }}
+                    onChange={(event) => setTypedLength(Array.from(event.currentTarget.value).length)}
                     defaultValue={values.message}
                     error={errors.message}
                   />

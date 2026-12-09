@@ -27,7 +27,6 @@ export const CONTACT_TEXT = {
   lead: "For recruitment opportunities or questions about my work, feel free to get in touch.",
   labels: { name: "name", email: "email", message: "message" },
   placeholders: { name: "Your name", email: "Your email address", message: "Write your message..." },
-  messageHint: "Up to 1000 characters.",
   submit: "send a message",
   sending: "Sending…",
   errors: {

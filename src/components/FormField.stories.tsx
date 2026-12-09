@@ -7,6 +7,8 @@ type Args = {
   placeholder: string;
   multiline: boolean;
   hint: string;
+  counterValue: number;
+  counterMax: number;
   hasError: boolean;
   errorText: string;
   disabled: boolean;
@@ -26,6 +28,7 @@ const meta: Meta<Args> = {
 - \`label\`: текст підпису (обов'язковий, зв'язаний з полем через \`htmlFor\`).
 - \`error\`: текст помилки. Якщо заданий, поле в стані помилки (\`aria-invalid\`, текст під полем зв'язаний через \`aria-describedby\`).
 - \`multiline\`: багаторядкове поле (\`<textarea>\`, 5 рядків, висоту можна тягнути).
+- \`counter\`: лічильник символів під полем справа, скільки ще лишилось: «763 left» (\`{ value, max }\`). Показується, поки немає помилки, замість \`hint\`; \`text-small\`, \`text-body\`. Коли лишається менше 100 символів: жирний, колір \`text\`; при перевищенні: «over by 5», жирний \`danger\` з іконкою \`error\` і \`aria-live="polite"\`. Зв'язаний із полем через \`aria-describedby\`.
 - \`hint\`: підказка під полем (\`text-small\`, \`text-body\`), напр. ліміт символів. Поки є помилка, замість підказки показано помилку; \`aria-describedby\` веде на те, що видно.
 - \`disabled\`: вимкнене поле.
 - \`id\`: власний id поля. Потрібен, коли на поле треба вийти за id: посилання (\`href="#contact-email"\`) чи фокус із коду (так ContactForm ставить фокус на перше поле з помилкою). Без нього id створюється автоматично. Від нього утворюються id помилки (\`<id>-error\`) і підказки (\`<id>-hint\`).
@@ -63,6 +66,8 @@ import { FormField } from "@/components/FormField";
     placeholder: { control: 'text' },
     multiline: { control: 'boolean', description: 'Багаторядкове поле' },
     hint: { control: 'text', description: 'Підказка під полем' },
+    counterValue: { control: { type: 'number', min: 0, max: 1200 }, description: 'Лічильник: поточна кількість (лише для багаторядкового, 0 = без лічильника)' },
+    counterMax: { control: 'number', description: 'Лічильник: ліміт' },
     hasError: { control: 'boolean', description: 'Показати помилку' },
     errorText: { control: 'text', description: 'Текст помилки' },
     disabled: { control: 'boolean' },
@@ -73,6 +78,8 @@ import { FormField } from "@/components/FormField";
     placeholder: 'name@mail.com',
     multiline: false,
     hint: '',
+    counterValue: 0,
+    counterMax: 1000,
     hasError: false,
     errorText: 'Введіть пошту у форматі name@mail.com',
     disabled: false,
@@ -83,9 +90,10 @@ export default meta;
 type Story = StoryObj<Args>;
 
 export const Playground: Story = {
-  render: ({ hasError, errorText, multiline, hint, ...args }) => {
+  render: ({ hasError, errorText, multiline, hint, counterValue, counterMax, ...args }) => {
     const key = `${args.defaultValue}-${multiline}`;
-    const shared = { ...args, hint: hint || undefined, error: hasError ? errorText : undefined };
+    const counter = counterValue > 0 ? { value: counterValue, max: counterMax } : undefined;
+    const shared = { ...args, hint: hint || undefined, counter, error: hasError ? errorText : undefined };
     return multiline ? <FormField key={key} multiline {...shared} /> : <FormField key={key} {...shared} />;
   },
 };
