@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**Що це.** Форма заявки в секції «contact»: заголовок «Hiring enquiries», підзаголовок, поля Name, Email, Message і кнопка «send message». Серверна функція \`submitContact\` (\`src/app/actions.ts\`) перевіряє поля й надсилає лист через Resend (ключ у \`RESEND_API_KEY\`). У Storybook ключа немає, тож надсилання покаже стан збою.
+**Що це.** Форма заявки в секції «contact»: заголовок «Hiring enquiries», підзаголовок, поля Name, Email, Message і кнопка «send a message». Серверна функція \`submitContact\` (\`src/app/actions.ts\`) перевіряє поля й надсилає лист через Resend (ключ у \`RESEND_API_KEY\`). У Storybook ключа немає, тож надсилання покаже стан збою.
 
 **Параметри.** \`className\`: відступ зверху від сусіднього блоку. Тексти, перевірки й ліміт лежать у \`src/lib/contact.ts\`.
 

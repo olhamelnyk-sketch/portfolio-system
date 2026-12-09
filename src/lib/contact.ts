@@ -28,7 +28,7 @@ export const CONTACT_TEXT = {
   labels: { name: "Name", email: "Email", message: "Message" },
   placeholders: { name: "Your name", email: "Your email address", message: "Write your message..." },
   messageHint: "Up to 1000 characters.",
-  submit: "send message",
+  submit: "send a message",
   sending: "Sending…",
   errors: {
     nameEmpty: "Please fill in this field.",
