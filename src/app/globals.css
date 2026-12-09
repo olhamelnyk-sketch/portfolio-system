@@ -23,6 +23,8 @@
   --on-accent: #ffffff;
   --btn-bg: #272a30;
   --btn-text: #ffffff;
+  --btn-hover-bg: var(--accent);
+  --btn-hover-text: var(--on-accent);
   --placeholder: #bebebe;
   --footer-bg: #6f6a68;
   --footer-text: #ffffff;
@@ -48,8 +50,10 @@
     --text-body: #c6c3bf;
     --accent: #f0764d;
     --on-accent: #141517;
-    --btn-bg: #eceae7;
+    --btn-bg: #f0764d;
     --btn-text: #141517;
+    --btn-hover-bg: #ff9468;
+    --btn-hover-text: #141517;
     --placeholder: #2a2b30;
     --footer-bg: #202125;
     --footer-text: #b5b2af;
@@ -70,8 +74,10 @@
   --text-body: #c6c3bf;
   --accent: #f0764d;
   --on-accent: #141517;
-  --btn-bg: #eceae7;
+  --btn-bg: #f0764d;
   --btn-text: #141517;
+  --btn-hover-bg: #ff9468;
+  --btn-hover-text: #141517;
   --placeholder: #2a2b30;
   --footer-bg: #202125;
   --footer-text: #b5b2af;
@@ -138,6 +144,8 @@
   --color-on-accent: var(--on-accent);
   --color-btn-bg: var(--btn-bg);
   --color-btn-text: var(--btn-text);
+  --color-btn-hover-bg: var(--btn-hover-bg);
+  --color-btn-hover-text: var(--btn-hover-text);
   --color-placeholder: var(--placeholder);
   --color-footer-bg: var(--footer-bg);
   --color-footer-text: var(--footer-text);

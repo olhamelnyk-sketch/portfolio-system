@@ -19,13 +19,13 @@ const meta = {
 - \`href\`, \`className\`, \`children\` та решта атрибутів \`<button>\` / \`<a>\`.
 
 **Варіанти й стани.**
-- \`primary\`: \`bg-btn-bg\` і \`text-btn-text\`; наведення → \`bg-accent\` і \`text-on-accent\`.
+- \`primary\`: \`bg-btn-bg\` і \`text-btn-text\`; наведення → \`bg-btn-hover-bg\` і \`text-btn-hover-text\` (у світлій темі \`accent\` з \`on-accent\`, у темній яскравіший \`#ff9468\`; у темній темі сама кнопка акцентного кольору, щоб не виглядала сірою й неактивною).
 - \`outline\`: рамка \`border-text\`, текст \`text-text\`; наведення → рамка й текст \`accent\`, фон \`accent-tint\`.
 - Фокус з клавіатури (Tab): контур \`outline-accent\` з відступом від кнопки.
 - Disabled: напівпрозора, \`cursor-not-allowed\`, без наведення; пояснення під нею кольору \`text-body\`.
 - Шрифт \`font-body\` (Jura), розмір \`text-button\`, жирність 700 (у \`thin\` — 300). Кути \`rounded-card\` (прямі).
 
-**Токени.** \`btn-bg\`, \`btn-text\`, \`accent\`, \`on-accent\`, \`accent-tint\`, \`text\`, \`text-body\`, \`font-body\`, \`text-button\`, \`rounded-card\`.
+**Токени.** \`btn-bg\`, \`btn-text\`, \`btn-hover-bg\`, \`btn-hover-text\`, \`accent\`, \`on-accent\`, \`accent-tint\`, \`text\`, \`text-body\`, \`font-body\`, \`text-button\`, \`rounded-card\`.
 
 **Коли використовувати.** \`primary\` — головна дія блоку (одна на екран), \`outline\` — друга за важливістю. Для переходу на іншу сторінку чи якір став \`href\`, для дії на сторінці — кнопку. Вимикай кнопку лише з \`disabledReason\`, щоб було видно, чому вона недоступна. Для посилання зі стрілкою в тексті бери \`ArrowLink\`.
 
