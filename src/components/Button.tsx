@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useId } from "react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-type Variant = "primary" | "outline";
+type Variant = "primary" | "outline" | "tertiary";
 
 type Common = {
   variant?: Variant;
@@ -27,17 +27,20 @@ type AsButton = Common & {
 
 export type ButtonProps = AsLink | AsButton;
 
-// Заповнена: btn-bg, наведення → accent + on-accent.
+// Заповнена: btn-bg, наведення → accent + on-accent. Третинна: текст з підкресленням, наведення → accent.
 // З рамкою: рамка 1.5px text, наведення змінює рамку й текст на accent.
 const variants: Record<Variant, string> = {
   primary: "gap-2 bg-btn-bg text-btn-text",
   outline: "gap-0.5 border-[1.5px] border-text bg-transparent text-text transition-colors",
+  // Третинна: як ArrowLink («view all projects»), лише стрілку (за потреби) додають у children: текст Jura 700, без рамки, фону, відступів і мінімальної висоти.
+  tertiary: "gap-1 bg-transparent text-text",
 };
 
 // Наведення вимикається разом із кнопкою (aria-disabled).
 const hovers: Record<Variant, string> = {
   primary: "hover:bg-accent hover:text-on-accent",
   outline: "hover:border-accent hover:bg-accent-tint hover:text-accent",
+  tertiary: "hover:text-accent",
 };
 
 const base =
@@ -51,7 +54,8 @@ export function Button(props: ButtonProps) {
   const reasonId = useId();
   const isDisabled = props.href === undefined && Boolean(props.disabled);
   const outlineClass = thin ? variants.outline.replace("border-[1.5px]", "border") : variants.outline;
-  const classes = [base, thin ? "font-light" : "font-bold", compact ? (variant === "outline" ? "min-h-[40px] py-1" : "min-h-[40px] py-1.5") : (variant === "outline" ? "min-h-[47px] py-2" : "min-h-[47px] py-2.5"), variant === "outline" ? outlineClass : variants[variant], !isDisabled && hovers[variant], fullWidth && "w-full", className]
+  const baseClass = variant === "tertiary" ? base.replace(" px-6 min-[861px]:px-8", "") : base;
+  const classes = [baseClass, thin ? "font-light" : "font-bold", variant === "tertiary" ? "" : compact ? (variant === "outline" ? "min-h-[40px] py-1" : "min-h-[40px] py-1.5") : (variant === "outline" ? "min-h-[47px] py-2" : "min-h-[47px] py-2.5"), variant === "outline" ? outlineClass : variants[variant], !isDisabled && hovers[variant], fullWidth && "w-full", className]
     .filter(Boolean)
     .join(" ");
 

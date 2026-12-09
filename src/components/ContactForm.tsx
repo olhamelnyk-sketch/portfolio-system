@@ -17,7 +17,7 @@ import { Button } from "./Button";
 import { FormField } from "./FormField";
 import { Icon } from "./Icon";
 
-/** Кружечок (`line`) і галочка (`success`), що малюються по черзі (анімація в globals.css). */
+/** Кружечок (`line`) з галочкою (`success`): фінальний вигляд, на якому закінчується перехід від кнопки. */
 function SuccessMark() {
   return (
     <svg
@@ -32,8 +32,8 @@ function SuccessMark() {
       focusable="false"
       className="shrink-0"
     >
-      <circle className="success-mark-circle stroke-line" cx="14" cy="14" r="12.5" pathLength={1} />
-      <path className="success-mark-check stroke-success" d="M8.5 14.5l3.8 3.8 7.2-8" pathLength={1} />
+      <circle className="stroke-line" cx="14" cy="14" r="12.5" />
+      <path className="stroke-success" d="M8.5 14.5l3.8 3.8 7.2-8" />
     </svg>
   );
 }
@@ -50,16 +50,21 @@ function focusFirstInvalid(errors: ContactErrors) {
   if (first) document.getElementById(FIELD_ID[first])?.focus();
 }
 
-/** Тривалість переходу форма → успіх, мс (fade out форми, потім fade in повідомлення). */
-const FADE_MS = 300;
+/**
+ * Тривалість переходу форма → успіх, мс: 1000 поля згортаються й згасають, а кнопка стискається в кружечок
+ * (рамка `line`), потім ще 1000 у ньому малюється галочка. Далі проявляється текст (1000, див. .fade-in).
+ */
+const LEAVE_MS = 2000;
+/** Діаметр кружечка (px): збігається з SuccessMark. */
+const MARK_SIZE = 28;
 
 type ContactFormProps = { className?: string };
 
 /**
  * Форма заявки в секції contact. Перевірки на кліку кнопки (не під час набору) і ті самі на сервері.
  * Помилки: текст і стан «помилка» біля кожного поля, без зведення над формою; фокус на першому полі з помилкою.
- * Успіх: форма за 300 мс згасає, на її місці з'являється кружечок з галочкою, що малюється, і текст у контейнері
- * role="status" (він є на сторінці завжди); при prefers-reduced-motion перехід миттєвий.
+ * Успіх: поля згортаються й згасають, кнопка стискається в кружечок, у ньому малюється галочка, потім
+ * проявляється текст у контейнері role="status" (він є на сторінці завжди); при prefers-reduced-motion перехід миттєвий.
  * Збій надсилання листа: форма лишається з введеним, над нею повідомлення про збій (той самий контейнер).
  */
 export function ContactForm({ className }: ContactFormProps) {
@@ -67,12 +72,13 @@ export function ContactForm({ className }: ContactFormProps) {
   const [clientErrors, setClientErrors] = useState<ContactErrors | null>(null);
   // Захист від повторного надсилання, поки відповідь сервера ще не прийшла.
   const sendingRef = useRef(false);
+  const morphRef = useRef<HTMLDivElement>(null);
 
   const errors = clientErrors ?? state.errors;
   // «send another message»: ховаємо успіх і показуємо порожню форму (наступна відповідь сервера — новий state).
   const [dismissed, setDismissed] = useState<ContactState | null>(null);
   const succeeded = state.status === "success" && state !== dismissed;
-  // Перехід: спершу форма за FADE_MS згасає (leaving), потім на її місці з'являється успіх (success).
+  // Перехід: спершу форма за LEAVE_MS перетворюється на кружечок (leaving), потім на її місці з'являється успіх (success).
   const [shown, setShown] = useState<ContactState | null>(null);
   const success = succeeded && shown === state;
   const leaving = succeeded && !success;
@@ -86,11 +92,20 @@ export function ContactForm({ className }: ContactFormProps) {
     if (state.status === "error") focusFirstInvalid(state.errors);
   }, [state]);
 
-  // Після успіху чекаємо, поки форма згасне; при prefers-reduced-motion переходимо одразу.
+  // Після успіху кнопка стискається в кружечок, потім показуємо успіх; при prefers-reduced-motion переходимо одразу.
   useEffect(() => {
     if (!succeeded) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = setTimeout(() => setShown(state), reduce ? 0 : FADE_MS);
+    const el = morphRef.current;
+    if (el && !reduce) {
+      // Ширина й висота кнопки задаються в px, щоб CSS міг їх анімувати до розміру кружечка.
+      el.style.width = `${el.offsetWidth}px`;
+      el.style.height = `${el.offsetHeight}px`;
+      void el.offsetWidth;
+      el.style.width = `${MARK_SIZE}px`;
+      el.style.height = `${MARK_SIZE}px`;
+    }
+    const timer = setTimeout(() => setShown(state), reduce ? 0 : LEAVE_MS);
     return () => clearTimeout(timer);
   }, [succeeded, state]);
 
@@ -124,12 +139,12 @@ export function ContactForm({ className }: ContactFormProps) {
       {/* Контейнер є на сторінці завжди: текст успіху чи збою підставляється після надсилання. */}
       <div role="status" className="font-body text-body leading-text text-text">
         {success && (
-          <div className="fade-in mt-8">
+          <div className="mt-8">
             <p className="flex items-center gap-3 font-bold text-success">
               <SuccessMark />
-              {T.success.title}
+              <span className="fade-in">{T.success.title}</span>
             </p>
-            <p className="mt-2 text-text-body">{T.success.text}</p>
+            <p className="fade-in mt-2 text-text-body">{T.success.text}</p>
           </div>
         )}
         {failed && (
@@ -141,75 +156,126 @@ export function ContactForm({ className }: ContactFormProps) {
       </div>
 
       {success && (
-        <Button onClick={() => setDismissed(state)} className="fade-in mt-6 w-full min-[641px]:w-auto">
-          {T.sendAnother}
+        <Button variant="tertiary" onClick={() => setDismissed(state)} className="fade-in-delayed mt-6">
+          {T.sendAnother} <Icon name="arrow-right" />
         </Button>
       )}
 
-      {!success && (
+      {/* Форма й місце під успіх лежать в одній клітинці сітки: поки форма згортається, висота блоку
+          вже дорівнює висоті успіху (невидимий дубль), тож текст при появі нічого не зсуває. */}
+      <div className="grid">
+        {leaving && (
+          <div aria-hidden="true" className="invisible col-start-1 row-start-1">
+            <div className="mt-8 font-body text-body leading-text">
+              <p className="flex items-center gap-3 font-bold">
+                <span className="size-7 shrink-0" />
+                {T.success.title}
+              </p>
+              <p className="mt-2">{T.success.text}</p>
+            </div>
+            <span className="mt-6 inline-flex items-center gap-1 font-body text-button font-bold leading-text">
+              {T.sendAnother} <Icon name="arrow-right" />
+            </span>
+          </div>
+        )}
+        {!success && (
         <>
           <form
             action={formAction}
             onSubmit={handleSubmit}
             noValidate
             inert={leaving}
-            className={[
-              "mt-8 flex flex-col gap-6 transition-opacity duration-300 ease-out motion-reduce:transition-none",
-              leaving && "opacity-0",
-            ]
-              .filter(Boolean)
-              .join(" ")}
+            className="col-start-1 row-start-1 mt-8 flex flex-col"
           >
-            <FormField
-              id={FIELD_ID.name}
-              name="name"
-              label={T.labels.name}
-              placeholder={T.placeholders.name}
-              autoComplete="name"
-              defaultValue={values.name}
-              error={errors.name}
-            />
-            <FormField
-              id={FIELD_ID.email}
-              name="email"
-              type="email"
-              label={T.labels.email}
-              placeholder={T.placeholders.email}
-              autoComplete="email"
-              defaultValue={values.email}
-              error={errors.email}
-            />
-            <FormField
-              multiline
-              id={FIELD_ID.message}
-              name="message"
-              label={T.labels.message}
-              placeholder={T.placeholders.message}
-              hint={T.messageHint}
-              defaultValue={values.message}
-              error={errors.message}
-            />
+            {/* Поля згортаються по висоті (grid 1fr → 0fr) і згасають, поки кнопка стискається в кружечок. */}
+            <div
+              className={[
+                "grid transition-[grid-template-rows,opacity] duration-[1000ms] ease-in-out motion-reduce:transition-none",
+                leaving ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]",
+              ].join(" ")}
+            >
+              <div className="min-h-0 overflow-hidden">
+                <div className="flex flex-col gap-6 pb-8">
+                  <FormField
+                    id={FIELD_ID.name}
+                    name="name"
+                    label={T.labels.name}
+                    placeholder={T.placeholders.name}
+                    autoComplete="name"
+                    defaultValue={values.name}
+                    error={errors.name}
+                  />
+                  <FormField
+                    id={FIELD_ID.email}
+                    name="email"
+                    type="email"
+                    label={T.labels.email}
+                    placeholder={T.placeholders.email}
+                    autoComplete="email"
+                    defaultValue={values.email}
+                    error={errors.email}
+                  />
+                  <FormField
+                    multiline
+                    id={FIELD_ID.message}
+                    name="message"
+                    label={T.labels.message}
+                    placeholder={T.placeholders.message}
+                    hint={T.messageHint}
+                    defaultValue={values.message}
+                    error={errors.message}
+                  />
 
-            {/* Пастка для ботів: не видно, не в Tab, прихована від скрінрідерів. */}
-            <div aria-hidden="true" className="sr-only">
-              <label htmlFor="contact-check">Не заповнюйте це поле</label>
-              <input id="contact-check" name={TRAP_FIELD} type="text" tabIndex={-1} autoComplete="off" />
+                  {/* Пастка для ботів: не видно, не в Tab, прихована від скрінрідерів. */}
+                  <div aria-hidden="true" className="sr-only">
+                    <label htmlFor="contact-check">Не заповнюйте це поле</label>
+                    <input id="contact-check" name={TRAP_FIELD} type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="pt-2">
-              <Button type="submit" disabled={pending} className="w-full min-[641px]:w-auto">
-                {pending ? (
-                  T.sending
-                ) : (
-                  <>
-                    {T.submit} <Icon name="arrow-right" />
-                  </>
-                )}
-              </Button>
+            {/* Кнопка: після успіху текст згасає, а обгортка стискається до кружечка з рамкою `line`, в якому малюється галочка. */}
+            <div
+              ref={morphRef}
+              className={[
+                "relative w-full self-start overflow-hidden ring-[1.5px] ring-inset min-[641px]:w-fit",
+                "transition-[width,height,background-color,box-shadow,border-radius] duration-[1000ms] ease-in-out motion-reduce:transition-none",
+                leaving ? "rounded-control bg-transparent ring-line" : "rounded-card bg-btn-bg ring-transparent",
+              ].join(" ")}
+            >
+              <div className={["transition-opacity duration-500 ease-in-out motion-reduce:transition-none", leaving && "opacity-0"].filter(Boolean).join(" ")}>
+                <Button type="submit" disabled={pending} className="w-full min-[641px]:w-auto">
+                  {pending ? (
+                    T.sending
+                  ) : (
+                    <>
+                      {T.submit} <Icon name="arrow-right" />
+                    </>
+                  )}
+                </Button>
+              </div>
+              {leaving && (
+                <svg
+                  width={MARK_SIZE}
+                  height={MARK_SIZE}
+                  viewBox="0 0 28 28"
+                  fill="none"
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                  className="absolute inset-0 m-auto"
+                >
+                  <path className="success-mark-check stroke-success" d="M8.5 14.5l3.8 3.8 7.2-8" pathLength={1} />
+                </svg>
+              )}
             </div>
           </form>
         </>
-      )}
+        )}
+      </div>
     </div>
   );
 }

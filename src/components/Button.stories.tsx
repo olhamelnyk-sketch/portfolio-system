@@ -12,7 +12,7 @@ const meta = {
 **Що це.** Кнопка й посилання-кнопка сайту: «see work», «contact me», «download CV». Без \`href\` це \`<button>\`, з \`href\` — посилання (\`next/link\`).
 
 **Параметри.**
-- \`variant\`: \`primary\` (за замовчуванням) або \`outline\`.
+- \`variant\`: \`primary\` (за замовчуванням), \`outline\` або \`tertiary\` (той самий вигляд, що в ArrowLink «view all projects», стрілку (за потреби) додають у вмісті кнопки: текст без підкреслення, рамки, фону, відступів і мінімальної висоти; наведення → \`accent\`; для другорядних дій, напр. «send another message»).
 - \`compact\`: нижча кнопка. \`thin\`: тонка (рамка й текст Jura 300, блок Contact). \`fullWidth\`: на всю ширину.
 - \`disabled\`: вимкнена (лише для кнопки без \`href\`). Робиться через \`aria-disabled\`, тож кнопка лишається у фокусі, а клік нічого не робить.
 - \`disabledReason\`: пояснення під вимкненою кнопкою; зв'язане з нею через \`aria-describedby\`.
@@ -42,7 +42,7 @@ import { Button } from "@/components/Button";
     },
   },
   argTypes: {
-    variant: { control: 'select', options: ['primary', 'outline'] },
+    variant: { control: 'select', options: ['primary', 'outline', 'tertiary'] },
     compact: { control: 'boolean' },
     thin: { control: 'boolean' },
     fullWidth: { control: 'boolean' },

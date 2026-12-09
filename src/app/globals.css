@@ -250,9 +250,9 @@ body {
 }
 
 /* ---------- Анімація: успіх форми ---------- */
-/* Форма згасає (Tailwind: opacity, 300 мс), потім повідомлення проявляється (.fade-in),
-   а кружечок і галочка малюються по черзі. Контури мають pathLength=1: штрих «малюється»
-   зміною stroke-dashoffset від 1 до 0. */
+/* Кнопка стискається в кружечок (Tailwind-переходи в ContactForm), у ньому малюється галочка
+   (.success-mark-check: pathLength=1, штрих «малюється» зміною stroke-dashoffset від 1 до 0),
+   потім текст проявляється (.fade-in). */
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -269,26 +269,26 @@ body {
 }
 
 .fade-in {
-  animation: fade-in 0.3s ease-out both;
+  animation: fade-in 1s ease-in-out both;
 }
 
-.success-mark-circle,
+/* Те саме, але з паузою 1 с (кнопка «send another message» з'являється після тексту). */
+.fade-in-delayed {
+  animation: fade-in 1.4s ease-in-out 1s both;
+}
+
 .success-mark-check {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: success-draw 0.3s ease-out 0.1s forwards;
-}
-
-.success-mark-check {
-  animation-delay: 0.3s;
+  animation: success-draw 1s ease-in-out 1s forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in {
+  .fade-in,
+  .fade-in-delayed {
     animation: none;
   }
 
-  .success-mark-circle,
   .success-mark-check {
     animation: none;
     stroke-dashoffset: 0;
