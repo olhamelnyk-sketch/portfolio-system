@@ -10,7 +10,7 @@ const BEHANCE_URL = "https://www.behance.net/olhamelnyk5";
 
 const social =
   "inline-flex size-[40px] items-center justify-center rounded-control text-accent transition-colors " +
-  "hover:outline hover:outline-1 hover:outline-offset-2 hover:outline-text dark:hover:outline-none dark:hover:text-accent-hover";
+  "hover:outline hover:outline-1 hover:outline-offset-2 hover:outline-text";
 
 export function Contact() {
   return (
