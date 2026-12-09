@@ -90,7 +90,9 @@ export function ContactForm({ className }: ContactFormProps) {
   const [shown, setShown] = useState<ContactState | null>(null);
   const success = succeeded && shown === state;
   const leaving = succeeded && !success;
-  const values = state === dismissed ? EMPTY_VALUES : state.values;
+  // Форма щойно повернулась після «send another message»: поля плавно розкриваються (.form-reveal).
+  const reopened = state === dismissed;
+  const values = reopened ? EMPTY_VALUES : state.values;
   // Збій надсилання: поля в порядку, лист не пішов. Поки йде нове надсилання, повідомлення ховаємо.
   const failed = state.status === "failed" && !pending;
 
@@ -136,7 +138,7 @@ export function ContactForm({ className }: ContactFormProps) {
 
   // Кнопка «send another message» зникає разом з успіхом, тож фокус переходить на перше поле.
   useEffect(() => {
-    if (dismissed) document.getElementById(FIELD_ID.name)?.focus();
+    if (dismissed) document.getElementById(FIELD_ID.name)?.focus({ preventScroll: true });
   }, [dismissed]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -217,7 +219,10 @@ export function ContactForm({ className }: ContactFormProps) {
               className={[
                 "grid transition-[grid-template-rows,opacity] duration-[1000ms] ease-in-out motion-reduce:transition-none",
                 leaving ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]",
-              ].join(" ")}
+                reopened && "form-reveal",
+              ]
+                .filter(Boolean)
+                .join(" ")}
             >
               <div className="min-h-0 overflow-hidden">
                 <div className="flex flex-col gap-6 pb-8">
@@ -265,6 +270,7 @@ export function ContactForm({ className }: ContactFormProps) {
               ref={morphRef}
               className={[
                 "relative w-full self-start overflow-hidden ring-[1.5px] ring-inset min-[641px]:w-fit",
+                reopened && "fade-in",
                 "transition-[width,height,background-color,box-shadow,border-radius] duration-[1000ms] ease-in-out motion-reduce:transition-none",
                 leaving ? "rounded-control bg-transparent ring-line" : "rounded-card bg-btn-bg ring-transparent",
               ].join(" ")}
