@@ -32,6 +32,13 @@
 
 - `FormField`: одне поле на всі форми, нового не створюй. Підпис над полем (`label`), однорядкове або багаторядкове (`multiline`), підказка під полем (`hint`), помилка (`error`: межа й текст `danger`, `aria-invalid`, `aria-describedby`, прихований префікс «Помилка:»). Приймає атрибути поля, зокрема `autoComplete` і власний `id` (на нього ведуть посилання зі зведення помилок).
 
+## Форма заявки
+
+- Форма в секції `contact`: `src/components/ContactForm.tsx`. Тексти, поля й правила перевірки лежать у `src/lib/contact.ts`; нових текстів не вигадуй, питай мене.
+- Серверна функція (Server Action): `submitContact` у `src/app/actions.ts`. Вона перевіряє поля й пастку для ботів, потім надсилає лист через Resend (`resend.emails.send()`, клієнт створюється всередині функції). Будь-який збій (немає ключа, виняток, `error` у відповіді) не показується як успіх: форма лишається з введеним, над нею повідомлення про збій; причина йде в `console.error` на сервері (без ключа).
+- Ключ Resend у змінній `RESEND_API_KEY`: у `.env.local` локально і в Environment Variables на Vercel. Ключ не пиши в код, історії, docs і відповіді.
+- Файли `.env*` не відкривай і не читай (`.env*` в `.gitignore`, `.env.local` Git не відстежує). Перевіряти можна лише без читання вмісту: `git check-ignore -v .env.local`.
+
 ## Storybook
 
 - Запуск: `npm run storybook` (http://localhost:6006). Історії лежать поруч із компонентами: `src/components/<Компонент>.stories.tsx`; сторінка токенів: `src/stories/Tokens.mdx` (Foundations/Tokens).

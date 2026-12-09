@@ -13,7 +13,7 @@ export type ContactValues = Record<ContactField, string>;
 export type ContactErrors = Partial<Record<ContactField, string>>;
 
 export type ContactState = {
-  status: "idle" | "error" | "success";
+  status: "idle" | "error" | "failed" | "success";
   errors: ContactErrors;
   /** Введені значення: повертаються з сервера, щоб React не стер поля після action. */
   values: ContactValues;
@@ -32,13 +32,20 @@ export const CONTACT_TEXT = {
   sending: "Sending…",
   summaryTitle: "Please fix the following:",
   errors: {
-    nameEmpty: "Enter your name.",
-    emailEmpty: "Enter your email address.",
-    emailFormat: "Enter an email address like name@example.com.",
-    messageEmpty: "Enter a message.",
+    nameEmpty: "Please fill in this field.",
+    emailEmpty: "Please fill in this field.",
+    emailFormat: "Please enter a valid email address.",
+    messageEmpty: "Please fill in this field.",
     messageTooLong: "Message must be 1000 characters or fewer.",
   },
-  success: "Thanks! Your message has been sent. I'll get back to you soon.",
+  success: {
+    title: "Message sent successfully",
+    text: "Thank you for reaching out. I'll get back to you within one business day.",
+  },
+  failure: {
+    title: "Something went wrong",
+    text: "Your message couldn't be sent. Please try again or contact me directly by email.",
+  },
 } as const;
 
 /** Порядок полів у формі: у ньому ж стоять помилки в зведенні. */

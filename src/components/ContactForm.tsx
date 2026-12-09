@@ -28,6 +28,7 @@ type ContactFormProps = { className?: string };
  * Форма заявки в секції contact. Перевірки на кліку кнопки (не під час набору) і ті самі на сервері.
  * Помилки: зведення над формою (отримує фокус) + текст біля кожного поля.
  * Успіх: форма зникає, текст з'являється в контейнері role="status", який є на сторінці завжди.
+ * Збій надсилання листа: форма лишається з введеним, над нею повідомлення про збій (той самий контейнер).
  */
 export function ContactForm({ className }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(submitContact, INITIAL_STATE);
@@ -40,6 +41,8 @@ export function ContactForm({ className }: ContactFormProps) {
   const errors = clientErrors ?? state.errors;
   const errorFields = FIELD_ORDER.filter((field) => errors[field]);
   const success = state.status === "success";
+  // Збій надсилання: поля в порядку, лист не пішов. Поки йде нове надсилання, повідомлення ховаємо.
+  const failed = state.status === "failed" && !pending;
 
   // Відповідь сервера: знімаємо блокування; якщо є помилки, фокус на зведення.
   useEffect(() => {
@@ -78,8 +81,20 @@ export function ContactForm({ className }: ContactFormProps) {
       <h3 className="font-display text-about-lead font-medium leading-text tracking-tight text-text">{T.title}</h3>
       <p className="mt-4 font-body text-body font-normal leading-text text-text-body">{T.lead}</p>
 
+      {/* Контейнер є на сторінці завжди: текст успіху чи збою підставляється після надсилання. */}
       <div role="status" className="font-body text-body leading-text text-text">
-        {success && <p className="mt-8">{T.success}</p>}
+        {success && (
+          <div className="mt-8">
+            <p className="font-bold">{T.success.title}</p>
+            <p className="mt-2 text-text-body">{T.success.text}</p>
+          </div>
+        )}
+        {failed && (
+          <div className="mt-8 border border-danger p-6">
+            <p className="font-bold">{T.failure.title}</p>
+            <p className="mt-2 text-text-body">{T.failure.text}</p>
+          </div>
+        )}
       </div>
 
       {!success && (
@@ -102,7 +117,7 @@ export function ContactForm({ className }: ContactFormProps) {
                       onClick={(event) => focusField(event, field)}
                       className="font-body text-body leading-text text-danger underline decoration-1 underline-offset-4 hover:no-underline"
                     >
-                      {errors[field]}
+                      {T.labels[field]}: {errors[field]}
                     </a>
                   </li>
                 ))}
