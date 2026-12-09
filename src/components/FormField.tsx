@@ -32,10 +32,11 @@ export function FormField(props: FormFieldProps) {
 
   const fieldClass = [
     "w-full rounded-card border bg-surface px-6 py-3 font-body text-body leading-text text-text",
-    "transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+    // Фокус без другої рамки: межа стає 2px (1px border + 1px ring всередину), розмір поля не змінюється.
+    "transition-colors focus:outline-none focus:ring-1 focus:ring-inset",
     "disabled:cursor-not-allowed disabled:opacity-50",
     multiline && "resize-y",
-    error ? "border-danger" : "border-text-body hover:border-text",
+    error ? "border-danger focus:ring-danger" : "border-text-body hover:border-text focus:border-accent focus:ring-accent",
   ]
     .filter(Boolean)
     .join(" ");
