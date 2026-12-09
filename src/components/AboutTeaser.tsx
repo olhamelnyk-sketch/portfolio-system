@@ -65,7 +65,7 @@ export function AboutTeaser() {
             <p className="mt-4 w-0 min-w-full font-body text-body font-normal leading-text text-text-body">
               My experience in architecture taught me to look beyond individual elements
               and understand how everything works together. I developed a structured
-              approach to problem-solving, a strong sense of visual balance and attention
+              approach to problem-solving, a strong sense of visual balance, and attention
               to detail.
             </p>
             <p className="mt-4 w-0 min-w-full font-body text-body font-normal leading-text text-text-body">
