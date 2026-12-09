@@ -36,7 +36,7 @@ export function FormField(props: FormFieldProps) {
     "transition-colors focus:outline-none focus:ring-1 focus:ring-inset",
     "disabled:cursor-not-allowed disabled:opacity-50",
     multiline && "resize-y",
-    error ? "border-danger focus:ring-danger" : "border-text-body hover:border-text focus:border-accent focus:ring-accent",
+    error ? "border-danger focus:ring-danger" : "border-text-body hover:border-text focus:border-text focus:ring-text",
   ]
     .filter(Boolean)
     .join(" ");
