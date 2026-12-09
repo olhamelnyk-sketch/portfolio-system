@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { scrollOffset, smoothScrollTo } from "@/lib/smoothScroll";
 
 /**
  * Пункт меню, що веде до секції головної (`section` — її id, напр. «about», «contact»):
@@ -31,8 +32,7 @@ export function SectionNavLink({
 
     e.preventDefault();
     window.dispatchEvent(new Event("header:keep-visible"));
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    smoothScrollTo(target.getBoundingClientRect().top + window.scrollY - scrollOffset());
     history.replaceState(null, "", `/#${section}`);
   }
 
