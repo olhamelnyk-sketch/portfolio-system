@@ -40,13 +40,13 @@ export function AboutTeaser() {
   return (
     <Section id="about" label="about me" action={<DownloadCv className="inline-flex xl:hidden" />}>
       {/* Телефон: фото (пропорція aspect-portrait), потім текст. Від 641px: фото ліворуч на висоту тексту, текст праворуч. */}
-      <div className="grid gap-x-20 gap-y-8 min-[641px]:grid-cols-[235px_minmax(0,1fr)]">
+      <div className="grid gap-x-20 gap-y-8 min-[641px]:grid-cols-[var(--size-portrait)_minmax(0,1fr)]">
         <div className="relative aspect-portrait w-full min-[641px]:aspect-auto">
           <Image
             src={portrait}
             alt="Portrait of Olha Melnyk"
             fill
-            sizes="(max-width: 640px) 100vw, 235px"
+            sizes="(max-width: 640px) 100vw, 282px"
             className="rounded-card bg-placeholder object-cover object-top"
           />
         </div>
@@ -55,7 +55,7 @@ export function AboutTeaser() {
         <div className="xl:flex xl:items-start xl:gap-6">
           {/* Ширину блоку задає заголовок (w-fit, до 572px); абзаци не розширюють блок (w-0) і
               тягнуться на всю його ширину (min-w-full), тож правий край у них спільний із заголовком. */}
-          <div className="flex w-fit max-w-[572px] flex-col">
+          <div className="flex w-fit max-w-(--measure-about) flex-col">
             <p className="font-display text-about-lead font-medium leading-text tracking-tight text-text">
               {/* «a background» не розривається (телефон); з lg «in architecture» з нового рядка. */}
               I’m a Junior UX/UI Designer with a{"\u00a0"}background{" "}

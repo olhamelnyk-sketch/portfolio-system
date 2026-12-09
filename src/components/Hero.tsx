@@ -30,11 +30,11 @@ export function Hero() {
             </span>{" "}
             <span className="whitespace-nowrap">digital experiences.</span>
           </h1>
-          <BrainDrawing className="aspect-brain w-[240px] shrink-0 text-text lg:w-[332px]" />
+          <BrainDrawing className="aspect-brain w-[240px] shrink-0 text-text lg:w-(--size-brain)" />
         </div>
 
         <div className="mt-8 flex flex-col gap-8 lg:mt-20 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-[646px]">
+          <div className="max-w-(--measure-hero)">
             <p className="font-display text-title font-medium leading-text tracking-tight text-text">
               {/* Тиха плашка: акцент 12%; край плашки на лінії сітки, відступ тексту 8px. */}
               <span className="inline-block bg-accent-tint px-2">Junior UX/UI Designer</span>
