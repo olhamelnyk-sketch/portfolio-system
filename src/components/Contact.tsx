@@ -26,28 +26,23 @@ export function Contact() {
         UX/UI{" "}
         <span className="font-accent font-normal text-accent">designer</span> roles.
       </h3>
-      {/* Десктоп (lg): блок завширшки як опис, тому соціконки стають на правий край його тексту. */}
-      <div className="lg:w-fit">
-        <p className="mt-4 max-w-[728px] font-body text-body font-normal leading-text text-text-body">
-          Interested in opportunities with product companies and digital agencies.{" "}
-          <br className="hidden lg:block" />
-          Based in Tallinn, open to hybrid and remote roles.
-        </p>
+      <p className="mt-4 max-w-[728px] font-body text-body font-normal leading-text text-text-body">
+        Interested in opportunities with product companies and digital agencies.{" "}
+        <br className="hidden lg:block" />
+        Based in Tallinn, open to hybrid and remote roles.
+      </p>
 
-        <div className="mt-8 flex flex-col gap-6 min-[861px]:mt-4 min-[861px]:min-h-[110px] min-[861px]:max-w-[839px] lg:max-w-none min-[861px]:flex-row min-[861px]:items-center min-[861px]:justify-between">
-          {/* Мобільна: колонка шириною пошти. */}
-          <div className="flex w-fit flex-col gap-6 min-[861px]:contents">
-            <CopyEmail email={EMAIL} />
+      {/* На всіх екранах: пошта, під нею значки (колонка шириною пошти). */}
+      <div className="mt-8 flex w-fit flex-col gap-6">
+        <CopyEmail email={EMAIL} />
 
-            <div className="flex items-center gap-6">
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener" aria-label="LinkedIn" className={social}>
-                <LinkedInIcon />
-              </a>
-              <a href={BEHANCE_URL} target="_blank" rel="noopener" aria-label="Behance" className={social}>
-                <BehanceIcon />
-              </a>
-            </div>
-          </div>
+        <div className="flex items-center gap-6">
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener" aria-label="LinkedIn" className={social}>
+            <LinkedInIcon />
+          </a>
+          <a href={BEHANCE_URL} target="_blank" rel="noopener" aria-label="Behance" className={social}>
+            <BehanceIcon />
+          </a>
         </div>
       </div>
 
