@@ -249,27 +249,45 @@ body {
   }
 }
 
-/* ---------- Анімація: успіх форми (кружечок, потім галочка) ---------- */
-/* Контури мають pathLength=1: штрих «малюється» зміною stroke-dashoffset від 1 до 0. */
+/* ---------- Анімація: успіх форми ---------- */
+/* Форма згасає (Tailwind: opacity, 300 мс), потім повідомлення проявляється (.fade-in),
+   а кружечок і галочка малюються по черзі. Контури мають pathLength=1: штрих «малюється»
+   зміною stroke-dashoffset від 1 до 0. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes success-draw {
   to {
     stroke-dashoffset: 0;
   }
 }
 
+.fade-in {
+  animation: fade-in 0.3s ease-out both;
+}
+
 .success-mark-circle,
 .success-mark-check {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: success-draw 0.5s ease-out forwards;
+  animation: success-draw 0.3s ease-out 0.1s forwards;
 }
 
 .success-mark-check {
-  animation-duration: 0.35s;
-  animation-delay: 0.45s;
+  animation-delay: 0.3s;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+
   .success-mark-circle,
   .success-mark-check {
     animation: none;

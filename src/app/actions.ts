@@ -56,5 +56,6 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     return { status: "failed", errors: {}, values };
   }
 
-  return { status: "success", errors: {}, values: EMPTY_VALUES };
+  // Введене повертаємо й тут: поки форма згасає, поля не порожніють.
+  return { status: "success", errors: {}, values };
 }
