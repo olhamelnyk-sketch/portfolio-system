@@ -18,7 +18,7 @@ import { Button } from "./Button";
 import { FormField } from "./FormField";
 import { Icon } from "./Icon";
 
-/** Кружечок (`line`) з галочкою (`success`): фінальний вигляд, на якому закінчується перехід від кнопки. */
+/** Кружечок (`line`) з галочкою (`success`): кружечок уже є від кнопки, галочка малюється разом з появою тексту. */
 function SuccessMark() {
   return (
     <svg
@@ -34,7 +34,7 @@ function SuccessMark() {
       className="shrink-0"
     >
       <circle className="stroke-line" cx="14" cy="14" r="12.5" />
-      <path className="stroke-success" d="M8.5 14.5l3.8 3.8 7.2-8" />
+      <path className="success-mark-check stroke-success" d="M8.5 14.5l3.8 3.8 7.2-8" pathLength={1} />
     </svg>
   );
 }
@@ -52,17 +52,11 @@ function focusFirstInvalid(errors: ContactErrors) {
 }
 
 /**
- * Тривалість переходу форма → успіх, мс: 1000 поля згортаються й згасають, а кнопка стискається в кружечок
- * (рамка `line`), потім ще 1000 у ньому малюється галочка. Далі проявляється текст (1000, див. .fade-in).
+ * Тривалість переходу форма → успіх, мс: за цей час поля згортаються й згасають, кнопка стискається
+ * в кружечок (рамка `line`), а футер підтягується вгору (висота блоку плавно доходить до висоти успіху).
+ * Далі одночасно малюється галочка й проявляється текст (див. .success-mark-check, .fade-in).
  */
-const LEAVE_MS = 2000;
-/**
- * Висота блоку форми тримається незмінною на весь перехід, щоб футер і сторінка не стрибали (і щоб браузер
- * не підтягував прокрутку, коли сторінка раптом коротшає). Після появи тексту й кнопки висота ще HOLD_MS
- * стоїть, потім за RELEASE_MS плавно стає природною.
- */
-const HOLD_MS = 2500;
-const RELEASE_MS = 1500;
+const LEAVE_MS = 1000;
 /** Діаметр кружечка (px): збігається з SuccessMark. */
 const MARK_SIZE = 28;
 
@@ -119,20 +113,19 @@ export function ContactForm({ className }: ContactFormProps) {
       el.style.width = `${MARK_SIZE}px`;
       el.style.height = `${MARK_SIZE}px`;
     }
+    // Висота блоку плавно йде від поточної до природної (висоти успіху) за той самий час, що й згортання полів,
+    // тож футер підтягується разом із зникненням форми, а не після появи тексту.
     const root = rootRef.current;
     if (root && !reduce) {
       root.style.transition = "none";
       root.style.minHeight = `${root.offsetHeight}px`;
+      void root.offsetHeight;
+      root.style.transition = `min-height ${LEAVE_MS}ms ease-in-out`;
+      root.style.minHeight = "0px";
     }
     const timer = setTimeout(() => setShown(state), reduce ? 0 : LEAVE_MS);
-    const release = setTimeout(() => {
-      if (!root) return;
-      root.style.transition = `min-height ${RELEASE_MS}ms ease-in-out`;
-      root.style.minHeight = "0px";
-    }, LEAVE_MS + HOLD_MS);
     return () => {
       clearTimeout(timer);
-      clearTimeout(release);
       if (root) {
         root.style.transition = "";
         root.style.minHeight = "";
@@ -294,22 +287,6 @@ export function ContactForm({ className }: ContactFormProps) {
                   )}
                 </Button>
               </div>
-              {leaving && (
-                <svg
-                  width={MARK_SIZE}
-                  height={MARK_SIZE}
-                  viewBox="0 0 28 28"
-                  fill="none"
-                  strokeWidth={1.5}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                  className="absolute inset-0 m-auto"
-                >
-                  <path className="success-mark-check stroke-success" d="M8.5 14.5l3.8 3.8 7.2-8" pathLength={1} />
-                </svg>
-              )}
             </div>
           </form>
         </>

@@ -250,9 +250,9 @@ body {
 }
 
 /* ---------- Анімація: успіх форми ---------- */
-/* Кнопка стискається в кружечок (Tailwind-переходи в ContactForm), у ньому малюється галочка
-   (.success-mark-check: pathLength=1, штрих «малюється» зміною stroke-dashoffset від 1 до 0),
-   потім текст проявляється (.fade-in). */
+/* Кнопка стискається в кружечок, а футер підтягується (Tailwind-переходи й висота в ContactForm), потім
+   одночасно малюється галочка (.success-mark-check: pathLength=1, штрих «малюється» зміною
+   stroke-dashoffset від 1 до 0) і проявляється текст (.fade-in). */
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -296,7 +296,7 @@ body {
 .success-mark-check {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: success-draw 1s ease-in-out 1s forwards;
+  animation: success-draw 1s ease-in-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
