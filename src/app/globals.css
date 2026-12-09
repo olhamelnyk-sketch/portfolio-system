@@ -13,7 +13,7 @@
 
 /* ---------- Кольори: світла тема ---------- */
 :root {
-  --bg: #f4f2f1;
+  --bg: #f7f5f4;
   --surface: #fdfbf9;
   --header-bg: #fefefe;
   --line: #cbcbcb;
@@ -96,6 +96,9 @@
   --section-pad: clamp(56px, 7vw, 100px);
   --gutter: clamp(20px, 8.34vw, 120px);
   --nav-height: 72px;
+
+  /* Тінь хедера: ледь помітна, синя (однакова в обох темах) */
+  --header-shadow: 0 2px 12px rgb(60 100 190 / 0.08);
 
   /* Типографіка: плавні розміри. Лінійно від мінімуму на 390px до максимуму на 1440px (ширини макетів) */
   --fs-display: clamp(42px, 6.4vw, 92px);
@@ -215,6 +218,8 @@
   --radius-card: 0px;
 
   --tracking-tight: -0.06em;
+
+  --shadow-header: var(--header-shadow);
 }
 
 /* ---------- База ---------- */

@@ -10,7 +10,7 @@ import { ThemeToggle } from "./ThemeToggle";
  */
 export function Header() {
   return (
-    <SmartHeader className="bg-header-bg px-gutter">
+    <SmartHeader className="bg-header-bg px-gutter shadow-header">
       <div className="mx-auto flex h-[var(--nav-height)] max-w-page items-center justify-between">
         <Link
           href="/"

@@ -23,6 +23,7 @@
 - Шрифти (`--font-*`, підключені в `src/app/fonts.ts`): `display` (Inter), `body` (Jura), `accent` (Instrument Serif), `logo` (Major Mono Display).
 - Радіуси (`--radius-*`, стандартні скинуто): `control` (пігулка, 100px: перемикач теми, статус), `card` (прямі кути, 0: кнопки, картки, поле форми).
 - Пропорції (`--aspect-*`): `cover`, `portrait`, `brain`.
+- Тіні (`--shadow-*`): `header` (ледь помітна синя тінь хедера).
 - Відступи: стандартна шкала Tailwind, крок 4px: `2` = 8px, `3` = 12px, `4` = 16px, `6` = 24px, `8` = 32px, `12` = 48px, `16` = 64px, `20` = 80px (`p-4`, `mt-6`, `gap-8`). У нових компонентах беремо лише 8, 12, 16, 24, 32px (`2`, `3`, `4`, `6`, `8`). Лише для сторінок: `py-section`, `px-gutter`, `max-w-page` (1200px); у компонентах їх не бери.
 - Нове значення спершу додай у `globals.css` і в `docs/design-system.md`.
 

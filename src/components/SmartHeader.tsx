@@ -72,7 +72,7 @@ export function SmartHeader({ className, children }: { className?: string; child
       onFocus={() => setHidden(false)}
       className={[
         "sticky top-0 z-50 transition-transform duration-300 motion-reduce:transition-none",
-        hidden && "-translate-y-full",
+        hidden && "-translate-y-full shadow-none!", // тінь не визирає зверху, коли хедер сховано
         className,
       ]
         .filter(Boolean)
