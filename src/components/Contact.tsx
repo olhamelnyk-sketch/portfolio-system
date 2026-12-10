@@ -50,10 +50,10 @@ export function Contact() {
               href="/cv.pdf"
               download
               aria-label="Download CV"
-              className="inline-flex size-[48px] shrink-0 items-center justify-center gap-0.5 rounded-control border border-text font-body text-small font-light leading-label text-text transition-colors hover:border-accent hover:bg-accent-tint hover:text-accent"
+              className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-control border border-text font-body text-small font-light leading-label text-text transition-colors hover:border-accent hover:bg-accent-tint hover:text-accent"
             >
               CV
-              <Icon name="download" size={14} strokeWidth={1.25} />
+              <Icon name="download" size={14} strokeWidth={1.25} className="relative top-px" />
             </a>
             <span
               aria-hidden="true"
@@ -65,7 +65,7 @@ export function Contact() {
         </div>
       </div>
 
-      <ContactForm className="mt-12 min-[641px]:mt-16" />
+      <ContactForm className="mt-16 min-[641px]:mt-20" />
     </Section>
   );
 }
