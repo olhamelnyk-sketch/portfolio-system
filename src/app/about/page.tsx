@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="flex-1">
-      <AboutTeaser divider={false} />
+      <AboutTeaser divider={false} actions />
     </main>
   );
 }
