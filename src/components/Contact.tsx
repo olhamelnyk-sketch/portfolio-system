@@ -1,5 +1,6 @@
 import { ContactForm } from "./ContactForm";
 import { CopyEmail } from "./CopyEmail";
+import { Icon } from "./Icon";
 import { Section } from "./Section";
 import { BehanceIcon, LinkedInIcon } from "./SocialIcons";
 
@@ -9,7 +10,7 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/olha-melnyk-designer/";
 const BEHANCE_URL = "https://www.behance.net/olhamelnyk5";
 
 const social =
-  "inline-flex size-[40px] items-center justify-center rounded-control text-accent transition-colors " +
+  "inline-flex size-[48px] items-center justify-center rounded-control text-accent transition-colors " +
   "hover:outline hover:outline-1 hover:outline-offset-2 hover:outline-text";
 
 export function Contact() {
@@ -32,17 +33,35 @@ export function Contact() {
         Based in Tallinn, open to hybrid and remote roles.
       </p>
 
-      {/* На всіх екранах: пошта, під нею значки (колонка шириною пошти). */}
+      {/* На всіх екранах: пошта, під нею значки й кругла кнопка CV. */}
       <div className="mt-8 flex w-fit flex-col gap-6">
         <CopyEmail email={EMAIL} />
 
         <div className="flex items-center gap-6">
           <a href={LINKEDIN_URL} target="_blank" rel="noopener" aria-label="LinkedIn" className={social}>
-            <LinkedInIcon />
+            <LinkedInIcon width={48} height={48} />
           </a>
           <a href={BEHANCE_URL} target="_blank" rel="noopener" aria-label="Behance" className={social}>
-            <BehanceIcon />
+            <BehanceIcon width={48} height={48} />
           </a>
+          {/* Кругла кнопка «CV» без фону (лише тонка рамка), розміру значків (48px); підказка «download» над нею при наведенні й фокусі */}
+          <span className="group relative inline-flex shrink-0">
+            <a
+              href="/cv.pdf"
+              download
+              aria-label="Download CV"
+              className="inline-flex size-[48px] shrink-0 items-center justify-center gap-0.5 rounded-control border border-text font-body text-small font-light leading-label text-text transition-colors hover:border-accent hover:bg-accent-tint hover:text-accent"
+            >
+              CV
+              <Icon name="download" size={14} strokeWidth={1.25} />
+            </a>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap bg-text px-3 py-2 font-body text-small leading-label text-bg opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+            >
+              download
+            </span>
+          </span>
         </div>
       </div>
 
