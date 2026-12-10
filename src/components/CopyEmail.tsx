@@ -36,7 +36,7 @@ export function CopyEmail({ email }: { email: string }) {
           aria-label="Copy email address"
           className="inline-flex h-[40px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-card border border-text text-text transition-colors hover:border-accent hover:bg-accent-tint hover:text-accent"
         >
-          <Icon name={copied ? "check" : "copy"} size={16} strokeWidth={1.25} />
+          <Icon name={copied ? "check" : "copy"} size={16} strokeWidth={1.1} />
         </button>
         {/* Підказка над кнопкою: при наведенні й фокусі, після копіювання лишається 2 с */}
         <span
