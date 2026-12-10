@@ -28,8 +28,8 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   return (
     <button type="button" onClick={toggle} className={classes} aria-label="Змінити тему">
-      <Icon name="moon" className="dark:hidden" />
-      <Icon name="sun" className="hidden dark:block" />
+      <Icon name="moon" strokeWidth={1.25} className="dark:hidden" />
+      <Icon name="sun" strokeWidth={1.25} className="hidden dark:block" />
     </button>
   );
 }
