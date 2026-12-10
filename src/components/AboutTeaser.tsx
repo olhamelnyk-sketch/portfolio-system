@@ -6,9 +6,9 @@ import { Section } from "./Section";
  * About me (тизер на головній): чорно-біле фото (src/assets/portrait.jpg), лід і текст.
  * Від 641px фото завширшки 235px і заввишки з текст (обрізається знизу, обличчя лишається).
  */
-export function AboutTeaser() {
+export function AboutTeaser({ divider = true }: { divider?: boolean }) {
   return (
-    <Section id="about" label="about me">
+    <Section id="about" label="about me" divider={divider}>
       {/* Телефон: фото (пропорція aspect-portrait), потім текст. Від 641px: фото ліворуч на висоту тексту, текст праворуч. */}
       <div className="grid gap-x-20 gap-y-8 min-[641px]:grid-cols-[var(--size-portrait)_minmax(0,1fr)]">
         <div className="relative aspect-portrait w-full min-[641px]:aspect-auto">
