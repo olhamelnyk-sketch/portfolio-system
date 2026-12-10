@@ -41,7 +41,7 @@ export function Hero() {
             </p>
             <p className="mt-2 font-body text-body font-normal leading-loose text-text-body">
               My approach combines UX thinking, visual design{" "}
-              <br className="hidden min-[861px]:block lg:hidden xl:block" />
+              <br className="hidden min-[560px]:block lg:hidden xl:block" />
               and AI engineering to create clear, intuitive digital products.
             </p>
           </div>
