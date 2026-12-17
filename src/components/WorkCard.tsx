@@ -51,7 +51,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
             alt={image.alt}
             fill
             sizes="(max-width: 640px) 100vw, 560px"
-            className="object-cover transition-transform duration-1000 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105"
+            className="object-cover transition-transform duration-1000 ease-out motion-safe:desktop-hover:group-hover:scale-105 motion-safe:desktop-hover:group-has-focus-visible:scale-105"
           />
         )}
       </div>
@@ -63,10 +63,10 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
         <p className="mt-2 font-body text-body font-normal leading-text text-text-body">
           {description}
         </p>
-        {/* При наведенні мета їде вгору й зникає, а знизу виїжджає смуга «view case». */}
+        {/* На комп'ютері при наведенні мета їде вгору й зникає, а знизу виїжджає смуга «view case». */}
         <div className="mt-auto pt-4">
           <p
-            className={`flex flex-wrap justify-between gap-x-4 font-body text-small font-normal uppercase leading-label text-accent ${roll} group-hover:-translate-y-full group-hover:opacity-0 group-has-focus-visible:-translate-y-full group-has-focus-visible:opacity-0`}
+            className={`flex flex-wrap justify-between gap-x-4 font-body text-small font-normal uppercase leading-label text-accent ${roll} desktop-hover:group-hover:-translate-y-full desktop-hover:group-hover:opacity-0 desktop-hover:group-has-focus-visible:-translate-y-full desktop-hover:group-has-focus-visible:opacity-0`}
           >
             <span>{meta}</span>
             {metaEnd && <span>{metaEnd}</span>}
@@ -76,10 +76,12 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
 
       {href && (
         // Декоративна підказка: саме посилання — назва, воно накриває всю картку.
+        // На телефоні й планшеті смуга видима завжди, на комп'ютері смуга виїжджає при наведенні.
         // Обрізання на окремому блоці, щоб не зрізати контур фокусу картки.
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-12 overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none -mx-3 mt-3 -mb-3 h-12 overflow-hidden desktop-hover:absolute desktop-hover:inset-x-0 desktop-hover:bottom-0 desktop-hover:m-0">
+          {/* Тихий акцентний фон, як у плашки ролі в Hero. */}
           <span
-            className={`flex h-full translate-y-full items-center justify-between bg-accent px-4 min-[641px]:px-6 font-body text-button font-bold leading-text text-on-accent ${roll} group-hover:translate-y-0 group-has-focus-visible:translate-y-0`}
+            className={`flex h-full items-center justify-between bg-accent-tint px-4 font-body text-button font-bold leading-text text-text min-[641px]:px-6 ${roll} desktop-hover:translate-y-full desktop-hover:group-hover:translate-y-0 desktop-hover:group-has-focus-visible:translate-y-0`}
           >
             view case
             <Icon name="arrow-right" />
