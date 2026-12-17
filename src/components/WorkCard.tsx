@@ -3,7 +3,7 @@ import Link from "next/link";
 
 type WorkCardProps = {
   title: string;
-  /** Мета-рядок над назвою (accent, UPPERCASE): напр. «Product design · 2024». */
+  /** Мета-рядок унизу картки (accent, UPPERCASE): напр. «Product design · 2024». */
   meta: string;
   /** Правий край мета-рядка (напр. «Team of 3»); якщо не вміщається, переходить під meta. */
   metaEnd?: string;
@@ -16,8 +16,8 @@ type WorkCardProps = {
 };
 
 /**
- * Картка роботи в тонкій рамці з полями: обкладинка (562 / 340) всередині рамки, мета-рядок,
- * назва, опис. Прямі кути (`rounded-card`), кольори тільки з токенів.
+ * Картка роботи в тонкій рамці з полями: обкладинка (562 / 340) всередині рамки, назва,
+ * опис і мета-рядок, притиснутий донизу. Прямі кути (`rounded-card`), кольори тільки з токенів.
  */
 export function WorkCard({ title, meta, metaEnd, description, href, image, className }: WorkCardProps) {
   const heading = href ? (
@@ -53,16 +53,16 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
         )}
       </div>
 
-      <div className="px-1 pt-4 pb-1 min-[641px]:px-3 min-[641px]:pt-6 min-[641px]:pb-3">
-        <p className="flex flex-wrap justify-between gap-x-4 font-body text-small font-normal uppercase leading-label text-accent">
-          <span>{meta}</span>
-          {metaEnd && <span>{metaEnd}</span>}
-        </p>
-        <h3 className="mt-2 font-display text-about-lead font-medium leading-text tracking-tight text-text transition-colors group-hover:text-accent">
+      <div className="flex flex-1 flex-col px-1 pt-4 pb-1 min-[641px]:px-3 min-[641px]:pt-6 min-[641px]:pb-3">
+        <h3 className="font-display text-about-lead font-medium leading-text tracking-tight text-text transition-colors group-hover:text-accent">
           {heading}
         </h3>
         <p className="mt-2 font-body text-body font-normal leading-text text-text-body">
           {description}
+        </p>
+        <p className="mt-auto flex flex-wrap justify-between gap-x-4 pt-4 font-body text-small font-normal uppercase leading-label text-accent">
+          <span>{meta}</span>
+          {metaEnd && <span>{metaEnd}</span>}
         </p>
       </div>
     </article>
