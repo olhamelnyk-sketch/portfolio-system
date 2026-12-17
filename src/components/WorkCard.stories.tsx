@@ -9,24 +9,24 @@ const meta = {
     docs: {
       description: {
         component: `
-**Що це.** Картка роботи в блоці Selected work: назва, обкладинка, мета-рядок (тип і рік, команда), короткий опис. Поки замість обкладинки сіра заглушка.
+**Що це.** Картка роботи в тонкій рамці з полями: обкладинка всередині рамки, мета-рядок, назва й короткий опис.
 
 **Параметри.**
 - \`title\`: назва роботи.
-- \`meta\`: мета-рядок (наприклад, «Product design · 2024»), \`metaEnd\`: правий край мета-рядка (наприклад, «Team of 3»).
+- \`meta\`: мета-рядок над назвою (наприклад, «Product design · 2024»).
+- \`metaEnd\`: правий край мета-рядка (наприклад, «Team of 3»).
 - \`description\`: короткий опис.
-- \`href\`: якщо заданий, назва стає посиланням, а клікабельною стає вся картка.
+- \`href\`: якщо заданий, назва стає посиланням, клікабельною стає вся картка.
 - \`image\`: \`{ src, alt }\`; без неї показується заглушка.
 - \`className\`.
 
 **Варіанти й стани.**
-- Default: назва \`text\`, мета \`accent\`, опис \`text-body\`, обкладинка \`placeholder\`.
-- Hover (лише з \`href\`): назва стає \`accent\`.
+- Default: рамка \`line\`, фон \`surface\`, назва \`text\`, мета-рядок \`accent\`, опис \`text-body\`, обкладинка \`placeholder\`.
+- Hover (лише з \`href\`): рамка й назва стають \`accent\`.
 - Focus (Tab, лише з \`href\`): контур \`accent\` навколо всієї картки з відступом.
-- Кути обкладинки \`rounded-card\` (прямі). Пропорції обкладинки \`aspect-cover\`.
-- Шрифти: назва \`font-display\` (\`text-about-lead\`), мета й опис \`font-body\` (\`text-lead\`, \`text-body\`).
+- Кути \`rounded-card\` (прямі). Пропорції обкладинки \`aspect-cover\`.
 
-**Токени.** \`text\`, \`text-body\`, \`accent\`, \`placeholder\`, \`font-display\`, \`font-body\`, \`text-about-lead\`, \`text-lead\`, \`text-body\`, \`aspect-cover\`, \`rounded-card\`.
+**Токени.** \`line\`, \`surface\`, \`text\`, \`text-body\`, \`accent\`, \`placeholder\`, \`font-display\`, \`font-body\`, \`text-about-lead\`, \`text-body\`, \`text-small\`, \`aspect-cover\`, \`rounded-card\`.
 
 **Коли використовувати.** У сітці робіт на головній і на сторінці work. Без \`href\` картка не клікабельна (для робіт, чия сторінка ще не готова). Не клади в опис більше двох речень.
 

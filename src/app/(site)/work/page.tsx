@@ -14,7 +14,7 @@ export default async function WorkPage() {
     <main className="flex-1">
       <Section id="work" label="work" headingAs="h1" divider={false}>
         {projects.length > 0 ? (
-          <div className="grid gap-x-[min(76px,var(--gutter))] gap-y-12 min-[641px]:grid-cols-2">
+          <div className="grid gap-4 min-[641px]:grid-cols-2 min-[641px]:gap-8">
             {projects.map((p) => (
               <WorkCard key={p.href} {...p} />
             ))}
