@@ -18,7 +18,8 @@
 - Картинки кейсів: `public/images/work/<slug>/`. Теку зі slug Keystatic додає сам, тож `{slug}` у шляхах конфігу не пиши.
 - «Selected Work» на головній читає кейси через `getFeaturedWork()` у `src/lib/work.ts`: без чернеток (`draft`), з прапорцем `featured`, за `order`. Доки таких немає, `SelectedWork` показує запасні картки з коду.
 - Мета-рядок картки: `cardLabel` / `teamLabel`, а якщо порожні, то категорія й тип проєкту.
-- Сторінок кейсів ще немає, тому картки не клікабельні.
+- Сторінка кейсу: `/work/<slug>` (`src/app/(site)/work/[slug]/page.tsx`, оформлення в `CaseStudy`). Чернетки дають 404. Картки з CMS ведуть на ці сторінки, запасні картки не клікабельні.
+- Версія `@markdoc/markdoc` має збігатися з тією, що використовує `@keystatic/core`, інакше не проходить перевірка типів.
 
 ## Робота з Git
 
@@ -41,7 +42,7 @@
 
 ## Компоненти
 
-Лежать у `src/components`: `Button` (`primary`, `outline`, `compact`, `thin`), `FormField` (+ `ContactForm`), `Navigation`, `ArrowLink`, `Icon`, `StatusBadge`, `ThemeToggle`, `WorkCard`, `Section`, `Header` + `SmartHeader` + `SectionNavLink` + `LogoLink`, `Footer`, `BrainDrawing`, `CopyEmail`, `SocialIcons`; секції головної: `Hero`, `SelectedWork`, `AboutTeaser`, `Contact`. Перш ніж робити нове, перевір, чи немає вже такого.
+Лежать у `src/components`: `Button` (`primary`, `outline`, `compact`, `thin`), `FormField` (+ `ContactForm`), `Navigation`, `ArrowLink`, `Icon`, `StatusBadge`, `ThemeToggle`, `WorkCard`, `Section`, `Header` + `SmartHeader` + `SectionNavLink` + `LogoLink`, `Footer`, `BrainDrawing`, `CopyEmail`, `SocialIcons`, `CaseStudy`; секції головної: `Hero`, `SelectedWork`, `AboutTeaser`, `Contact`. Перш ніж робити нове, перевір, чи немає вже такого.
 
 - `FormField`: одне поле на всі форми, нового не створюй. Підпис над полем (`label`), однорядкове або багаторядкове (`multiline`), підказка під полем (`hint`), лічильник символів справа (`counter`: `{ value, max }`, «763 left» / «over by 5»), помилка (`error`: межа й текст `danger`, `aria-invalid`, `aria-describedby`, прихований префікс «Помилка:»). Приймає атрибути поля, зокрема `autoComplete` і власний `id` (за ним форма ставить фокус на перше поле з помилкою).
 

@@ -1,0 +1,93 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
+import { ArrowLink } from "./ArrowLink";
+
+export type CaseStudyProps = {
+  title: string;
+  description: string;
+  /** Мета-рядок (accent, UPPERCASE), як на картці. */
+  meta: string;
+  metaEnd?: string;
+  role: string;
+  tools?: string[];
+  year: number;
+  image?: { src: string; alt: string };
+  behanceUrl?: string;
+  figmaUrl?: string;
+  /** Текст кейсу. */
+  children?: ReactNode;
+};
+
+/** Оформлення тексту з редактора: заголовки, абзаци, списки, посилання, цитати, код, таблиці. */
+const prose = [
+  "font-body text-body leading-text text-text-body",
+  "[&_h1]:mt-8 [&_h2]:mt-8 [&_h3]:mt-6 [&_h4]:mt-6",
+  "[&_:is(h1,h2,h3,h4,h5,h6)]:font-display [&_:is(h1,h2,h3,h4,h5,h6)]:font-medium [&_:is(h1,h2,h3,h4,h5,h6)]:text-text",
+  "[&_:is(h1,h2)]:text-title [&_h3]:text-about-lead [&_:is(h4,h5,h6)]:text-lead",
+  "[&_:is(p,ul,ol,blockquote,pre,table,hr)]:mt-4",
+  "[&_ul]:list-disc [&_ol]:list-decimal [&_:is(ul,ol)]:pl-6 [&_li]:mt-2 [&_li>p]:mt-0",
+  "[&_a]:underline [&_a:hover]:text-accent [&_strong]:font-bold",
+  "[&_blockquote]:border-l [&_blockquote]:border-accent [&_blockquote]:pl-4",
+  "[&_pre]:overflow-x-auto [&_pre]:border [&_pre]:border-line [&_pre]:bg-surface [&_pre]:p-4",
+  "[&_table]:w-full [&_:is(th,td)]:border [&_:is(th,td)]:border-line [&_:is(th,td)]:p-2 [&_th]:text-left",
+  "[&_hr]:border-line [&_img]:mt-8 [&_img]:h-auto [&_img]:w-full",
+].join(" ");
+
+/** Сторінка кейсу: назва, опис, обкладинка, роль / інструменти / рік, текст і зовнішні посилання. */
+export function CaseStudy({
+  title,
+  description,
+  meta,
+  metaEnd,
+  role,
+  tools = [],
+  year,
+  image,
+  behanceUrl,
+  figmaUrl,
+  children,
+}: CaseStudyProps) {
+  const facts = [
+    { label: "role", value: role },
+    { label: "tools", value: tools.join(", ") },
+    { label: "year", value: String(year) },
+  ].filter((fact) => fact.value);
+
+  return (
+    <article className="px-gutter">
+      <div className="mx-auto max-w-page py-section">
+        <p className="flex flex-wrap gap-x-6 font-body text-lead uppercase leading-label text-accent">
+          <span>{meta}</span>
+          {metaEnd && <span>{metaEnd}</span>}
+        </p>
+        <h1 className="mt-4 font-display text-contact font-bold text-text">{title}</h1>
+        <p className="mt-4 max-w-[728px] font-body text-body leading-text text-text-body">{description}</p>
+
+        {image && (
+          <div className="relative mt-8 aspect-cover w-full overflow-hidden rounded-card bg-placeholder">
+            <Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 1440px) 100vw, 1200px" className="object-cover" />
+          </div>
+        )}
+
+        <dl className="mt-8 flex flex-wrap gap-8 border-b border-line pb-8">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt className="font-body text-small uppercase text-accent">{fact.label}</dt>
+              <dd className="font-body text-body text-text">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mx-auto max-w-[728px]">
+          <div className={prose}>{children}</div>
+          {(behanceUrl || figmaUrl) && (
+            <div className="mt-8 flex flex-wrap gap-6">
+              {behanceUrl && <ArrowLink href={behanceUrl}>view on Behance</ArrowLink>}
+              {figmaUrl && <ArrowLink href={figmaUrl}>open in Figma</ArrowLink>}
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

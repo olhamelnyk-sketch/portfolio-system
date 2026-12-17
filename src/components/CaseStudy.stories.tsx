@@ -1,0 +1,58 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { CaseStudy } from './CaseStudy';
+
+const meta = {
+  title: 'Sections/CaseStudy',
+  component: CaseStudy,
+  tags: ['autodocs'],
+  parameters: {
+    layout: 'fullscreen',
+    docs: {
+      description: {
+        component: `
+**Що це.** Сторінка кейсу (\`/work/<slug>\`): мета-рядок, назва, опис, обкладинка, роль / інструменти / рік, текст і посилання на Behance та Figma.
+
+**Параметри.** \`title\`, \`description\`, \`meta\`, \`metaEnd\`, \`role\`, \`tools\`, \`year\`, \`image\`, \`behanceUrl\`, \`figmaUrl\`; текст кейсу передається як \`children\`. На сайті все дає CMS (\`getCase\` у \`src/lib/work.ts\`).
+
+**Варіанти й стани.** Без \`image\` обкладинки немає; без \`tools\`, \`behanceUrl\`, \`figmaUrl\` відповідні рядки не показуються. Обкладинка в пропорції \`cover\`; колонка тексту до 728px.
+
+**Токени.** \`accent\`, \`line\`, \`surface\`, \`text\`, \`text-body\`, \`placeholder\`, \`aspect-cover\`, \`py-section\`, \`px-gutter\`, \`max-w-page\`.
+
+**Коли використовувати.** Лише на сторінці кейсу.
+
+**Як брати в код.**
+\`\`\`tsx
+import { CaseStudy } from "@/components/CaseStudy";
+
+<CaseStudy {...work}>{content}</CaseStudy>
+\`\`\`
+`,
+      },
+    },
+  },
+} satisfies Meta<typeof CaseStudy>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {
+  args: {
+    title: 'Project title',
+    description: 'One or two sentences about the project.',
+    meta: 'Card label',
+    metaEnd: 'Team note',
+    role: 'UX/UI Designer',
+    tools: ['Figma'],
+    year: 2026,
+    behanceUrl: 'https://www.behance.net/',
+    children: (
+      <>
+        <h2>Heading</h2>
+        <p>Case study text.</p>
+        <ul>
+          <li>List item</li>
+        </ul>
+      </>
+    ),
+  },
+};
