@@ -6,7 +6,17 @@
 
 - Next.js (App Router), TypeScript, Tailwind CSS v4.
 - Код у `src/`: сторінки в `src/app`, компоненти в `src/components`.
+- Два окремі кореневі layout (route groups, адреси від них не залежать): сайт у `src/app/(site)/layout.tsx` (сторінки лежать поруч, нові додавай туди), адмінка в `src/app/(admin)/layout.tsx`. Спільного `src/app/layout.tsx` немає. 404 для невідомих адрес: `src/app/global-not-found.tsx`.
 - Токени дизайн-системи оголошені в `src/app/globals.css`.
+
+## CMS (Keystatic)
+
+- Локальний режим (`storage: local`), GitHub ще не підключений. Адмінка: http://localhost:3000/keystatic (англійською).
+- На зібраному сайті (Vercel, `npm start`) `/keystatic` і `/api/keystatic` віддають 404 (`rewrites` у `next.config.ts`), бо локальний режим не має пароля. Редагувати можна лише через `npm run dev`. Коли підключатимемо GitHub, це обмеження треба прибрати.
+- Конфіг: `keystatic.config.ts` у корені. API адмінки: `src/app/api/keystatic/[...params]/route.ts`.
+- Кейси: `content/work/<slug>.mdoc` (поля у frontmatter, текст кейсу в Markdoc).
+- Картинки кейсів: `public/images/work/<slug>/`. Теку зі slug Keystatic додає сам, тож `{slug}` у шляхах конфігу не пиши.
+- Сторінки сайту кейси з CMS ще не читають. Коли читатимуть, чернетки (`draft: true`) не показуй, порядок бери з `order`.
 
 ## Робота з Git
 

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { inter, instrumentSerif, jura, majorMono } from "./fonts";
-import "./globals.css";
+import { inter, instrumentSerif, jura, majorMono } from "../fonts";
+import "../globals.css";
 
 // Виконується до малювання сторінки: ставить data-theme зі збереженого
 // вибору (localStorage "theme") або з системної теми — щоб не було миготіння.
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "Портфоліо дизайнерки Ольги Мельник",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="uk"
