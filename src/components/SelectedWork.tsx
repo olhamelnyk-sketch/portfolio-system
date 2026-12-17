@@ -1,8 +1,10 @@
+import type { WorkPreview } from "@/lib/work";
 import { ArrowLink } from "./ArrowLink";
 import { Section } from "./Section";
 import { WorkCard } from "./WorkCard";
 
-const projects = [
+// Показуються, доки в CMS немає жодного кейсу з прапорцем «Show on the home page».
+const placeholders: WorkPreview[] = [
   {
     title: "WellMedic+",
     meta: "Health care SaaS platform",
@@ -19,14 +21,16 @@ const projects = [
   },
 ];
 
-export function SelectedWork() {
+export function SelectedWork({ projects = [] }: { projects?: WorkPreview[] }) {
+  const cards = projects.length > 0 ? projects : placeholders;
+
   return (
     <Section
       id="work"
       label="selected work"
     >
       <div className="grid gap-x-[min(76px,var(--gutter))] gap-y-12 min-[641px]:grid-cols-2">
-        {projects.map((p) => (
+        {cards.map((p) => (
           <WorkCard key={p.title} {...p} />
         ))}
       </div>

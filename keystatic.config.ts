@@ -55,6 +55,15 @@ export default config({
           multiline: true,
           validation: { isRequired: true },
         }),
+        cardLabel: fields.text({
+          label: "Card label",
+          description:
+            "Optional. Short line under the cover, for example: Mobile school app. If empty, the category is shown.",
+        }),
+        teamLabel: fields.text({
+          label: "Card team note",
+          description: "Optional. Right side of the same line, for example: Team of 2. If empty, the project type is shown.",
+        }),
         category: fields.select({
           label: "Category",
           description: "What kind of project this is.",

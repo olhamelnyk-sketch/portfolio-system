@@ -16,7 +16,9 @@
 - Конфіг: `keystatic.config.ts` у корені. API адмінки: `src/app/api/keystatic/[...params]/route.ts`.
 - Кейси: `content/work/<slug>.mdoc` (поля у frontmatter, текст кейсу в Markdoc).
 - Картинки кейсів: `public/images/work/<slug>/`. Теку зі slug Keystatic додає сам, тож `{slug}` у шляхах конфігу не пиши.
-- Сторінки сайту кейси з CMS ще не читають. Коли читатимуть, чернетки (`draft: true`) не показуй, порядок бери з `order`.
+- «Selected Work» на головній читає кейси через `getFeaturedWork()` у `src/lib/work.ts`: без чернеток (`draft`), з прапорцем `featured`, за `order`. Доки таких немає, `SelectedWork` показує запасні картки з коду.
+- Мета-рядок картки: `cardLabel` / `teamLabel`, а якщо порожні, то категорія й тип проєкту.
+- Сторінок кейсів ще немає, тому картки не клікабельні.
 
 ## Робота з Git
 
