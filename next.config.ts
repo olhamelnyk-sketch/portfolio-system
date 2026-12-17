@@ -6,15 +6,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/storybook", destination: "/storybook/index.html", permanent: false }];
   },
-  // Keystatic поки в локальному режимі без пароля, тому на зібраному сайті (Vercel, npm start) адмінку
-  // та її API ховаємо: ці адреси віддають 404. У `npm run dev` вони працюють. Прибрати, коли підключимо GitHub.
-  async rewrites() {
-    const hidden =
-      process.env.NODE_ENV === "production"
-        ? ["/keystatic/:path*", "/api/keystatic/:path*"].map((source) => ({ source, destination: "/admin-hidden" }))
-        : [];
-    return { beforeFiles: hidden, afterFiles: [], fallback: [] };
-  },
+  // Keystatic у GitHub-режимі локально відкривається з 127.0.0.1, а не з localhost.
+  allowedDevOrigins: ["127.0.0.1"],
   // Два кореневі layout (сайт і адмінка), тому 404 для невідомих адрес задає app/global-not-found.tsx.
   experimental: { globalNotFound: true },
   // Головна й сторінки кейсів читають content/work, тож ці файли мають потрапити і в серверні функції.

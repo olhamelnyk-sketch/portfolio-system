@@ -11,8 +11,9 @@
 
 ## CMS (Keystatic)
 
-- Локальний режим (`storage: local`), GitHub ще не підключений. Адмінка: http://localhost:3000/keystatic (англійською).
-- На зібраному сайті (Vercel, `npm start`) `/keystatic` і `/api/keystatic` віддають 404 (`rewrites` у `next.config.ts`), бо локальний режим не має пароля. Редагувати можна лише через `npm run dev`. Коли підключатимемо GitHub, це обмеження треба прибрати.
+- Зібраний сайт: GitHub-режим (репозиторій `olhamelnyk-sketch/portfolio-system`), збереження з адмінки комітяться одразу в `main`, і Vercel деплоїть сайт. Гілки в адмінці не створюй. Перед локальною роботою роби `git pull`.
+- Локально за замовчуванням локальний режим: http://localhost:3000/keystatic (англійською). GitHub-режим локально: `NEXT_PUBLIC_KEYSTATIC_GITHUB=1 npm run dev`, адреса http://127.0.0.1:3000/keystatic.
+- Змінні GitHub App: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`. Локально їх у `.env` записує екран налаштування Keystatic, на сайті вони в Environment Variables на Vercel (після зміни потрібен redeploy). Без них збірка проходить, а API адмінки на сайті відповідає 503.
 - Конфіг: `keystatic.config.ts` у корені. API адмінки: `src/app/api/keystatic/[...params]/route.ts`.
 - Кейси: `content/work/<slug>.mdoc` (поля у frontmatter, текст кейсу в Markdoc).
 - Картинки кейсів: `public/images/work/<slug>/`. Теку зі slug Keystatic додає сам, тож `{slug}` у шляхах конфігу не пиши.
