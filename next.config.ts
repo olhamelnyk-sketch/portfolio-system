@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   // Два кореневі layout (сайт і адмінка), тому 404 для невідомих адрес задає app/global-not-found.tsx.
   experimental: { globalNotFound: true },
   // Головна й сторінки кейсів читають content/work, тож ці файли мають потрапити і в серверні функції.
-  outputFileTracingIncludes: { "/": ["./content/work/**"], "/work/*": ["./content/work/**"] },
+  outputFileTracingIncludes: { "/": ["./content/work/**"], "/work": ["./content/work/**"], "/work/*": ["./content/work/**"] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

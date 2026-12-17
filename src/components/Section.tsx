@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 type SectionProps = {
   /** Мітка секції (accent, UPPERCASE), напр. «selected work». */
   label: string;
+  /** Рівень заголовка мітки: `h1`, коли секція є головним змістом сторінки. */
+  headingAs?: "h1" | "h2";
   /** Дія праворуч від мітки (напр. «view all projects»). */
   action?: ReactNode;
   /** id для якірних посилань з меню. */
@@ -21,7 +23,7 @@ type SectionProps = {
  * Секція: мітка + вміст. Вертикальний відступ `--section-pad`,
  * бічне поле `--gutter`, колонка до `--container-page`, внизу лінія `line`.
  */
-export function Section({ label, id, action, divider = true, className, contentClassName, bottomClassName, children }: SectionProps) {
+export function Section({ label, headingAs: Heading = "h2", id, action, divider = true, className, contentClassName, bottomClassName, children }: SectionProps) {
   const labelId = id ? `${id}-label` : undefined;
 
   return (
@@ -45,12 +47,12 @@ export function Section({ label, id, action, divider = true, className, contentC
           .join(" ")}
       >
         <div className="flex items-center justify-between gap-6">
-          <h2
+          <Heading
             id={labelId}
             className="font-body text-section font-light uppercase leading-label text-accent"
           >
             {label}
-          </h2>
+          </Heading>
           {action}
         </div>
         <div className={contentClassName ?? "mt-8 min-[641px]:mt-16"}>{children}</div>

@@ -34,7 +34,7 @@ export function SelectedWork({ projects = [] }: { projects?: WorkPreview[] }) {
           <WorkCard key={p.title} {...p} />
         ))}
       </div>
-      {/* Та сама адреса, що й пункт «work» у меню. Сторінки /work ще немає. */}
+      {/* Та сама адреса, що й пункт «work» у меню. */}
       <div className="mt-8 flex justify-end min-[641px]:mt-12">
         <ArrowLink href="/work">view all projects</ArrowLink>
       </div>

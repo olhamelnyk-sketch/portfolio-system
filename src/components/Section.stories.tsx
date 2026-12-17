@@ -19,6 +19,7 @@ const meta: Meta<Args> = {
 **Параметри.**
 - \`label\`: мітка секції, наприклад «selected work».
 - \`id\`: якір для меню; мітка отримує \`id\` виду \`<id>-label\` для \`aria-labelledby\`.
+- \`headingAs\`: рівень заголовка мітки (\`h2\` за замовчуванням, \`h1\` на сторінці, де секція головна).
 - \`action\`: дія праворуч від мітки (наприклад, посилання).
 - \`divider\`: лінія \`line\` внизу секції (за замовчуванням є; для останньої секції перед футером вимикай).
 - \`contentClassName\`: відступ між міткою й вмістом (за замовчуванням 32px, від 641px 64px).
@@ -49,6 +50,7 @@ import { Section } from "@/components/Section";
   argTypes: {
     label: { control: 'text' },
     divider: { control: 'boolean', description: 'Лінія внизу' },
+    headingAs: { control: 'inline-radio', options: ['h1', 'h2'] },
     hasAction: { control: 'boolean', description: 'Дія праворуч від мітки' },
     id: { table: { disable: true } },
     action: { table: { disable: true } },

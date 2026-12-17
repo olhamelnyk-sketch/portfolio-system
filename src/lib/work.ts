@@ -42,24 +42,37 @@ function cacheWork() {
 
 const reader = () => createReader(process.cwd(), keystaticConfig);
 
-/** Кейси для «Selected Work»: не чернетки, з прапорцем «Show on the home page», за полем order. Лише для сервера. */
+/** Опубліковані (не чернетки) кейси за полем order. */
+async function readPublished() {
+  const entries = await reader().collections.work.all();
+  return entries.filter(({ entry }) => !entry.draft).sort((a, b) => a.entry.order! - b.entry.order!);
+}
+
+function toPreview({ slug, entry: e }: Awaited<ReturnType<typeof readPublished>>[number]): WorkPreview {
+  return {
+    href: `/work/${slug}`,
+    title: e.title,
+    meta: e.cardLabel || labelOf(schema.category.options, e.category),
+    metaEnd: e.teamLabel || labelOf(schema.projectType.options, e.projectType),
+    description: e.shortDescription,
+    image: e.coverImage ? { src: e.coverImage, alt: e.title } : undefined,
+  };
+}
+
+/** Кейси для «Selected Work»: не чернетки, з прапорцем «Show on the home page». Лише для сервера. */
 export async function getFeaturedWork(): Promise<WorkPreview[]> {
   "use cache";
   cacheWork();
 
-  const entries = await reader().collections.work.all();
+  return (await readPublished()).filter(({ entry }) => entry.featured).map(toPreview);
+}
 
-  return entries
-    .filter(({ entry: e }) => !e.draft && e.featured)
-    .sort((a, b) => a.entry.order! - b.entry.order!)
-    .map(({ slug, entry: e }) => ({
-      href: `/work/${slug}`,
-      title: e.title,
-      meta: e.cardLabel || labelOf(schema.category.options, e.category),
-      metaEnd: e.teamLabel || labelOf(schema.projectType.options, e.projectType),
-      description: e.shortDescription,
-      image: e.coverImage ? { src: e.coverImage, alt: e.title } : undefined,
-    }));
+/** Усі опубліковані кейси для сторінки /work. */
+export async function getAllWork(): Promise<WorkPreview[]> {
+  "use cache";
+  cacheWork();
+
+  return (await readPublished()).map(toPreview);
 }
 
 /** Slug усіх опублікованих (не чернеток) кейсів. */
