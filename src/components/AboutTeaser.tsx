@@ -1,16 +1,14 @@
 import Image from "next/image";
 import portrait from "../assets/portrait.jpg";
-import { Button } from "./Button";
-import { Icon } from "./Icon";
 import { Section } from "./Section";
 
 /**
  * About me (тизер на головній): чорно-біле фото (src/assets/portrait.jpg), лід і текст.
  * Від 641px фото завширшки 235px і заввишки з текст (обрізається знизу, обличчя лишається).
  */
-export function AboutTeaser({ divider = true, actions = false }: { divider?: boolean; actions?: boolean }) {
+export function AboutTeaser() {
   return (
-    <Section id="about" label="about me" divider={divider}>
+    <Section id="about" label="about me">
       {/* Телефон: фото (пропорція aspect-portrait), потім текст. Від 641px: фото ліворуч на висоту тексту, текст праворуч. */}
       <div className="grid gap-x-20 gap-y-8 min-[641px]:grid-cols-[var(--size-portrait)_minmax(0,1fr)]">
         <div className="relative aspect-portrait w-full min-[641px]:aspect-auto">
@@ -44,18 +42,6 @@ export function AboutTeaser({ divider = true, actions = false }: { divider?: boo
               experiences where functionality and visual clarity work hand in hand.
             </p>
           </div>
-
-          {/* Кнопки лише на сторінці /about (actions): «contact me» → /contact, «download CV» → /cv.pdf. */}
-          {actions && (
-            <div className="mt-8 flex flex-col gap-5 min-[641px]:flex-row">
-              <Button href="/contact" fullWidth className="min-[641px]:w-auto">
-                contact me
-              </Button>
-              <Button href="/cv.pdf" download variant="outline" fullWidth className="min-[641px]:w-auto">
-                download CV <Icon name="download" />
-              </Button>
-            </div>
-          )}
         </div>
       </div>
     </Section>

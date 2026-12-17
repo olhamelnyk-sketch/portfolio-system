@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./Icon";
 import { SectionNavLink } from "./SectionNavLink";
@@ -11,14 +10,14 @@ export type NavItem = { label: string; href: string };
 /** Пункти меню сайту за замовчуванням (як у Header). */
 export const defaultNavItems: NavItem[] = [
   { label: "work", href: "/work" },
-  { label: "about", href: "/about" },
-  { label: "contact", href: "/contact" },
+  { label: "about", href: "/#about" },
+  { label: "contact", href: "/#contact" },
 ];
 
 type NavigationProps = {
   /** Пункти меню. Адреса виду «/#секція» плавно скролить до секції головної. */
   items?: NavItem[];
-  /** `label` активного пункту (отримує `aria-current="page"`). Без нього активний пункт визначається за адресою сторінки. */
+  /** `label` активного пункту (отримує `aria-current="page"`). */
   active?: string;
   /** Додатковий вміст у згорнутому (бургер) меню під пунктами, напр. перемикач теми. */
   menuExtra?: ReactNode;
@@ -41,8 +40,6 @@ export function Navigation({ items = defaultNavItems, active, menuExtra, classNa
   const rootRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
-  const pathname = usePathname();
-  const current = active ?? items.find((i) => i.href === pathname)?.label;
 
   useEffect(() => {
     if (!open) return;
@@ -66,7 +63,7 @@ export function Navigation({ items = defaultNavItems, active, menuExtra, classNa
   const list = (cls: string, id?: string) => (
     <ul id={id} className={cls}>
       {items.map((item) => {
-        const isActive = item.label === current;
+        const isActive = item.label === active;
         const props = {
           "aria-current": isActive ? ("page" as const) : undefined,
           onClick: () => setOpen(false),
