@@ -52,11 +52,13 @@ export function Section({ label, headingAs: Heading = "h2", id, marker = true, b
       >
         <div className="flex items-center gap-4">
           {before}
+          {/* Телефон: лінії з обох боків, мітка по центру (без стрілки «back»). */}
+          {!before && <span aria-hidden="true" className="h-px min-w-0 flex-1 bg-line min-[641px]:hidden" />}
           <Heading
             id={labelId}
             className={[
               "inline-flex items-center gap-4 whitespace-nowrap font-body text-section font-light uppercase leading-label tracking-wider text-text",
-              marker && "before:h-px before:w-8 before:bg-line before:content-['']",
+              marker && "before:h-px before:w-8 before:bg-line before:content-[''] max-[640px]:before:hidden",
             ]
               .filter(Boolean)
               .join(" ")}
