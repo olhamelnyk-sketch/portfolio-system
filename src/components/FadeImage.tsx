@@ -11,7 +11,7 @@ type FadeImageProps = ImageProps & {
 /**
  * Картинка (`fill`), що плавно проявляється, коли завантажилась, замість різкого стрибка із сірого фону.
  * Якщо вона вже в кеші й готова при показі (наприклад, при переході з картки), з'являється одразу, без анімації,
- * щоб не псувати перехід обкладинки. Фон під нею (розмите превʼю або `placeholder`) задає батько.
+ * щоб не псувати перехід обкладинки. Фон під нею (`placeholder`) задає батько.
  */
 export function FadeImage({ className, wrapperClassName = "absolute inset-0", onLoad, ...props }: FadeImageProps) {
   const ref = useRef<HTMLDivElement>(null);

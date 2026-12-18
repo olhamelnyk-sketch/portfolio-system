@@ -3,10 +3,6 @@ import { ArrowLink } from "./ArrowLink";
 import { FadeImage } from "./FadeImage";
 import { Reveal, RevealGroup } from "./Reveal";
 
-/** Розмите превʼю замість сірого фону, доки вантажиться картинка (якщо воно є). */
-export const blurBackground = (blurDataURL?: string) =>
-  blurDataURL ? { backgroundImage: `url("${blurDataURL}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined;
-
 /** `sizes` обкладинки кейсу; WorkCard за ним заздалегідь підвантажує велику версію, щоб при переході не було сірого фону. */
 export const CASE_COVER_SIZES = "(max-width: 1440px) 100vw, 1200px";
 
@@ -21,7 +17,7 @@ export type CaseStudyProps = {
   role: string;
   tools?: string[];
   year: number;
-  image?: { src: string; alt: string; blurDataURL?: string };
+  image?: { src: string; alt: string };
   behanceUrl?: string;
   figmaUrl?: string;
   /** Текст кейсу. */
@@ -86,7 +82,7 @@ export function CaseStudy({
         <p className="enter [--enter-step:5] mt-4 max-w-[728px] font-body text-body leading-text text-text-body">{description}</p>
 
         {image && (
-          <div className="relative mt-8 aspect-cover w-full overflow-hidden rounded-card bg-placeholder" style={blurBackground(image.blurDataURL)}>
+          <div className="relative mt-8 aspect-cover w-full overflow-hidden rounded-card bg-placeholder">
             <ViewTransition name={`work-cover-${slug ?? title}`} share="morph" default="none">
               <FadeImage src={image.src} alt={image.alt} fill priority sizes={CASE_COVER_SIZES} className="object-cover" />
             </ViewTransition>

@@ -1,7 +1,7 @@
 import { getImageProps } from "next/image";
 import { preload } from "react-dom";
 import { ViewTransition } from "react";
-import { blurBackground, CASE_COVER_SIZES } from "./CaseStudy";
+import { CASE_COVER_SIZES } from "./CaseStudy";
 import { FadeImage } from "./FadeImage";
 import Link from "next/link";
 import { Icon } from "./Icon";
@@ -16,7 +16,7 @@ type WorkCardProps = {
   /** Якщо є — назва стає посиланням, а картка клікабельною. */
   href?: string;
   /** Обкладинка; без неї показується заглушка `placeholder`. */
-  image?: { src: string; alt: string; blurDataURL?: string };
+  image?: { src: string; alt: string };
   className?: string;
 };
 
@@ -57,7 +57,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
 
   return (
     <article className={classes}>
-      <div className="relative aspect-cover w-full overflow-hidden rounded-card bg-placeholder" style={blurBackground(image?.blurDataURL)}>
+      <div className="relative aspect-cover w-full overflow-hidden rounded-card bg-placeholder">
         {image && (
           <ViewTransition name={coverName} share="morph" default="none">
             <FadeImage
