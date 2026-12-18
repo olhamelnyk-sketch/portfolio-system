@@ -7,7 +7,7 @@ import { WorkCard } from "./WorkCard";
 const placeholders: WorkPreview[] = [
   {
     title: "WellMedic+",
-    meta: "Health care SaaS platform",
+    meta: "Healthcare SaaS platform",
     metaEnd: "Team of 3",
     description:
       "Study project. My contribution focused on the patient experience, from registration and doctor search to appointment booking and payment.",

@@ -62,7 +62,7 @@ export function CaseStudy({
             <ArrowLink back history iconOnly href="/work">
               back
             </ArrowLink>
-            <p className="font-body text-about-lead font-light uppercase leading-label tracking-wider text-text min-[641px]:text-section">{meta}</p>
+            <p className="font-body text-lead font-light uppercase leading-label tracking-wider text-text min-[641px]:text-section">{meta}</p>
           </div>
           {metaEnd && (
             <p className="hidden font-body text-lead uppercase leading-label text-accent min-[641px]:block">{metaEnd}</p>
