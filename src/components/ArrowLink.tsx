@@ -21,9 +21,8 @@ export function ArrowLink({ children, back, history, className, onClick, ...prop
   const classes = [
     "inline-flex items-center gap-1 font-body text-button font-bold",
     "leading-text text-text transition-colors hover:text-accent",
-    // «back»: стрілка їде вліво, а під посиланням зліва направо виростає тонка лінія.
-    back &&
-      "group relative pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:content-[''] hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 motion-safe:after:transition-transform motion-safe:after:duration-500 motion-safe:after:ease-out",
+    // «back»: стрілка при наведенні їде вліво.
+    back && "group",
     className,
   ]
     .filter(Boolean)
