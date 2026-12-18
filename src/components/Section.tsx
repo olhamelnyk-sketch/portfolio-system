@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type SectionProps = {
-  /** Мітка секції (Jura 300, UPPERCASE, `text`, в один рядок), напр. «selected work». */
+  /** Мітка секції (Jura 300, UPPERCASE, `text`, в один рядок) на тихій смузі `accent-tint` по ширині колонки, напр. «selected work». */
   label: string;
   /** Рівень заголовка мітки: `h1`, коли секція є головним змістом сторінки. */
   headingAs?: "h1" | "h2";
@@ -51,7 +51,7 @@ export function Section({ label, headingAs: Heading = "h2", id, before, action, 
           .filter(Boolean)
           .join(" ")}
       >
-        <div className="flex items-center justify-between gap-6">
+        <div className="flex items-center justify-between gap-6 bg-accent-tint px-4 py-1">
           <div className="flex items-center gap-4">
             {before}
             <Heading

@@ -29,11 +29,11 @@ const meta: Meta<Args> = {
 - \`className\`, \`children\`.
 
 **Варіанти й стани.**
-- Не інтерактивна. Мітка: \`font-body\` (Jura), \`text-section\`, жирність 300, UPPERCASE, розрідження \`tracking-widest\`, колір \`text\`. Не переноситься.
+- Не інтерактивна. Мітка: \`font-body\` (Jura), \`text-section\`, жирність 300, UPPERCASE, розрідження \`tracking-widest\`, колір \`text\`. Не переноситься. Позаду смуга \`accent-tint\` на всю ширину колонки (відступи 16px по боках і 4px зверху й знизу), як плашка ролі в Hero.
 - Вертикальний відступ \`py-section\`, бічне поле \`px-gutter\`, колонка \`max-w-page\`.
 - Розділювач іде по сітці колонки, а не на всю ширину екрана.
 
-**Токени.** \`accent\`, \`text\`, \`line\`, \`font-body\`, \`text-section\`, \`py-section\`, \`px-gutter\`, \`max-w-page\`.
+**Токени.** \`accent-tint\`, \`text\`, \`line\`, \`font-body\`, \`text-section\`, \`py-section\`, \`px-gutter\`, \`max-w-page\`.
 
 **Коли використовувати.** Для кожного великого блоку головної й майбутніх сторінок. Не вкладай секцію в секцію.
 
