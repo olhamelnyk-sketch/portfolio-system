@@ -29,7 +29,7 @@ export function SelectedWork({ projects = [] }: { projects?: WorkPreview[] }) {
       id="work"
       label="selected work"
     >
-      <div className="grid gap-4 min-[641px]:grid-cols-2 min-[641px]:gap-8">
+      <div className="grid gap-12 min-[641px]:grid-cols-2">
         {cards.map((p) => (
           <WorkCard key={p.title} {...p} />
         ))}

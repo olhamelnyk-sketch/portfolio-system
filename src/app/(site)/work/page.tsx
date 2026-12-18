@@ -27,7 +27,7 @@ export default async function WorkPage() {
         }
       >
         {projects.length > 0 ? (
-          <div className="grid gap-4 min-[641px]:grid-cols-2 min-[641px]:gap-8">
+          <div className="grid gap-12 min-[641px]:grid-cols-2">
             {projects.map((p) => (
               <WorkCard key={p.href} {...p} />
             ))}
