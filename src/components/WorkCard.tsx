@@ -58,7 +58,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
 
       {/* Під фото: плашка на всю його ширину з типом проєкту ліворуч і командою праворуч; якщо не вміщаються, команда переходить під тип. */}
       <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-bg px-3 py-2 font-body text-small leading-label uppercase text-text">
-        <span className="font-bold">{meta}</span>
+        <span className="font-bold text-accent">{meta}</span>
         {metaEnd && <span className="font-normal">{metaEnd}</span>}
       </p>
 
