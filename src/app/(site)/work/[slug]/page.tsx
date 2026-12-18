@@ -43,7 +43,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   return (
     <ViewTransition enter="page-in" exit="page-out" default="none">
       <main className="flex-1">
-        <CaseStudy slug={slug} {...props}>{Markdoc.renderers.react(body, React, { components: { CaseImage } })}</CaseStudy>
+        <CaseStudy {...props}>{Markdoc.renderers.react(body, React, { components: { CaseImage } })}</CaseStudy>
       </main>
     </ViewTransition>
   );

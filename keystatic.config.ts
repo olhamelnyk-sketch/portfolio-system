@@ -114,10 +114,13 @@ export default config({
             { label: "Photoshop", value: "photoshop" },
           ],
         }),
+        team: fields.text({
+          label: "Team",
+          description: "Optional. Shown on the case page next to role and tools, for example: Team of 3. Leave empty for solo projects.",
+        }),
         year: fields.integer({
           label: "Year",
-          description: "The year the project was made or finished, for example: 2026.",
-          validation: { isRequired: true },
+          description: "Optional. The year the project was made or finished, for example: 2026. Not shown on the case page.",
         }),
         coverImage: fields.image({
           label: "Cover image",

@@ -27,10 +27,9 @@ export type WorkCase = {
   title: string;
   description: string;
   meta: string;
-  metaEnd?: string;
   role: string;
   tools: string[];
-  year: number;
+  team?: string;
   image?: { src: string; alt: string };
   behanceUrl?: string;
   figmaUrl?: string;
@@ -115,10 +114,9 @@ export async function getCase(slug: string): Promise<WorkCase | null> {
     title: e.title,
     description: e.shortDescription,
     meta: e.cardLabel || labelOf(schema.category.options, e.category),
-    metaEnd: e.teamLabel || labelOf(schema.projectType.options, e.projectType),
     role: e.role,
     tools: e.tools.map((tool) => labelOf(schema.tools.options, tool)),
-    year: e.year!,
+    team: e.team || undefined,
     image: e.coverImage ? { src: e.coverImage, alt: e.title } : undefined,
     behanceUrl: e.behanceUrl ?? undefined,
     figmaUrl: e.figmaUrl ?? undefined,

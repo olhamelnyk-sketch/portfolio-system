@@ -10,11 +10,11 @@ const meta = {
     docs: {
       description: {
         component: `
-**Що це.** Сторінка кейсу (\`/work/<slug>\`): мета-рядок, назва, опис, обкладинка, роль / інструменти / рік, текст і посилання на Behance та Figma.
+**Що це.** Сторінка кейсу (\`/work/<slug>\`): мета-рядок, назва, опис, обкладинка, роль / інструменти / команда, текст і посилання на Behance та Figma.
 
-**Параметри.** \`title\`, \`description\`, \`meta\`, \`metaEnd\`, \`role\`, \`tools\`, \`year\`, \`image\`, \`behanceUrl\`, \`figmaUrl\`; текст кейсу передається як \`children\`. На сайті все дає CMS (\`getCase\` у \`src/lib/work.ts\`).
+**Параметри.** \`title\`, \`description\`, \`meta\`, \`metaEnd\`, \`role\`, \`tools\`, \`team\`, \`image\`, \`behanceUrl\`, \`figmaUrl\`; текст кейсу передається як \`children\`. На сайті все дає CMS (\`getCase\` у \`src/lib/work.ts\`).
 
-**Варіанти й стани.** Без \`image\` обкладинки немає; без \`tools\`, \`behanceUrl\`, \`figmaUrl\` відповідні рядки не показуються. Обкладинка в пропорції \`cover\`; колонка тексту до 728px.
+**Варіанти й стани.** Без \`image\` обкладинки немає; без \`tools\`, \`team\`, \`behanceUrl\`, \`figmaUrl\` відповідні рядки не показуються. Обкладинка в пропорції \`cover\`; колонка тексту до 728px.
 
 **Токени.** \`accent\`, \`line\`, \`surface\`, \`text\`, \`text-body\`, \`placeholder\`, \`aspect-cover\`, \`py-section\`, \`px-gutter\`, \`max-w-page\`.
 
@@ -43,7 +43,7 @@ export const Playground: Story = {
     metaEnd: 'Team note',
     role: 'UX/UI Designer',
     tools: ['Figma'],
-    year: 2026,
+    team: 'Team of 2',
     behanceUrl: 'https://www.behance.net/',
     children: (
       <>

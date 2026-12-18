@@ -1,6 +1,5 @@
 import { getImageProps } from "next/image";
 import { preload } from "react-dom";
-import { ViewTransition } from "react";
 import { CASE_COVER_SIZES } from "./CaseStudy";
 import { FadeImage } from "./FadeImage";
 import Link from "next/link";
@@ -36,9 +35,6 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
     title
   );
 
-  // Обкладинка «переїжджає» в обкладинку кейсу: спільне ім'я від slug (останній сегмент адреси).
-  const coverName = `work-cover-${href?.split("/").filter(Boolean).pop() ?? title}`;
-
   // Велика обкладинка кейсу підвантажується у фоні вже зі сторінки з картками, тож після кліку вона є в кеші й сірого фону не видно.
   if (href && image) {
     const { props } = getImageProps({ src: image.src, alt: image.alt, fill: true, sizes: CASE_COVER_SIZES });
@@ -59,15 +55,13 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
     <article className={classes}>
       <div className={`relative aspect-cover w-full overflow-hidden rounded-card ${image ? "bg-bg" : "bg-placeholder"}`}>
         {image && (
-          <ViewTransition name={coverName} share="morph" default="none">
-            <FadeImage
-              src={image.src}
-              alt={image.alt}
-              fill
-              sizes="(max-width: 640px) 100vw, 560px"
-              className="object-cover transition-transform duration-1000 ease-out motion-safe:desktop-hover:group-hover:scale-105 motion-safe:desktop-hover:group-has-focus-visible:scale-105"
-            />
-          </ViewTransition>
+          <FadeImage
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="(max-width: 640px) 100vw, 560px"
+            className="object-cover transition-transform duration-1000 ease-out motion-safe:desktop-hover:group-hover:scale-105 motion-safe:desktop-hover:group-has-focus-visible:scale-105"
+          />
         )}
       </div>
 

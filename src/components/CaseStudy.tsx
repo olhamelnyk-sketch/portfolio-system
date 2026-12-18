@@ -1,14 +1,12 @@
-import { ViewTransition, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ArrowLink } from "./ArrowLink";
 import { FadeImage } from "./FadeImage";
 import { Reveal, RevealGroup } from "./Reveal";
 
-/** `sizes` обкладинки кейсу; WorkCard за ним заздалегідь підвантажує велику версію, щоб при переході не було сірого фону. */
+/** `sizes` обкладинки кейсу; WorkCard за ним заздалегідь підвантажує велику версію, щоб при переході не було порожнього місця. */
 export const CASE_COVER_SIZES = "(max-width: 1440px) 100vw, 1200px";
 
 export type CaseStudyProps = {
-  /** slug кейсу: ім'я спільної обкладинки для переходу з картки. */
-  slug?: string;
   title: string;
   description: string;
   /** Мета-рядок (accent, UPPERCASE), як на картці. */
@@ -16,7 +14,8 @@ export type CaseStudyProps = {
   metaEnd?: string;
   role: string;
   tools?: string[];
-  year: number;
+  /** Команда, напр. «Team of 3»; без неї рядка немає (сольні проєкти). */
+  team?: string;
   image?: { src: string; alt: string };
   behanceUrl?: string;
   figmaUrl?: string;
@@ -39,16 +38,15 @@ const prose = [
   "[&_hr]:border-line [&_img]:mt-8 [&_img]:h-auto [&_img]:w-full",
 ].join(" ");
 
-/** Сторінка кейсу: назва, опис, обкладинка, роль / інструменти / рік, текст і зовнішні посилання. */
+/** Сторінка кейсу: назва, опис, обкладинка, роль / інструменти / команда, текст і зовнішні посилання. */
 export function CaseStudy({
-  slug,
   title,
   description,
   meta,
   metaEnd,
   role,
   tools = [],
-  year,
+  team,
   image,
   behanceUrl,
   figmaUrl,
@@ -57,7 +55,7 @@ export function CaseStudy({
   const facts = [
     { label: "role", value: role },
     { label: "tools", value: tools.join(", ") },
-    { label: "year", value: String(year) },
+    { label: "team", value: team ?? "" },
   ].filter((fact) => fact.value);
 
   return (
@@ -83,9 +81,7 @@ export function CaseStudy({
 
         {image && (
           <div className="relative mt-8 aspect-cover w-full overflow-hidden rounded-card bg-bg">
-            <ViewTransition name={`work-cover-${slug ?? title}`} share="morph" default="none">
-              <FadeImage src={image.src} alt={image.alt} fill priority sizes={CASE_COVER_SIZES} className="object-cover" />
-            </ViewTransition>
+            <FadeImage src={image.src} alt={image.alt} fill priority sizes={CASE_COVER_SIZES} className="object-cover" />
           </div>
         )}
 

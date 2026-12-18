@@ -161,7 +161,6 @@
   --motion-theme-duration: 400ms; /* зміна теми: кольори плавно переходять */
   --motion-page-out-duration: 200ms; /* перехід між сторінками: стара йде швидко... */
   --motion-page-in-duration: 500ms; /* ...нова приходить м'якше й трохи згодом */
-  --motion-morph-duration: 600ms; /* обкладинка картки «переїжджає» в обкладинку кейсу */
 
   /* Пропорції картинок */
   --ratio-cover: 562 / 340;
@@ -311,8 +310,7 @@ body {
 
 /* ---------- Переходи між сторінками (View Transitions) ---------- */
 /* Кожен page.tsx обгортає <main> у <ViewTransition enter="page-in" exit="page-out">: стара сторінка згасає, нова проявляється
-   і піднімається на 12px. Хедер закріплено (site-header), фон не анімується. Обкладинка картки роботи й обкладинка кейсу
-   мають спільне ім'я work-cover-<slug> і «переїжджають» одна в одну (клас morph). Назад кнопкою браузера React анімацій не вмикає. */
+   і піднімається на 12px. Хедер закріплено (site-header), фон не анімується. Назад кнопкою браузера React анімацій не вмикає. */
 ::view-transition {
   pointer-events: none; /* клік під час переходу не губиться */
 }
@@ -353,10 +351,6 @@ body {
   animation:
     var(--motion-page-in-duration) var(--motion-ease-out) var(--motion-page-out-duration) both page-fade,
     var(--motion-page-in-duration) var(--motion-ease-out) var(--motion-page-out-duration) both page-rise;
-}
-::view-transition-group(.morph) {
-  animation-duration: var(--motion-morph-duration);
-  animation-timing-function: var(--motion-ease-out);
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
