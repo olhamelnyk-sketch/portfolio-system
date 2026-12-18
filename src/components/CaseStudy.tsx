@@ -55,7 +55,7 @@ export function CaseStudy({
 
   return (
     <article className="px-gutter">
-      <div className="mx-auto max-w-page py-section">
+      <div className="mx-auto max-w-page pb-section pt-12 min-[641px]:pt-16">
         {/* Стрілка «back» і назва проєкту в одному рядку (шрифт як у міток розділів), команда по правому краю колонки. */}
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <div className="flex items-center gap-4">
@@ -66,7 +66,7 @@ export function CaseStudy({
           </div>
           {metaEnd && <p className="font-body text-lead uppercase leading-label text-accent">{metaEnd}</p>}
         </div>
-        <h1 className="mt-4 font-display text-contact font-bold text-text">{title}</h1>
+        <h1 className="mt-8 font-display text-contact font-bold text-text">{title}</h1>
         <p className="mt-4 max-w-[728px] font-body text-body leading-text text-text-body">{description}</p>
 
         {image && (
