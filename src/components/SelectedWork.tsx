@@ -10,6 +10,7 @@ const placeholders: WorkPreview[] = [
     title: "WellMedic+",
     meta: "Healthcare SaaS platform",
     metaEnd: "Team of 3",
+    group: "selected",
     description:
       "Study project. My contribution focused on the patient experience, from registration and doctor search to appointment booking and payment.",
   },
@@ -17,6 +18,7 @@ const placeholders: WorkPreview[] = [
     title: "DigiDiary",
     meta: "Mobile school app",
     metaEnd: "Team of 2",
+    group: "selected",
     description:
       "Study project. My contribution included designing most of the student-facing app screens, focusing on navigation and everyday usability.",
   },

@@ -19,7 +19,7 @@ export default config({
       // Текст кейсу — по центру, решта полів — збоку.
       entryLayout: "content",
       format: { contentField: "body" },
-      columns: ["title", "order", "draft"],
+      columns: ["title", "group", "order", "draft"],
       schema: {
         title: fields.text({
           label: "Project title",
@@ -47,6 +47,17 @@ export default config({
           label: "Order",
           description: "Position in the list of projects. A smaller number comes first: 1, 2, 3…",
           validation: { isRequired: true },
+        }),
+        group: fields.select({
+          label: "Group on the Work page",
+          description:
+            "Where the project appears on the Work page. Selected work is the main level, then concept projects, then early explorations.",
+          options: [
+            { label: "Selected work", value: "selected" },
+            { label: "Concept projects", value: "concept" },
+            { label: "Early explorations", value: "early" },
+          ],
+          defaultValue: "selected",
         }),
         featured: fields.checkbox({
           label: "Show on the home page",

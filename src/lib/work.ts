@@ -9,6 +9,15 @@ import keystaticConfig from "../../keystatic.config";
 /** Обкладинка: адреса, підпис і крихітне розмите превʼю (`blurDataURL`), яке видно, доки вантажиться справжня картинка. */
 export type CoverImage = { src: string; alt: string; blurDataURL?: string };
 
+/** Групи на сторінці /work за порядком показу. Назви й підписи груп; значення збігаються з полем `group` у CMS. */
+export const WORK_GROUPS = [
+  { value: "selected", title: "Selected work", description: "Case studies with the most depth: process, decisions and final UI." },
+  { value: "concept", title: "Concept projects", description: "Self-initiated redesigns that explore how a product could work better." },
+  { value: "early", title: "Early explorations", description: "Earlier projects that show the foundations of my approach." },
+] as const;
+
+export type WorkGroup = (typeof WORK_GROUPS)[number]["value"];
+
 export type WorkPreview = {
   title: string;
   meta: string;
@@ -17,6 +26,7 @@ export type WorkPreview = {
   image?: CoverImage;
   /** Адреса сторінки кейсу; у запасних карток її немає. */
   href?: string;
+  group: WorkGroup;
 };
 
 export type WorkCase = {
@@ -68,6 +78,7 @@ async function readPublished() {
 async function toPreview({ slug, entry: e }: Awaited<ReturnType<typeof readPublished>>[number]): Promise<WorkPreview> {
   return {
     href: `/work/${slug}`,
+    group: e.group,
     title: e.title,
     meta: e.cardLabel || labelOf(schema.category.options, e.category),
     metaEnd: e.teamLabel || labelOf(schema.projectType.options, e.projectType),
@@ -84,12 +95,15 @@ export async function getFeaturedWork(): Promise<WorkPreview[]> {
   return Promise.all((await readPublished()).filter(({ entry }) => entry.featured).map(toPreview));
 }
 
-/** Усі опубліковані кейси для сторінки /work. */
-export async function getAllWork(): Promise<WorkPreview[]> {
+/** Опубліковані кейси для сторінки /work, згруповані за `WORK_GROUPS` (порожні групи пропущені; усередині групи за `order`). */
+export async function getAllWork() {
   "use cache";
   cacheWork();
 
-  return Promise.all((await readPublished()).map(toPreview));
+  const projects = await Promise.all((await readPublished()).map(toPreview));
+  return WORK_GROUPS.map((g) => ({ ...g, projects: projects.filter((p) => p.group === g.value) })).filter(
+    (g) => g.projects.length > 0,
+  );
 }
 
 /** Slug усіх опублікованих (не чернеток) кейсів. */

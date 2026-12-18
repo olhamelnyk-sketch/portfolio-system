@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const projects = await getAllWork();
+  const groups = await getAllWork();
 
   return (
     <ViewTransition enter="page-in" exit="page-out" default="none">
@@ -27,10 +27,26 @@ export default async function WorkPage() {
             </ArrowLink>
           }
         >
-          {projects.length > 0 ? (
-            <div className="grid gap-12 min-[641px]:grid-cols-2">
-              {projects.map((p) => (
-                <WorkCard key={p.href} {...p} />
+          {groups.length > 0 ? (
+            <div className="flex flex-col gap-16 min-[641px]:gap-20">
+              {groups.map((g, i) => (
+                <section key={g.value} aria-labelledby={`work-${g.value}`}>
+                  {/* Перша група головна: більші картки в два стовпчики. Решта тихіші: менші картки в три. */}
+                  <h2
+                    id={`work-${g.value}`}
+                    className={`font-display font-medium leading-heading tracking-tight text-text ${i === 0 ? "text-contact" : "text-about-lead"}`}
+                  >
+                    {g.title}
+                  </h2>
+                  <p className="mt-2 max-w-[640px] font-body text-body font-normal leading-text text-text-body">{g.description}</p>
+                  <div
+                    className={`mt-8 grid gap-12 min-[641px]:mt-12 ${i === 0 ? "min-[641px]:grid-cols-2" : "min-[641px]:grid-cols-2 min-[1025px]:grid-cols-3 min-[1025px]:gap-8"}`}
+                  >
+                    {g.projects.map((p) => (
+                      <WorkCard key={p.href} {...p} />
+                    ))}
+                  </div>
+                </section>
               ))}
             </div>
           ) : (
