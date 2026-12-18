@@ -56,22 +56,18 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
         )}
       </div>
 
-      <div className="flex flex-1 flex-col px-1 pt-4 pb-1 min-[641px]:px-3 min-[641px]:pt-6 min-[641px]:pb-3">
+      <div className="flex flex-1 flex-col px-1 pt-4 pb-1 min-[641px]:px-3 min-[641px]:pt-6 min-[641px]:pb-3 desktop-hover:pb-12">
+        {/* Тип проєкту й команда в одному рядку над назвою; якщо не вміщаються, команда переходить під тип. */}
+        <p className="mb-2 flex flex-wrap justify-between gap-x-4 gap-y-1 font-body text-small leading-label uppercase">
+          <span className="font-bold text-accent">{meta}</span>
+          {metaEnd && <span className="font-normal text-text">{metaEnd}</span>}
+        </p>
         <h3 className="font-display text-about-lead font-medium leading-text tracking-tight text-text">
           {heading}
         </h3>
         <p className="mt-2 font-body text-body font-normal leading-text text-text-body">
           {description}
         </p>
-        {/* На комп'ютері при наведенні мета їде вгору й зникає, а знизу виїжджає смуга «view case». */}
-        <div className="mt-auto pt-4">
-          <p
-            className={`flex flex-wrap justify-between gap-x-4 font-body text-small font-normal uppercase leading-label text-accent ${roll} desktop-hover:group-hover:-translate-y-full desktop-hover:group-hover:opacity-0 desktop-hover:group-has-focus-visible:-translate-y-full desktop-hover:group-has-focus-visible:opacity-0`}
-          >
-            <span>{meta}</span>
-            {metaEnd && <span>{metaEnd}</span>}
-          </p>
-        </div>
       </div>
 
       {href && (

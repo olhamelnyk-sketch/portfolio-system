@@ -57,11 +57,14 @@ export function CaseStudy({
     <article className="px-gutter">
       <div className="mx-auto max-w-page pb-section pt-12 min-[641px]:pt-16">
         {/* Стрілка «back» і назва проєкту в одному рядку (шрифт як у міток розділів); команда під назвою на всіх екранах. */}
-        <div className="flex items-center gap-4">
-          <ArrowLink back history iconOnly href="/work">
-            back
-          </ArrowLink>
-          <p className="font-body text-[clamp(16px,5vw,22px)] font-light uppercase leading-label tracking-wider text-text min-[641px]:text-section">{meta}</p>
+        <div className="flex items-start gap-4">
+          {/* Висота обгортки дорівнює одному рядку мітки, тож стрілка стоїть на рівні першого рядка. */}
+          <div className="flex h-[1lh] shrink-0 items-center text-section leading-label">
+            <ArrowLink back history iconOnly href="/work">
+              back
+            </ArrowLink>
+          </div>
+          <p className="font-body text-section font-light uppercase leading-label tracking-wider text-text">{meta}</p>
         </div>
         <h1 className="mt-8 font-display text-contact font-bold text-text">{title}</h1>
         {metaEnd && <p className="mt-2 font-body text-lead uppercase leading-label text-accent">{metaEnd}</p>}
