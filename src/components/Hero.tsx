@@ -13,7 +13,7 @@ export function Hero() {
       aria-label="Intro"
       className="px-gutter"
     >
-      <div className="mx-auto max-w-page border-b border-line pt-10 pb-section">
+      <div className="mx-auto max-w-page pt-10 pb-section">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <p className="font-body text-small uppercase leading-loose text-text-body">
             Tallinn, Estonia

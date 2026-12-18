@@ -18,7 +18,6 @@ export function Contact() {
     <Section
       id="contact"
       label="contact"
-      divider={false}
       contentClassName="mt-8 min-[641px]:mt-12"
       bottomClassName="pb-[100px]"
     >
