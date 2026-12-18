@@ -64,9 +64,13 @@ export function CaseStudy({
             </ArrowLink>
             <p className="font-body text-about-lead font-light uppercase leading-label tracking-wider text-text min-[641px]:text-section">{meta}</p>
           </div>
-          {metaEnd && <p className="font-body text-lead uppercase leading-label text-accent">{metaEnd}</p>}
+          {metaEnd && (
+            <p className="hidden font-body text-lead uppercase leading-label text-accent min-[641px]:block">{metaEnd}</p>
+          )}
         </div>
         <h1 className="mt-8 font-display text-contact font-bold text-text">{title}</h1>
+        {/* Телефон: команда під назвою (від 641px вона по правому краю в першому рядку). */}
+        {metaEnd && <p className="mt-2 font-body text-lead uppercase leading-label text-accent min-[641px]:hidden">{metaEnd}</p>}
         <p className="mt-4 max-w-[728px] font-body text-body leading-text text-text-body">{description}</p>
 
         {image && (
