@@ -56,7 +56,7 @@ export function CaseStudy({
   return (
     <article className="px-gutter">
       <div className="mx-auto max-w-page py-section">
-        <ArrowLink back href="/work" className="mb-6">
+        <ArrowLink back history href="/work" className="mb-6">
           back
         </ArrowLink>
         <p className="flex flex-wrap gap-x-6 font-body text-lead uppercase leading-label text-accent">

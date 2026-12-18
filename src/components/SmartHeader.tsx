@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useTrackNavigation } from "@/lib/inAppNavigation";
 
 /**
  * Обгортка «розумного» хедера: прилипає до верху, ховається при прокрутці
@@ -9,6 +10,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  */
 export function SmartHeader({ className, children }: { className?: string; children: ReactNode }) {
   const [hidden, setHidden] = useState(false);
+  useTrackNavigation();
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
