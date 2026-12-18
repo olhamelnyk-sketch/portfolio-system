@@ -57,7 +57,8 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #141517;
-    --surface: #1b1c1f;
+    --surface: #222327;
+    --accent-tint: color-mix(in srgb, var(--accent) 12%, color-mix(in srgb, var(--text) 10%, transparent)); /* у темній темі теплий сірий із легким відтінком акценту */
     --header-bg: #1b1c1f;
     --line: #34363b;
     --text: #eceae7;
@@ -82,7 +83,8 @@
 /* ---------- Кольори: темна тема (ручна) ---------- */
 :root[data-theme="dark"] {
   --bg: #141517;
-  --surface: #1b1c1f;
+  --surface: #222327;
+  --accent-tint: color-mix(in srgb, var(--accent) 12%, color-mix(in srgb, var(--text) 10%, transparent));
   --header-bg: #1b1c1f;
   --line: #34363b;
   --text: #eceae7;
