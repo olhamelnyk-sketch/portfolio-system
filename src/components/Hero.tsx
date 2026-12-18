@@ -48,7 +48,7 @@ export function Hero() {
 
           <div className="flex shrink-0 flex-col gap-5 min-[641px]:flex-row">
             <Button href="#work" fullWidth className="max-[1024px]:dark:bg-accent max-[1024px]:dark:text-on-accent min-[641px]:w-auto">
-              see work <Icon name="arrow-up-right" />
+              see work <Icon name="arrow-up-right" slide="up-right" />
             </Button>
             <Button
               href="#contact"

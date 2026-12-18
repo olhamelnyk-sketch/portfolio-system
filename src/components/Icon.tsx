@@ -31,14 +31,25 @@ const paths = {
 
 export type IconName = keyof typeof paths;
 
+/** Куди зсувається стрілка, коли наводять на батька з класом `group` (або фокусують його). */
+const slides = {
+  left: "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out group-hover:-translate-x-1.5 group-focus-visible:-translate-x-1.5",
+  right:
+    "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5",
+  "up-right":
+    "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out group-hover:-translate-y-1 group-hover:translate-x-1 group-focus-visible:-translate-y-1 group-focus-visible:translate-x-1",
+} as const;
+
 type IconProps = Omit<SVGProps<SVGSVGElement>, "name"> & {
   name: IconName;
   /** Розмір у px; за замовчуванням 20. */
   size?: number;
+  /** Зсув при наведенні на батька з `group`: `left`, `right` або `up-right` (у бік стрілки). */
+  slide?: keyof typeof slides;
 };
 
 /** Іконки малюються currentColor, тому йдуть за темою й станом елемента. */
-export function Icon({ name, size = 20, ...props }: IconProps) {
+export function Icon({ name, size = 20, slide, className, ...props }: IconProps) {
   return (
     <svg
       width={size}
@@ -51,6 +62,7 @@ export function Icon({ name, size = 20, ...props }: IconProps) {
       strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
+      className={[slide && slides[slide], className].filter(Boolean).join(" ") || undefined}
       {...props}
     >
       {paths[name]}

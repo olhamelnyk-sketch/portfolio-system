@@ -44,7 +44,7 @@ const hovers: Record<Variant, string> = {
 };
 
 const base =
-  "inline-flex items-center justify-center whitespace-nowrap rounded-card px-6 min-[861px]:px-8 " +
+  "group inline-flex items-center justify-center whitespace-nowrap rounded-card px-6 min-[861px]:px-8 " +
   "font-body text-button leading-text transition-colors cursor-pointer " +
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent " +
   "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50";

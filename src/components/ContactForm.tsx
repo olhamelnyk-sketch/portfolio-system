@@ -196,7 +196,7 @@ export function ContactForm({ className }: ContactFormProps) {
             setTypedLength(null);
             setDismissed(state);
           }} className="fade-in-delayed mt-6">
-          {T.sendAnother} <Icon name="arrow-right" />
+          {T.sendAnother} <Icon name="arrow-right" slide="right" />
         </Button>
       )}
 
@@ -213,7 +213,7 @@ export function ContactForm({ className }: ContactFormProps) {
               <p className="mt-2">{T.success.text}</p>
             </div>
             <span className="mt-6 inline-flex items-center gap-1 font-body text-button font-bold leading-text">
-              {T.sendAnother} <Icon name="arrow-right" />
+              {T.sendAnother} <Icon name="arrow-right" slide="right" />
             </span>
           </div>
         )}
@@ -294,7 +294,7 @@ export function ContactForm({ className }: ContactFormProps) {
                     T.sending
                   ) : (
                     <>
-                      {T.submit} <Icon name="arrow-right" />
+                      {T.submit} <Icon name="arrow-right" slide="right" />
                     </>
                   )}
                 </Button>

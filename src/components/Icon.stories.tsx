@@ -14,6 +14,7 @@ const meta = {
 **Параметри.**
 - \`name\`: \`moon\`, \`sun\`, \`download\`, \`copy\`, \`check\`, \`arrow-up-right\`, \`arrow-right\`, \`arrow-left\`, \`error\`, \`menu\`, \`close\`.
 - \`size\`: розмір у px (за замовчуванням 20).
+- \`slide\`: \`left\`, \`right\` або \`up-right\`: стрілка зсувається в свій бік (6px, для діагональної по 4px, 0,5 с), коли наводять або фокусують батька з класом \`group\`; без руху при reduced motion.
 - Решта атрибутів \`<svg>\` (наприклад, \`className\`, \`strokeWidth\`).
 
 **Варіанти й стани.**
@@ -42,6 +43,7 @@ import { Icon } from "@/components/Icon";
       options: ['moon', 'sun', 'download', 'copy', 'check', 'arrow-up-right', 'arrow-right', 'arrow-left', 'error', 'menu', 'close'],
     },
     size: { control: { type: 'number', min: 12, max: 64, step: 4 } },
+    slide: { control: 'select', options: [undefined, 'left', 'right', 'up-right'] },
   },
   args: { name: 'arrow-up-right', size: 32 },
   decorators: [

@@ -21,8 +21,7 @@ export function ArrowLink({ children, back, history, className, onClick, ...prop
   const classes = [
     "inline-flex items-center gap-1 font-body text-button font-bold",
     "leading-text text-text transition-colors hover:text-accent",
-    // «back»: стрілка при наведенні їде вліво.
-    back && "group",
+    "group",
     className,
   ]
     .filter(Boolean)
@@ -41,13 +40,10 @@ export function ArrowLink({ children, back, history, className, onClick, ...prop
       {...props}
     >
       {back && (
-        <Icon
-          name="arrow-left"
-          className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out group-hover:-translate-x-1.5 group-focus-visible:-translate-x-1.5"
-        />
+        <Icon name="arrow-left" slide="left" />
       )}
       {children}
-      {!back && <Icon name="arrow-up-right" />}
+      {!back && <Icon name="arrow-up-right" slide="up-right" />}
     </Link>
   );
 }
