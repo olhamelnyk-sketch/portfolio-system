@@ -14,7 +14,7 @@ type SectionProps = {
   /** Лінія `line` внизу секції; вимкнути для останньої перед футером. */
   divider?: boolean;
   className?: string;
-  /** Відступ між міткою й вмістом (за замовчуванням 32px, від 641px — 64px). */
+  /** Відступ між міткою й вмістом (за замовчуванням дорівнює відступу над міткою: `--section-pad`, тож мітка стоїть посередині між лінією й вмістом). */
   contentClassName?: string;
   /** Верхній відступ секції (за замовчуванням `--section-pad`); менший, коли над міткою стоїть «back». */
   topClassName?: string;
@@ -63,7 +63,7 @@ export function Section({ label, headingAs: Heading = "h2", id, before, action, 
           </div>
           {action}
         </div>
-        <div className={contentClassName ?? "mt-8 min-[641px]:mt-16"}>{children}</div>
+        <div className={contentClassName ?? "mt-section"}>{children}</div>
       </div>
     </section>
   );

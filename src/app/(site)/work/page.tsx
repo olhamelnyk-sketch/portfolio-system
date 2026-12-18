@@ -19,6 +19,7 @@ export default async function WorkPage() {
         headingAs="h1"
         divider={false}
         topClassName="pt-12"
+        contentClassName="mt-12"
         before={
           <ArrowLink back iconOnly href="/">
             back

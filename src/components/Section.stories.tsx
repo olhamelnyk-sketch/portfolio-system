@@ -24,7 +24,7 @@ const meta: Meta<Args> = {
 - \`action\`: дія праворуч від мітки (наприклад, посилання).
 - \`divider\`: лінія \`line\` внизу секції (за замовчуванням є; для останньої секції перед футером вимикай).
 - \`topClassName\`: верхній відступ секції (за замовчуванням \`--section-pad\`; на \`/work\` 48px).
-- \`contentClassName\`: відступ між міткою й вмістом (за замовчуванням 32px, від 641px 64px).
+- \`contentClassName\`: відступ між міткою й вмістом (за замовчуванням такий самий, як над міткою, \`--section-pad\`).
 - \`bottomClassName\`: нижній відступ секції (за замовчуванням \`--section-pad\`); Contact ставить 100px до футера на всіх екранах.
 - \`className\`, \`children\`.
 
@@ -65,7 +65,7 @@ import { Section } from "@/components/Section";
   render: ({ hasAction, ...args }) => (
     <Section {...args} action={hasAction ? <ArrowLink href="#">view all</ArrowLink> : undefined}>
       <p className="font-body text-body leading-text text-text-body">
-        Вміст секції. Відступ від мітки 32px на телефоні й 64px від 641px; лінія внизу іде по колонці.
+        Вміст секції. Відступ від мітки такий самий, як над нею (\`--section-pad\`); лінія внизу іде по колонці.
       </p>
     </Section>
   ),
