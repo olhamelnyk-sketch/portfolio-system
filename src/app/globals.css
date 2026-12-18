@@ -75,6 +75,7 @@
     --danger: #ff6b9a;
     --success: #5fb768;
     --status-border: #3f4147;
+    --accent-tint: color-mix(in srgb, var(--accent) 18%, transparent);
     color-scheme: dark;
   }
 }
@@ -100,6 +101,7 @@
   --danger: #ff6b9a;
   --success: #5fb768;
   --status-border: #3f4147;
+  --accent-tint: color-mix(in srgb, var(--accent) 18%, transparent);
   color-scheme: dark;
 }
 

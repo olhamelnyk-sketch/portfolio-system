@@ -21,11 +21,7 @@ export function Header() {
         </LogoLink>
 
         <div className="flex items-center gap-4 min-[381px]:gap-6 lg:gap-10">
-          <Navigation
-            menuExtra={
-              <ThemeToggle className="border-transparent! hover:border-transparent!" />
-            }
-          />
+          <Navigation menuExtra={<ThemeToggle />} />
           {/* Вужче 370px перемикач теми лежить усередині бургер-меню */}
           <div className="hidden min-[370px]:flex">
             <ThemeToggle />
