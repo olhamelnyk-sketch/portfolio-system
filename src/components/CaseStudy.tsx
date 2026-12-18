@@ -73,10 +73,10 @@ export function CaseStudy({
           </div>
         )}
 
-        <dl className="mt-8 flex flex-wrap gap-8 border-b border-line pb-8">
+        <dl className="mt-8 grid grid-cols-[max-content_1fr] items-baseline gap-x-2 gap-y-2 border-b border-line pb-8 min-[641px]:flex min-[641px]:flex-wrap min-[641px]:gap-x-8">
           {facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="font-body text-small uppercase text-accent">{fact.label}</dt>
+            <div key={fact.label} className="contents min-[641px]:flex min-[641px]:flex-wrap min-[641px]:items-baseline min-[641px]:gap-x-2">
+              <dt className="font-body text-small uppercase text-accent after:content-[':']">{fact.label}</dt>
               <dd className="font-body text-body text-text">{fact.value}</dd>
             </div>
           ))}
