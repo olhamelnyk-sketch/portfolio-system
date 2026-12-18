@@ -1,5 +1,7 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import { preload } from "react-dom";
 import { ViewTransition } from "react";
+import { CASE_COVER_SIZES } from "./CaseStudy";
 import Link from "next/link";
 import { Icon } from "./Icon";
 
@@ -35,6 +37,12 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
 
   // Обкладинка «переїжджає» в обкладинку кейсу: спільне ім'я від slug (останній сегмент адреси).
   const coverName = `work-cover-${href?.split("/").filter(Boolean).pop() ?? title}`;
+
+  // Велика обкладинка кейсу підвантажується у фоні вже зі сторінки з картками, тож після кліку вона є в кеші й сірого фону не видно.
+  if (href && image) {
+    const { props } = getImageProps({ src: image.src, alt: image.alt, fill: true, sizes: CASE_COVER_SIZES });
+    preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: props.sizes, fetchPriority: "low" });
+  }
 
   const roll = "transition-[translate,opacity] duration-500 ease-out motion-reduce:transition-none";
 

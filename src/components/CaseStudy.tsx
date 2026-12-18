@@ -3,6 +3,9 @@ import { ViewTransition, type ReactNode } from "react";
 import { ArrowLink } from "./ArrowLink";
 import { Reveal } from "./Reveal";
 
+/** `sizes` обкладинки кейсу; WorkCard за ним заздалегідь підвантажує велику версію, щоб при переході не було сірого фону. */
+export const CASE_COVER_SIZES = "(max-width: 1440px) 100vw, 1200px";
+
 export type CaseStudyProps = {
   /** slug кейсу: ім'я спільної обкладинки для переходу з картки. */
   slug?: string;
@@ -81,12 +84,7 @@ export function CaseStudy({
         {image && (
           <div className="relative mt-8 aspect-cover w-full overflow-hidden rounded-card bg-placeholder">
             <ViewTransition name={`work-cover-${slug ?? title}`} share="morph" default="none">
-              <div className="absolute inset-0">
-                {/* Підкладка тим самим розміром, що на картці (sizes як у WorkCard): її вже завантажено, тож при переході з картки
-                    замість сірого фону одразу видно ту саму картинку; велика версія зверху підміняє її, щойно завантажиться. */}
-                <Image src={image.src} alt="" aria-hidden="true" fill sizes="(max-width: 640px) 100vw, 560px" className="object-cover" />
-                <Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 1440px) 100vw, 1200px" className="object-cover" />
-              </div>
+              <Image src={image.src} alt={image.alt} fill priority sizes={CASE_COVER_SIZES} className="object-cover" />
             </ViewTransition>
           </div>
         )}
