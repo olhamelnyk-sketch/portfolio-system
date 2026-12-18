@@ -27,7 +27,6 @@
 /* ---------- Кольори: світла тема ---------- */
 :root {
   --bg: #f7f5f4;
-  --band: #ebe8e6; /* смуги назв розділів: трохи темніша за фон */
   --surface: #fdfbf9;
   --header-bg: #fefefe;
   --line: #cbcbcb;
@@ -58,7 +57,6 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #141517;
-    --band: #0c0d0e;
     --surface: #1b1c1f;
     --header-bg: #1b1c1f;
     --line: #34363b;
@@ -84,7 +82,6 @@
 /* ---------- Кольори: темна тема (ручна) ---------- */
 :root[data-theme="dark"] {
   --bg: #141517;
-  --band: #0c0d0e;
   --surface: #1b1c1f;
   --header-bg: #1b1c1f;
   --line: #34363b;
@@ -170,7 +167,6 @@
 @theme inline {
   --color-*: initial; /* стандартну палітру Tailwind скинуто, лишаються тільки ролі нижче */
   --color-bg: var(--bg);
-  --color-band: var(--band);
   --color-surface: var(--surface);
   --color-header-bg: var(--header-bg);
   --color-line: var(--line);

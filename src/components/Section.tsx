@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 
 type SectionProps = {
-  /** Мітка секції (Jura 300, UPPERCASE, `text`, в один рядок) на світло-сірій смузі `band` по ширині колонки, напр. «selected work». */
+  /** Мітка секції (Jura 300, UPPERCASE, `text`, в один рядок) з коротким акцентним рядком перед текстом, напр. «selected work». */
   label: string;
   /** Рівень заголовка мітки: `h1`, коли секція є головним змістом сторінки. */
   headingAs?: "h1" | "h2";
+  /** Короткий акцентний рядок перед текстом мітки (за замовчуванням є; на `/work` вимкнено, бо там стоїть стрілка). */
+  marker?: boolean;
   /** Перед міткою в одному рядку з нею (напр. стрілка «back»). */
   before?: ReactNode;
   /** Дія праворуч від мітки (напр. «view all projects»). */
@@ -27,7 +29,7 @@ type SectionProps = {
  * Секція: мітка + вміст. Вертикальний відступ `--section-pad`,
  * бічне поле `--gutter`, колонка до `--container-page`, внизу лінія `line`.
  */
-export function Section({ label, headingAs: Heading = "h2", id, before, action, divider = true, className, contentClassName, topClassName, bottomClassName, children }: SectionProps) {
+export function Section({ label, headingAs: Heading = "h2", id, marker = true, before, action, divider = true, className, contentClassName, topClassName, bottomClassName, children }: SectionProps) {
   const labelId = id ? `${id}-label` : undefined;
 
   return (
@@ -51,12 +53,17 @@ export function Section({ label, headingAs: Heading = "h2", id, before, action, 
           .filter(Boolean)
           .join(" ")}
       >
-        <div className="flex items-center justify-between gap-6 bg-band px-4 py-1">
+        <div className="flex items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             {before}
             <Heading
               id={labelId}
-              className="whitespace-nowrap font-body text-section font-light uppercase leading-label tracking-widest text-text"
+              className={[
+                "inline-flex items-center gap-4 whitespace-nowrap font-body text-section font-light uppercase leading-label tracking-wider text-text",
+                marker && "before:h-0.5 before:w-8 before:bg-accent before:content-['']",
+              ]
+                .filter(Boolean)
+                .join(" ")}
             >
               {label}
             </Heading>

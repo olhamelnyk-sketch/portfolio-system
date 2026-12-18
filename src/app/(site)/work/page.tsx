@@ -17,6 +17,7 @@ export default async function WorkPage() {
         id="work"
         label="work"
         headingAs="h1"
+        marker={false}
         divider={false}
         topClassName="pt-12"
         before={
