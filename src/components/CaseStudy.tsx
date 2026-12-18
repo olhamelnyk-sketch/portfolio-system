@@ -26,7 +26,7 @@ const prose = [
   "[&_:is(h1,h2)]:text-title [&_h3]:text-about-lead [&_:is(h4,h5,h6)]:text-lead",
   "[&_:is(p,ul,ol,blockquote,pre,table,hr)]:mt-4",
   "[&_ul]:list-disc [&_ol]:list-decimal [&_:is(ul,ol)]:pl-6 [&_li]:mt-2 [&_li>p]:mt-0",
-  "[&_a]:underline [&_a:hover]:text-accent [&_strong]:font-bold",
+  "[&_a]:underline [@media(hover:hover)_and_(min-width:1025px)]:[&_a:hover]:text-accent [&_strong]:font-bold",
   "[&_blockquote]:border-l [&_blockquote]:border-accent [&_blockquote]:pl-4",
   "[&_pre]:overflow-x-auto [&_pre]:border [&_pre]:border-line [&_pre]:bg-surface [&_pre]:p-4",
   "[&_table]:w-full [&_:is(th,td)]:border [&_:is(th,td)]:border-line [&_:is(th,td)]:p-2 [&_th]:text-left",

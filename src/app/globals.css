@@ -6,6 +6,16 @@
 /* desktop-hover: комп'ютер із курсором (ширше 1024px). Телефони, планшети й сенсорні екрани сюди не потрапляють. */
 @custom-variant desktop-hover (@media (hover: hover) and (min-width: 1025px));
 
+/* Усі hover:, group-hover: тощо працюють лише там само: на телефоні й планшеті ефектів наведення немає
+   (фокус з клавіатури не міняється). */
+@custom-variant hover {
+  @media (hover: hover) and (min-width: 1025px) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 /*
  * Токени дизайн-системи. Джерело опису: docs/design-system.md.
  * Нове значення додаємо тут і в доку, а не пишемо числа в компонентах.
