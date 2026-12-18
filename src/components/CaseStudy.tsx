@@ -82,7 +82,7 @@ export function CaseStudy({
         <p className="enter [--enter-step:5] mt-4 max-w-[728px] font-body text-body leading-text text-text-body">{description}</p>
 
         {image && (
-          <div className="relative mt-8 aspect-cover w-full overflow-hidden rounded-card bg-placeholder">
+          <div className="relative mt-8 aspect-cover w-full overflow-hidden rounded-card bg-bg">
             <ViewTransition name={`work-cover-${slug ?? title}`} share="morph" default="none">
               <FadeImage src={image.src} alt={image.alt} fill priority sizes={CASE_COVER_SIZES} className="object-cover" />
             </ViewTransition>

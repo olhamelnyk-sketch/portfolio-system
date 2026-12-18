@@ -57,7 +57,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
 
   return (
     <article className={classes}>
-      <div className="relative aspect-cover w-full overflow-hidden rounded-card bg-placeholder">
+      <div className={`relative aspect-cover w-full overflow-hidden rounded-card ${image ? "bg-bg" : "bg-placeholder"}`}>
         {image && (
           <ViewTransition name={coverName} share="morph" default="none">
             <FadeImage
