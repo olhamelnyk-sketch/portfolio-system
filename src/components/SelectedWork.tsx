@@ -28,6 +28,8 @@ export function SelectedWork({ projects = [] }: { projects?: WorkPreview[] }) {
     <Section
       id="work"
       label="selected work"
+      // Посилання «view all work» і так додає висоти під картками, тож нижній відступ менший за повний: відстань від карток до «about me» ≈ 210px.
+      bottomClassName="pb-12"
     >
       <div className="grid gap-12 min-[641px]:grid-cols-2">
         {cards.map((p) => (
