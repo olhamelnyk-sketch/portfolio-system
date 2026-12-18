@@ -76,9 +76,9 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
         // На телефоні й планшеті смуга видима завжди, на комп'ютері смуга виїжджає при наведенні.
         // Обрізання на окремому блоці, щоб не зрізати контур фокусу картки.
         <div aria-hidden="true" className="pointer-events-none -mx-3 mt-3 -mb-3 h-12 overflow-hidden desktop-hover:absolute desktop-hover:inset-x-0 desktop-hover:bottom-0 desktop-hover:m-0">
-          {/* Суцільний `accent` з `on-accent` в обох темах. */}
+          {/* `accent-tint` з `text` в обох темах: той самий колір, що в плашки Junior. */}
           <span
-            className={`flex h-full items-center justify-between bg-accent px-4 font-body text-button font-bold leading-text text-on-accent min-[641px]:px-6 ${roll} desktop-hover:translate-y-full desktop-hover:group-hover:translate-y-0 desktop-hover:group-has-focus-visible:translate-y-0`}
+            className={`flex h-full items-center justify-between bg-accent-tint px-4 font-body text-button font-bold leading-text text-text min-[641px]:px-6 ${roll} desktop-hover:translate-y-full desktop-hover:group-hover:translate-y-0 desktop-hover:group-has-focus-visible:translate-y-0`}
           >
             view project
             <Icon name="arrow-right" />
