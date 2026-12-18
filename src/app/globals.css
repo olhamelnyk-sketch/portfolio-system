@@ -294,14 +294,16 @@ body {
 /* Ховаємо лише коли є JS і не просили зменшити рух: без скриптів і при reduced-motion вміст видно одразу.
    Після появи translate: none, щоб блок не лишався з власним шаром трансформації. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .reveal {
+  .reveal,
+  .reveal-group > article > * {
     opacity: 0;
     translate: 0 var(--motion-reveal-distance);
     transition:
       opacity var(--motion-reveal-duration) var(--motion-ease-out) var(--reveal-delay, 0ms),
       translate var(--motion-reveal-duration) var(--motion-ease-out) var(--reveal-delay, 0ms);
   }
-  .reveal[data-revealed="true"] {
+  .reveal[data-revealed="true"],
+  .reveal-group > article > [data-revealed="true"] {
     opacity: 1;
     translate: none;
   }

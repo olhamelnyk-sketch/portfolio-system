@@ -1,7 +1,7 @@
 import { ViewTransition, type ReactNode } from "react";
 import { ArrowLink } from "./ArrowLink";
 import { FadeImage } from "./FadeImage";
-import { Reveal } from "./Reveal";
+import { Reveal, RevealGroup } from "./Reveal";
 
 /** Розмите превʼю замість сірого фону, доки вантажиться картинка (якщо воно є). */
 export const blurBackground = (blurDataURL?: string) =>
@@ -68,7 +68,7 @@ export function CaseStudy({
     <article className="px-gutter">
       <div className="mx-auto max-w-page pb-section pt-12 min-[641px]:pt-16">
         {/* Стрілка «back» і назва проєкту в одному рядку (шрифт як у міток розділів); команда під назвою на всіх екранах. */}
-        <div className="flex items-start gap-4">
+        <div className="enter [--enter-step:2] flex items-start gap-4">
           {/* Висота обгортки дорівнює одному рядку мітки, тож стрілка стоїть на рівні першого рядка. */}
           <div className="flex h-[1lh] shrink-0 items-center text-section leading-label">
             <ArrowLink back history iconOnly href="/work">
@@ -81,9 +81,9 @@ export function CaseStudy({
             <span aria-hidden="true" className="h-px w-full bg-line" />
           </div>
         </div>
-        <h1 className="mt-8 font-display text-contact font-bold text-text">{title}</h1>
-        {metaEnd && <p className="mt-2 font-body text-lead uppercase leading-label text-accent">{metaEnd}</p>}
-        <p className="mt-4 max-w-[728px] font-body text-body leading-text text-text-body">{description}</p>
+        <h1 className="enter [--enter-step:3] mt-8 font-display text-contact font-bold text-text">{title}</h1>
+        {metaEnd && <p className="enter [--enter-step:4] mt-2 font-body text-lead uppercase leading-label text-accent">{metaEnd}</p>}
+        <p className="enter [--enter-step:5] mt-4 max-w-[728px] font-body text-body leading-text text-text-body">{description}</p>
 
         {image && (
           <div className="relative mt-8 aspect-cover w-full overflow-hidden rounded-card bg-placeholder" style={blurBackground(image.blurDataURL)}>
@@ -93,7 +93,7 @@ export function CaseStudy({
           </div>
         )}
 
-        <Reveal>
+        <Reveal step={6}>
         <dl className="mt-8 grid grid-cols-[max-content_1fr] items-baseline gap-x-2 gap-y-2 border-b border-line pb-8 min-[641px]:flex min-[641px]:flex-wrap min-[641px]:gap-x-8">
           {facts.map((fact) => (
             <div key={fact.label} className="contents min-[641px]:flex min-[641px]:flex-wrap min-[641px]:items-baseline min-[641px]:gap-x-2">
@@ -104,15 +104,15 @@ export function CaseStudy({
         </dl>
         </Reveal>
 
-        <Reveal step={1} className="mx-auto max-w-[728px]">
-          <div className={prose}>{children}</div>
+        <div className="mx-auto max-w-[728px]">
+          <RevealGroup className={prose}>{children}</RevealGroup>
           {(behanceUrl || figmaUrl) && (
-            <div className="mt-8 flex flex-wrap gap-6">
+            <Reveal className="mt-8 flex flex-wrap gap-6">
               {behanceUrl && <ArrowLink href={behanceUrl}>view on Behance</ArrowLink>}
               {figmaUrl && <ArrowLink href={figmaUrl}>open in Figma</ArrowLink>}
-            </div>
+            </Reveal>
           )}
-        </Reveal>
+        </div>
       </div>
     </article>
   );
