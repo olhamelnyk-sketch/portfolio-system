@@ -65,6 +65,10 @@ export function CaseStudy({
             </ArrowLink>
           </div>
           <p className="font-body text-section font-light uppercase leading-label tracking-wider text-text">{meta}</p>
+          {/* Від 641px тонка лінія від типу проєкту до правого краю колонки, як у назв розділів; на телефоні її немає. */}
+          <div className="hidden h-[1lh] min-w-0 flex-1 items-center text-section leading-label min-[641px]:flex">
+            <span aria-hidden="true" className="h-px w-full bg-line" />
+          </div>
         </div>
         <h1 className="mt-8 font-display text-contact font-bold text-text">{title}</h1>
         {metaEnd && <p className="mt-2 font-body text-lead uppercase leading-label text-accent">{metaEnd}</p>}
