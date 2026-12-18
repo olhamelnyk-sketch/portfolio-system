@@ -56,21 +56,15 @@ export function CaseStudy({
   return (
     <article className="px-gutter">
       <div className="mx-auto max-w-page pb-section pt-12 min-[641px]:pt-16">
-        {/* Стрілка «back» і назва проєкту в одному рядку (шрифт як у міток розділів), команда по правому краю колонки. */}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <div className="flex items-center gap-4">
-            <ArrowLink back history iconOnly href="/work">
-              back
-            </ArrowLink>
-            <p className="font-body text-lead font-light uppercase leading-label tracking-wider text-text min-[641px]:text-section">{meta}</p>
-          </div>
-          {metaEnd && (
-            <p className="hidden font-body text-lead uppercase leading-label text-accent min-[641px]:block">{metaEnd}</p>
-          )}
+        {/* Стрілка «back» і назва проєкту в одному рядку (шрифт як у міток розділів); команда під назвою на всіх екранах. */}
+        <div className="flex items-center gap-4">
+          <ArrowLink back history iconOnly href="/work">
+            back
+          </ArrowLink>
+          <p className="font-body text-[clamp(16px,5vw,22px)] font-light uppercase leading-label tracking-wider text-text min-[641px]:text-section">{meta}</p>
         </div>
         <h1 className="mt-8 font-display text-contact font-bold text-text">{title}</h1>
-        {/* Телефон: команда під назвою (від 641px вона по правому краю в першому рядку). */}
-        {metaEnd && <p className="mt-2 font-body text-lead uppercase leading-label text-accent min-[641px]:hidden">{metaEnd}</p>}
+        {metaEnd && <p className="mt-2 font-body text-lead uppercase leading-label text-accent">{metaEnd}</p>}
         <p className="mt-4 max-w-[728px] font-body text-body leading-text text-text-body">{description}</p>
 
         {image && (
