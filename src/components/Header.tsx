@@ -14,7 +14,7 @@ export function Header() {
     <SmartHeader className="bg-header-bg px-gutter shadow-header">
       <div className="mx-auto flex h-[var(--nav-height)] max-w-page items-center justify-between">
         <LogoLink
-          className="font-logo text-[17px] leading-[0.995] tracking-[-0.1em] text-text transition-colors hover:text-accent min-[381px]:text-[20px] min-[641px]:text-[26px]"
+          className="font-logo text-[17px] leading-[0.995] tracking-[-0.1em] text-text transition-colors hover:text-accent active:text-accent min-[381px]:text-[20px] min-[641px]:text-[26px]"
         >
           <span className="block">olha</span>
           <span className="block">melnyk</span>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { Icon } from "./Icon";
 
@@ -32,11 +33,14 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
     title
   );
 
+  // Обкладинка «переїжджає» в обкладинку кейсу: спільне ім'я від slug (останній сегмент адреси).
+  const coverName = `work-cover-${href?.split("/").filter(Boolean).pop() ?? title}`;
+
   const roll = "transition-[translate,opacity] duration-500 ease-out motion-reduce:transition-none";
 
   const classes = [
-    "relative flex flex-col rounded-card border border-line bg-header-bg p-3 dark:bg-surface",
-    href && "group",
+    "relative flex flex-col rounded-card border border-line bg-header-bg p-3 shadow-header transition-shadow duration-500 dark:bg-surface",
+    href && "group hover:shadow-card-hover desktop-hover:has-focus-visible:shadow-card-hover",
     className,
   ]
     .filter(Boolean)
@@ -46,13 +50,15 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
     <article className={classes}>
       <div className="relative aspect-cover w-full overflow-hidden rounded-card bg-placeholder">
         {image && (
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            sizes="(max-width: 640px) 100vw, 560px"
-            className="object-cover transition-transform duration-1000 ease-out motion-safe:desktop-hover:group-hover:scale-105 motion-safe:desktop-hover:group-has-focus-visible:scale-105"
-          />
+          <ViewTransition name={coverName} share="morph" default="none">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(max-width: 640px) 100vw, 560px"
+              className="object-cover transition-transform duration-1000 ease-out motion-safe:desktop-hover:group-hover:scale-105 motion-safe:desktop-hover:group-has-focus-visible:scale-105"
+            />
+          </ViewTransition>
         )}
       </div>
 
@@ -63,7 +69,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
       </p>
 
       <div className="flex flex-1 flex-col px-1 pt-4 pb-1 min-[641px]:px-3 min-[641px]:pt-4 min-[641px]:pb-3 desktop-hover:pb-12">
-        <h3 className="font-display text-about-lead font-medium leading-text tracking-tight text-text">
+        <h3 className="font-display text-about-lead font-medium leading-text tracking-tight text-text transition-colors group-active:text-accent">
           {heading}
         </h3>
         <p className="mt-2 font-body text-body font-normal leading-text text-text-body">
@@ -78,7 +84,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
         <div aria-hidden="true" className="pointer-events-none -mx-3 mt-3 -mb-3 h-12 overflow-hidden desktop-hover:absolute desktop-hover:inset-x-0 desktop-hover:bottom-0 desktop-hover:m-0">
           {/* `accent-tint` з `text` в обох темах: той самий колір, що в плашки Junior. */}
           <span
-            className={`flex h-full items-center justify-between bg-accent-tint px-4 font-body text-button font-bold leading-text text-text min-[641px]:px-6 ${roll} desktop-hover:translate-y-full desktop-hover:group-hover:translate-y-0 desktop-hover:group-has-focus-visible:translate-y-0`}
+            className={`flex h-full items-center justify-between bg-accent-tint px-4 font-body text-button font-bold leading-text text-text group-active:text-accent min-[641px]:px-6 ${roll} desktop-hover:translate-y-full desktop-hover:group-hover:translate-y-0 desktop-hover:group-has-focus-visible:translate-y-0`}
           >
             view project
             <Icon name="arrow-right" />

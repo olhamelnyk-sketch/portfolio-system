@@ -33,11 +33,11 @@ export type IconName = keyof typeof paths;
 
 /** Куди зсувається стрілка, коли наводять на батька з класом `group` (або фокусують його). */
 const slides = {
-  left: "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out group-hover:-translate-x-1.5 group-focus-visible:-translate-x-1.5",
+  left: "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out group-hover:-translate-x-1.5 group-focus-visible:-translate-x-1.5 group-active:-translate-x-1.5",
   right:
-    "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5",
+    "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5 group-active:translate-x-1.5",
   "up-right":
-    "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out group-hover:-translate-y-1 group-hover:translate-x-1 group-focus-visible:-translate-y-1 group-focus-visible:translate-x-1",
+    "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out group-hover:-translate-y-1 group-hover:translate-x-1 group-focus-visible:-translate-y-1 group-focus-visible:translate-x-1 group-active:-translate-y-1 group-active:translate-x-1",
 } as const;
 
 type IconProps = Omit<SVGProps<SVGSVGElement>, "name"> & {

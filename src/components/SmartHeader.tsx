@@ -13,6 +13,13 @@ export function SmartHeader({ className, children }: { className?: string; child
   useTrackNavigation();
   const ref = useRef<HTMLElement>(null);
 
+  // iOS Safari вмикає :active (стан натискання) лише коли на сторінці є слухач touchstart.
+  useEffect(() => {
+    const noop = () => {};
+    document.addEventListener("touchstart", noop, { passive: true });
+    return () => document.removeEventListener("touchstart", noop);
+  }, []);
+
   useEffect(() => {
     let last = window.scrollY;
     let ticking = false;
@@ -72,6 +79,7 @@ export function SmartHeader({ className, children }: { className?: string; child
     <header
       ref={ref}
       onFocus={() => setHidden(false)}
+      style={{ viewTransitionName: "site-header" }} // хедер не їде під час переходу між сторінками (globals.css)
       className={[
         "sticky top-0 z-50 transition-transform duration-300 motion-reduce:transition-none",
         hidden && "-translate-y-full shadow-none!", // тінь не визирає зверху, коли хедер сховано

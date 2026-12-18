@@ -21,13 +21,14 @@ const meta = {
 - \`className\`.
 
 **Варіанти й стани.**
-- Default: рамка \`line\`, фон \`header-bg\` (як у хедера; у темній темі трохи світліший, \`surface\`), назва \`text\`, плашка \`bg\` під фото: тип проєкту \`accent\` жирним, команда \`text\`, опис \`text-body\`, обкладинка \`placeholder\`.
+- Перехід на сторінку кейсу: обкладинка плавно «переїжджає» в обкладинку кейсу (спільне ім'я \`work-cover-<slug>\`); видно лише на сайті, не в Storybook.
+- Default: рамка \`line\` і легка тінь \`shadow-header\` (як у хедера; при наведенні на комп'ютері більша \`shadow-card-hover\`), фон \`header-bg\` (як у хедера; у темній темі трохи світліший, \`surface\`), назва \`text\`, плашка \`bg\` під фото: тип проєкту \`accent\` жирним, команда \`text\`, опис \`text-body\`, обкладинка \`placeholder\`.
 - Телефон і планшет (до 1024px або сенсорний екран, з \`href\`): наведення немає, внизу картки завжди видно смугу «view project» (\`accent-tint\`, як плашка Junior, з написом \`text\` в обох темах) і стрілкою.
 - Hover (комп'ютер, лише з \`href\`): обкладинка повільно наближається на 5%, а знизу виїжджає така сама смуга «view project» (0,5 с). Рамка й назва колір не міняють. З reduced motion обкладинка нерухома, а смуга з'являється без переходу.
 - Focus (Tab, лише з \`href\`): контур \`accent\` навколо всієї картки з відступом.
 - Кути \`rounded-card\` (прямі). Пропорції обкладинки \`aspect-cover\`.
 
-**Токени.** \`line\`, \`header-bg\`, \`text\`, \`text-body\`, \`accent\`, \`placeholder\`, \`font-display\`, \`font-body\`, \`text-about-lead\`, \`text-body\`, \`text-small\`, \`aspect-cover\`, \`rounded-card\`.
+**Токени.** \`line\`, \`shadow-header\`, \`header-bg\`, \`text\`, \`text-body\`, \`accent\`, \`placeholder\`, \`font-display\`, \`font-body\`, \`text-about-lead\`, \`text-body\`, \`text-small\`, \`aspect-cover\`, \`rounded-card\`.
 
 **Коли використовувати.** У сітці робіт на головній і на сторінці work. Без \`href\` картка не клікабельна (для робіт, чия сторінка ще не готова). Не клади в опис більше двох речень.
 

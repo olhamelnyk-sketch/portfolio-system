@@ -2,7 +2,7 @@ import Markdoc from "@markdoc/markdoc";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import React from "react";
+import React, { ViewTransition } from "react";
 import { CaseStudy } from "@/components/CaseStudy";
 import { getCase, getPublishedSlugs } from "@/lib/work";
 
@@ -34,14 +34,17 @@ function CaseImage({ src, alt = "", title }: { src: string; alt?: string; title?
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
-  const work = await getCase((await params).slug);
+  const { slug } = await params;
+  const work = await getCase(slug);
   if (!work) notFound();
 
   const { body, ...props } = work;
 
   return (
-    <main className="flex-1">
-      <CaseStudy {...props}>{Markdoc.renderers.react(body, React, { components: { CaseImage } })}</CaseStudy>
-    </main>
+    <ViewTransition enter="page-in" exit="page-out" default="none">
+      <main className="flex-1">
+        <CaseStudy slug={slug} {...props}>{Markdoc.renderers.react(body, React, { components: { CaseImage } })}</CaseStudy>
+      </main>
+    </ViewTransition>
   );
 }

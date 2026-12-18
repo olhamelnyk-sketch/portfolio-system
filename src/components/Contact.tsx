@@ -11,7 +11,7 @@ const BEHANCE_URL = "https://www.behance.net/olhamelnyk5";
 
 const social =
   "inline-flex size-[48px] items-center justify-center rounded-control text-accent transition-colors " +
-  "hover:outline hover:outline-1 hover:outline-offset-2 hover:outline-text";
+  "hover:outline hover:outline-1 hover:outline-offset-2 hover:outline-text active:outline active:outline-1 active:outline-offset-2 active:outline-text";
 
 export function Contact() {
   return (
@@ -49,7 +49,7 @@ export function Contact() {
               href="/cv.pdf"
               download
               aria-label="Download CV"
-              className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-control border border-text font-body text-small font-normal leading-label text-text transition-colors hover:border-accent hover:bg-accent-tint hover:text-accent"
+              className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-control border border-text font-body text-small font-normal leading-label text-text transition-colors hover:border-accent hover:bg-accent-tint hover:text-accent active:border-accent active:bg-accent-tint active:text-accent"
             >
               CV
               <Icon name="download" size={14} strokeWidth={1.25} className="relative top-px" />

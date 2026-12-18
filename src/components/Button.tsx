@@ -44,11 +44,11 @@ const variants: Record<Variant, string> = {
   tertiary: "gap-1 bg-transparent text-text",
 };
 
-// Наведення вимикається разом із кнопкою (aria-disabled).
+// Наведення (комп'ютер) і натискання (скрізь, зокрема на телефоні й планшеті) мають однакові кольори; вимикаються разом із кнопкою (aria-disabled).
 const hovers: Record<Variant, string> = {
-  primary: "hover:bg-btn-hover-bg hover:text-btn-hover-text",
-  outline: "hover:border-accent hover:bg-accent-tint hover:text-accent",
-  tertiary: "hover:text-accent",
+  primary: "hover:bg-btn-hover-bg hover:text-btn-hover-text active:bg-btn-hover-bg active:text-btn-hover-text",
+  outline: "hover:border-accent hover:bg-accent-tint hover:text-accent active:border-accent active:bg-accent-tint active:text-accent",
+  tertiary: "hover:text-accent active:text-accent",
 };
 
 const base =

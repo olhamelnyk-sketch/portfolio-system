@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "./Reveal";
 
 type SectionProps = {
   /** Мітка секції (Jura 300, UPPERCASE, `text`, в один рядок) з короткою сірою лінією перед текстом, напр. «selected work». */
@@ -20,6 +21,8 @@ type SectionProps = {
   topClassName?: string;
   /** Нижній відступ секції (за замовчуванням `--section-pad`); для останньої секції перед футером. */
   bottomClassName?: string;
+  /** Вміст з'являється при скролі (за замовчуванням так); вимкни, коли елементи всередині з'являються самі (картки з чергою). */
+  revealContent?: boolean;
   children: ReactNode;
 };
 
@@ -27,7 +30,7 @@ type SectionProps = {
  * Секція: мітка + вміст. Вертикальний відступ `--section-pad`,
  * бічне поле `--gutter`, колонка до `--container-page`; у рядку мітки тонка лінія `line` до правого краю.
  */
-export function Section({ label, headingAs: Heading = "h2", id, marker = true, before, action, className, contentClassName, topClassName, bottomClassName, children }: SectionProps) {
+export function Section({ label, headingAs: Heading = "h2", id, marker = true, before, action, className, contentClassName, topClassName, bottomClassName, revealContent = true, children }: SectionProps) {
   const labelId = id ? `${id}-label` : undefined;
 
   return (
@@ -50,7 +53,7 @@ export function Section({ label, headingAs: Heading = "h2", id, marker = true, b
           .filter(Boolean)
           .join(" ")}
       >
-        <div className="flex items-center gap-4">
+        <Reveal className="flex items-center gap-4">
           {before}
           {/* Телефон: лінії з обох боків, мітка по центру (без стрілки «back»). */}
           {!before && <span aria-hidden="true" className="h-px min-w-0 flex-1 bg-line min-[641px]:hidden" />}
@@ -68,8 +71,14 @@ export function Section({ label, headingAs: Heading = "h2", id, marker = true, b
           {/* Тонка лінія від мітки до правого краю колонки: замінює розділювачі між секціями. */}
           <span aria-hidden="true" className="h-px min-w-0 flex-1 bg-line" />
           {action}
-        </div>
-        <div className={contentClassName ?? "mt-8 min-[641px]:mt-16"}>{children}</div>
+        </Reveal>
+        {revealContent ? (
+          <Reveal step={1} className={contentClassName ?? "mt-8 min-[641px]:mt-16"}>
+            {children}
+          </Reveal>
+        ) : (
+          <div className={contentClassName ?? "mt-8 min-[641px]:mt-16"}>{children}</div>
+        )}
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { AboutTeaser } from "@/components/AboutTeaser";
 import { Contact } from "@/components/Contact";
 import { Hero } from "@/components/Hero";
@@ -11,11 +12,13 @@ async function FeaturedWork() {
 
 export default function Home() {
   return (
-    <main className="flex-1">
-      <Hero />
-      <FeaturedWork />
-      <AboutTeaser />
-      <Contact />
-    </main>
+    <ViewTransition enter="page-in" exit="page-out" default="none">
+      <main className="flex-1">
+        <Hero />
+        <FeaturedWork />
+        <AboutTeaser />
+        <Contact />
+      </main>
+    </ViewTransition>
   );
 }

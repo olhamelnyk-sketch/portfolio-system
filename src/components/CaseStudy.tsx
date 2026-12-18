@@ -1,8 +1,11 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import { ArrowLink } from "./ArrowLink";
+import { Reveal } from "./Reveal";
 
 export type CaseStudyProps = {
+  /** slug кейсу: ім'я спільної обкладинки для переходу з картки. */
+  slug?: string;
   title: string;
   description: string;
   /** Мета-рядок (accent, UPPERCASE), як на картці. */
@@ -26,7 +29,7 @@ const prose = [
   "[&_:is(h1,h2)]:text-title [&_h3]:text-about-lead [&_:is(h4,h5,h6)]:text-lead",
   "[&_:is(p,ul,ol,blockquote,pre,table,hr)]:mt-4",
   "[&_ul]:list-disc [&_ol]:list-decimal [&_:is(ul,ol)]:pl-6 [&_li]:mt-2 [&_li>p]:mt-0",
-  "[&_a]:underline [@media(hover:hover)_and_(min-width:1025px)]:[&_a:hover]:text-accent [&_strong]:font-bold",
+  "[&_a]:underline [@media(hover:hover)_and_(min-width:1025px)]:[&_a:hover]:text-accent [&_a:active]:text-accent [&_strong]:font-bold",
   "[&_blockquote]:border-l [&_blockquote]:border-accent [&_blockquote]:pl-4",
   "[&_pre]:overflow-x-auto [&_pre]:border [&_pre]:border-line [&_pre]:bg-surface [&_pre]:p-4",
   "[&_table]:w-full [&_:is(th,td)]:border [&_:is(th,td)]:border-line [&_:is(th,td)]:p-2 [&_th]:text-left",
@@ -35,6 +38,7 @@ const prose = [
 
 /** Сторінка кейсу: назва, опис, обкладинка, роль / інструменти / рік, текст і зовнішні посилання. */
 export function CaseStudy({
+  slug,
   title,
   description,
   meta,
@@ -76,10 +80,13 @@ export function CaseStudy({
 
         {image && (
           <div className="relative mt-8 aspect-cover w-full overflow-hidden rounded-card bg-placeholder">
-            <Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 1440px) 100vw, 1200px" className="object-cover" />
+            <ViewTransition name={`work-cover-${slug ?? title}`} share="morph" default="none">
+              <Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 1440px) 100vw, 1200px" className="object-cover" />
+            </ViewTransition>
           </div>
         )}
 
+        <Reveal>
         <dl className="mt-8 grid grid-cols-[max-content_1fr] items-baseline gap-x-2 gap-y-2 border-b border-line pb-8 min-[641px]:flex min-[641px]:flex-wrap min-[641px]:gap-x-8">
           {facts.map((fact) => (
             <div key={fact.label} className="contents min-[641px]:flex min-[641px]:flex-wrap min-[641px]:items-baseline min-[641px]:gap-x-2">
@@ -88,8 +95,9 @@ export function CaseStudy({
             </div>
           ))}
         </dl>
+        </Reveal>
 
-        <div className="mx-auto max-w-[728px]">
+        <Reveal step={1} className="mx-auto max-w-[728px]">
           <div className={prose}>{children}</div>
           {(behanceUrl || figmaUrl) && (
             <div className="mt-8 flex flex-wrap gap-6">
@@ -97,7 +105,7 @@ export function CaseStudy({
               {figmaUrl && <ArrowLink href={figmaUrl}>open in Figma</ArrowLink>}
             </div>
           )}
-        </div>
+        </Reveal>
       </div>
     </article>
   );

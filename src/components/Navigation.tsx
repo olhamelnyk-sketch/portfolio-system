@@ -27,7 +27,7 @@ type NavigationProps = {
 const itemBase =
   "block font-body text-button font-normal leading-text transition-colors " +
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
-const itemDefault = "text-text hover:text-accent";
+const itemDefault = "text-text hover:text-accent active:text-accent";
 const itemActive = "text-accent underline decoration-1 underline-offset-8";
 
 /**
@@ -104,18 +104,28 @@ export function Navigation({ items = defaultNavItems, active, menuExtra, classNa
           type="button"
           aria-label={open ? "Закрити меню" : "Відкрити меню"}
           aria-expanded={open}
-          aria-controls={open ? panelId : undefined}
+          aria-controls={panelId}
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex size-10 cursor-pointer items-center justify-center bg-transparent text-text transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="inline-flex size-10 cursor-pointer items-center justify-center bg-transparent text-text transition-colors hover:text-accent active:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          <Icon name={open ? "close" : "menu"} />
+          {/* Бургер і хрестик в одній клітинці: перетікають з поворотом. */}
+          <span aria-hidden="true" className="grid *:col-start-1 *:row-start-1 *:transition-[opacity,rotate] *:duration-(--motion-fast-duration) *:ease-(--motion-ease-out) *:motion-reduce:transition-none">
+            <Icon name="menu" className={open ? "rotate-90 opacity-0" : undefined} />
+            <Icon name="close" className={open ? undefined : "-rotate-90 opacity-0"} />
+          </span>
         </button>
-        {open && (
-          <div className="absolute right-0 top-full z-10 mt-2 border border-line bg-header-bg p-4">
-            {list("flex flex-col gap-4", panelId)}
-            {menuExtra && <div className="mt-4 border-t border-line pt-4">{menuExtra}</div>}
-          </div>
-        )}
+        {/* Панель завжди в розмітці: закрита невидима (visibility), тож не потрапляє у фокус; відкриваючись, виїжджає на 8px вниз і проявляється. */}
+        <div
+          id={panelId}
+          className={[
+            "absolute right-0 top-full z-10 mt-2 border border-line bg-header-bg p-4",
+            "transition-[opacity,translate,visibility] duration-(--motion-fast-duration) ease-(--motion-ease-out) motion-reduce:transition-none",
+            open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
+          ].join(" ")}
+        >
+          {list("flex flex-col gap-4")}
+          {menuExtra && <div className="mt-4 border-t border-line pt-4">{menuExtra}</div>}
+        </div>
       </div>
     </nav>
   );

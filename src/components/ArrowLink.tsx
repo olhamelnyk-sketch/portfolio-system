@@ -22,7 +22,7 @@ export function ArrowLink({ children, back, history, iconOnly, className, onClic
 
   const classes = [
     "inline-flex items-center gap-1 font-body text-button font-bold",
-    "leading-text text-text transition-colors hover:text-accent",
+    "leading-text text-text transition-colors hover:text-accent active:text-accent",
     "group",
     className,
   ]

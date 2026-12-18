@@ -1,5 +1,6 @@
 import type { WorkPreview } from "@/lib/work";
 import { ArrowLink } from "./ArrowLink";
+import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 import { WorkCard } from "./WorkCard";
 
@@ -30,16 +31,19 @@ export function SelectedWork({ projects = [] }: { projects?: WorkPreview[] }) {
       label="selected work"
       // Посилання «view all work» і так додає висоти під картками, тож нижній відступ менший за повний: відстань від карток до «about me» ≈ 210px.
       bottomClassName="pb-12"
+      revealContent={false}
     >
       <div className="grid gap-12 min-[641px]:grid-cols-2">
-        {cards.map((p) => (
-          <WorkCard key={p.title} {...p} />
+        {cards.map((p, i) => (
+          <Reveal key={p.title} step={i % 2} className="flex">
+            <WorkCard {...p} className="flex-1" />
+          </Reveal>
         ))}
       </div>
       {/* Та сама адреса, що й пункт «work» у меню. */}
-      <div className="mt-8 flex justify-end min-[641px]:mt-12">
+      <Reveal className="mt-8 flex justify-end min-[641px]:mt-12">
         <ArrowLink href="/work">view all work</ArrowLink>
-      </div>
+      </Reveal>
     </Section>
   );
 }
