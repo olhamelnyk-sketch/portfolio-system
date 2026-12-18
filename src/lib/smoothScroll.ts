@@ -58,3 +58,22 @@ export function smoothScrollTo(top: number) {
 export function scrollOffset() {
   return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
 }
+
+/**
+ * Клік по посиланню на секцію головної: на головній плавно скролить до секції (з тією ж швидкістю, що меню)
+ * й тримає хедер видимим; на інших сторінках нічого не робить, тож працює звичайний перехід за `/#section`.
+ */
+export function scrollToSectionOnClick(
+  e: { preventDefault: () => void },
+  section: string,
+  pathname: string,
+) {
+  if (pathname !== "/") return;
+  const target = document.getElementById(section);
+  if (!target) return;
+
+  e.preventDefault();
+  window.dispatchEvent(new Event("header:keep-visible"));
+  smoothScrollTo(target.getBoundingClientRect().top + window.scrollY - scrollOffset());
+  history.replaceState(null, "", `/#${section}`);
+}

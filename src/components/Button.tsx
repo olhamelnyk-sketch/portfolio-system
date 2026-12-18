@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useId } from "react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { scrollToSectionOnClick } from "@/lib/smoothScroll";
 
 type Variant = "primary" | "outline" | "tertiary";
 
@@ -16,7 +20,11 @@ type Common = {
   children: ReactNode;
 };
 
-type AsLink = Common & { href: string } & Omit<ComponentPropsWithoutRef<"a">, keyof Common | "href">;
+type AsLink = Common & {
+  href: string;
+  /** id секції головної: на головній кнопка плавно скролить до неї (як пункти меню); `href` тоді «/#id». */
+  section?: string;
+} & Omit<ComponentPropsWithoutRef<"a">, keyof Common | "href">;
 type AsButton = Common & {
   href?: undefined;
   /** Вимкнена кнопка лишається у фокусі (aria-disabled), клік нічого не робить. */
@@ -52,6 +60,7 @@ const base =
 export function Button(props: ButtonProps) {
   const { variant = "primary", compact, thin, fullWidth, className, children, ...rest } = props;
   const reasonId = useId();
+  const pathname = usePathname();
   const isDisabled = props.href === undefined && Boolean(props.disabled);
   const outlineClass = thin ? variants.outline.replace("border-[1.5px]", "border") : variants.outline;
   const baseClass = variant === "tertiary" ? base.replace(" px-6 min-[861px]:px-8", "") : base;
@@ -60,9 +69,17 @@ export function Button(props: ButtonProps) {
     .join(" ");
 
   if (props.href !== undefined) {
-    const { href, ...anchor } = rest as Omit<AsLink, keyof Common>;
+    const { href, section, onClick, ...anchor } = rest as Omit<AsLink, keyof Common>;
     return (
-      <Link href={href} className={classes} {...anchor}>
+      <Link
+        href={href}
+        className={classes}
+        onClick={(event) => {
+          onClick?.(event);
+          if (section && !event.defaultPrevented) scrollToSectionOnClick(event, section, pathname);
+        }}
+        {...anchor}
+      >
         {children}
       </Link>
     );

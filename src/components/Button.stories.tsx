@@ -16,6 +16,7 @@ const meta = {
 - \`compact\`: нижча кнопка. \`thin\`: тонка (рамка й текст Jura 300, блок Contact). \`fullWidth\`: на всю ширину.
 - \`disabled\`: вимкнена (лише для кнопки без \`href\`). Робиться через \`aria-disabled\`, тож кнопка лишається у фокусі, а клік нічого не робить.
 - \`disabledReason\`: пояснення під вимкненою кнопкою; зв'язане з нею через \`aria-describedby\`.
+- \`section\`: id секції головної (разом із \`href\` виду «/#id»): на головній кнопка плавно скролить до неї тією ж швидкістю, що пункти меню.
 - \`href\`, \`className\`, \`children\` та решта атрибутів \`<button>\` / \`<a>\`.
 
 **Варіанти й стани.**
@@ -33,7 +34,7 @@ const meta = {
 \`\`\`tsx
 import { Button } from "@/components/Button";
 
-<Button href="#work">see work</Button>
+<Button href="/work">see work</Button>
 <Button variant="outline" href="#contact">contact me</Button>
 <Button disabled disabledReason="Спершу заповніть пошту.">send</Button>
 \`\`\`

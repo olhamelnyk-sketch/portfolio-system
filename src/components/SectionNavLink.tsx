@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { scrollOffset, smoothScrollTo } from "@/lib/smoothScroll";
+import { scrollToSectionOnClick } from "@/lib/smoothScroll";
 
 /**
  * Пункт меню, що веде до секції головної (`section` — її id, напр. «about», «contact»):
@@ -26,14 +26,7 @@ export function SectionNavLink({
 
   function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
     onClickProp?.();
-    if (pathname !== "/") return;
-    const target = document.getElementById(section);
-    if (!target) return;
-
-    e.preventDefault();
-    window.dispatchEvent(new Event("header:keep-visible"));
-    smoothScrollTo(target.getBoundingClientRect().top + window.scrollY - scrollOffset());
-    history.replaceState(null, "", `/#${section}`);
+    scrollToSectionOnClick(e, section, pathname);
   }
 
   return (
