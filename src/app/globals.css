@@ -121,7 +121,7 @@
      а від 1440px до 1920px ростуть ще на 20% (+ --grow) */
   --fs-display: calc(clamp(42px, 6.4vw, 92px) + var(--grow) * 0.03833);
   --fs-contact: calc(clamp(34px, 4vw, 58px) + var(--grow) * 0.02417);
-  --fs-section: calc(clamp(22px, calc(22px + 10 * (100vw - 390px) / 1050), 32px) + var(--grow) * 0.01333);
+  --fs-section: calc(clamp(26px, calc(26px + 12 * (100vw - 390px) / 1050), 38px) + var(--grow) * 0.01583);
   --fs-title: calc(clamp(26px, calc(26px + 14 * (100vw - 390px) / 1050), 40px) + var(--grow) * 0.01667);
   --fs-lead: calc(clamp(16px, calc(16px + 4 * (100vw - 390px) / 1050), 20px) + var(--grow) * 0.00833);
   --fs-button: calc(clamp(16px, calc(16px + 2 * (100vw - 390px) / 1050), 18px) + var(--grow) * 0.0075);
