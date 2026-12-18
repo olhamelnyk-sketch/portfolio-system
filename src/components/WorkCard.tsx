@@ -1,7 +1,8 @@
-import Image, { getImageProps } from "next/image";
+import { getImageProps } from "next/image";
 import { preload } from "react-dom";
 import { ViewTransition } from "react";
-import { blur, CASE_COVER_SIZES } from "./CaseStudy";
+import { blurBackground, CASE_COVER_SIZES } from "./CaseStudy";
+import { FadeImage } from "./FadeImage";
 import Link from "next/link";
 import { Icon } from "./Icon";
 
@@ -56,15 +57,14 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
 
   return (
     <article className={classes}>
-      <div className="relative aspect-cover w-full overflow-hidden rounded-card bg-placeholder">
+      <div className="relative aspect-cover w-full overflow-hidden rounded-card bg-placeholder" style={blurBackground(image?.blurDataURL)}>
         {image && (
           <ViewTransition name={coverName} share="morph" default="none">
-            <Image
+            <FadeImage
               src={image.src}
               alt={image.alt}
               fill
               sizes="(max-width: 640px) 100vw, 560px"
-              {...blur(image.blurDataURL)}
               className="object-cover transition-transform duration-1000 ease-out motion-safe:desktop-hover:group-hover:scale-105 motion-safe:desktop-hover:group-has-focus-visible:scale-105"
             />
           </ViewTransition>
