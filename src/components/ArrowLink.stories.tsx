@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**Що це.** Посилання зі стрілкою вгору-вправо: «view all projects», «read more». Менш важлива дія, ніж кнопка.
+**Що це.** Посилання зі стрілкою вгору-вправо: «view all work», «read more». Менш важлива дія, ніж кнопка.
 
 **Параметри.**
 - \`children\`: текст посилання (рядок).
@@ -32,7 +32,7 @@ const meta = {
 \`\`\`tsx
 import { ArrowLink } from "@/components/ArrowLink";
 
-<ArrowLink href="/work">view all projects</ArrowLink>
+<ArrowLink href="/work">view all work</ArrowLink>
 \`\`\`
 `,
       },
@@ -43,7 +43,7 @@ import { ArrowLink } from "@/components/ArrowLink";
     href: { control: 'text' },
     back: { control: 'boolean', description: 'Стрілка вліво перед текстом' },
   },
-  args: { children: 'view all projects', href: '#' },
+  args: { children: 'view all work', href: '#' },
 } satisfies Meta<typeof ArrowLink>;
 
 export default meta;

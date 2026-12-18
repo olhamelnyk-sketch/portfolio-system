@@ -9,7 +9,7 @@ type SectionProps = {
   marker?: boolean;
   /** Перед міткою в одному рядку з нею (напр. стрілка «back»). */
   before?: ReactNode;
-  /** Дія праворуч від мітки (напр. «view all projects»). */
+  /** Дія праворуч від мітки (напр. «view all work»). */
   action?: ReactNode;
   /** id для якірних посилань з меню. */
   id?: string;

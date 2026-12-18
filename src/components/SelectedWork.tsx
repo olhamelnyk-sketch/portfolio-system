@@ -36,7 +36,7 @@ export function SelectedWork({ projects = [] }: { projects?: WorkPreview[] }) {
       </div>
       {/* Та сама адреса, що й пункт «work» у меню. */}
       <div className="mt-8 flex justify-end min-[641px]:mt-12">
-        <ArrowLink href="/work">view all projects</ArrowLink>
+        <ArrowLink href="/work">view all work</ArrowLink>
       </div>
     </Section>
   );

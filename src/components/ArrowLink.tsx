@@ -16,7 +16,7 @@ type ArrowLinkProps = Omit<ComponentPropsWithoutRef<typeof Link>, "children"> & 
   iconOnly?: boolean;
 };
 
-/** Посилання зі стрілкою: «view all projects», «read more»; з `back` стрілка вліво перед текстом. Наведення — accent. */
+/** Посилання зі стрілкою: «view all work», «read more»; з `back` стрілка вліво перед текстом. Наведення — accent. */
 export function ArrowLink({ children, back, history, iconOnly, className, onClick, ...props }: ArrowLinkProps) {
   const router = useRouter();
 

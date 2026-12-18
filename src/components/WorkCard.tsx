@@ -79,7 +79,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
           <span
             className={`flex h-full items-center justify-between bg-accent-tint px-4 font-body text-button font-bold leading-text text-text min-[641px]:px-6 ${roll} desktop-hover:translate-y-full desktop-hover:group-hover:translate-y-0 desktop-hover:group-has-focus-visible:translate-y-0`}
           >
-            view case
+            view project
             <Icon name="arrow-right" />
           </span>
         </div>

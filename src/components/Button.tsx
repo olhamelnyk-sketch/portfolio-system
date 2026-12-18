@@ -40,7 +40,7 @@ export type ButtonProps = AsLink | AsButton;
 const variants: Record<Variant, string> = {
   primary: "gap-2 bg-btn-bg text-btn-text",
   outline: "gap-0.5 border-[1.5px] border-text bg-transparent text-text transition-colors",
-  // Третинна: як ArrowLink («view all projects»), лише стрілку (за потреби) додають у children: текст Jura 700, без рамки, фону, відступів і мінімальної висоти.
+  // Третинна: як ArrowLink («view all work»), лише стрілку (за потреби) додають у children: текст Jura 700, без рамки, фону, відступів і мінімальної висоти.
   tertiary: "gap-1 bg-transparent text-text",
 };
 

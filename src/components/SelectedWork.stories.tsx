@@ -10,14 +10,14 @@ const meta = {
     docs: {
       description: {
         component: `
-**Що це.** Блок «selected work»: сітка карток робіт і посилання «view all projects» праворуч під ними.
+**Що це.** Блок «selected work»: сітка карток робіт і посилання «view all work» праворуч під ними.
 
 **Параметри.** \`projects\`: список карток (\`title\`, \`meta\`, \`metaEnd\`, \`description\`, \`image\`). На головній його дає CMS (\`getFeaturedWork\` у \`src/lib/work.ts\`); порожній список показує запасні картки WellMedic+ і DigiDiary. Складається з \`Section\`, \`WorkCard\`, \`ArrowLink\`.
 
 **Варіанти й стани.**
 - До 641px картки в одну колонку, від 641px у дві. Проміжок між колонками 76px або менше, якщо бічне поле менше.
 - Картки клікабельні, коли в них є \`href\` (поки сторінок кейсів немає, \`href\` не передається; без обкладинки сіра заглушка \`placeholder\`).
-- «view all projects» вирівняне по правому краю; поки веде на \`#\`.
+- «view all work» вирівняне по правому краю; поки веде на \`#\`.
 
 **Токени.** \`accent\`, \`line\`, \`text\`, \`text-body\`, \`placeholder\`, \`aspect-cover\`, \`py-section\`, \`px-gutter\`, \`max-w-page\`.
 
