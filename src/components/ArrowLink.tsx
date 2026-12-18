@@ -12,10 +12,12 @@ type ArrowLinkProps = Omit<ComponentPropsWithoutRef<typeof Link>, "children"> & 
   back?: boolean;
   /** З `back`: якщо на сторінку прийшли з іншої сторінки сайту, повертає туди (по історії), інакше веде на `href`. */
   history?: boolean;
+  /** Лише стрілка: текст лишається для екранних читачів (`sr-only`). */
+  iconOnly?: boolean;
 };
 
 /** Посилання зі стрілкою: «view all projects», «read more»; з `back` стрілка вліво перед текстом. Наведення — accent. */
-export function ArrowLink({ children, back, history, className, onClick, ...props }: ArrowLinkProps) {
+export function ArrowLink({ children, back, history, iconOnly, className, onClick, ...props }: ArrowLinkProps) {
   const router = useRouter();
 
   const classes = [
@@ -42,7 +44,7 @@ export function ArrowLink({ children, back, history, className, onClick, ...prop
       {back && (
         <Icon name="arrow-left" slide="left" />
       )}
-      {children}
+      {iconOnly ? <span className="sr-only">{children}</span> : children}
       {!back && <Icon name="arrow-up-right" slide="up-right" />}
     </Link>
   );
