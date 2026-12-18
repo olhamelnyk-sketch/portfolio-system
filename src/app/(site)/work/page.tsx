@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArrowLink } from "@/components/ArrowLink";
 import { Section } from "@/components/Section";
 import { WorkCard } from "@/components/WorkCard";
 import { getAllWork } from "@/lib/work";
@@ -12,7 +13,17 @@ export default async function WorkPage() {
 
   return (
     <main className="flex-1">
-      <Section id="work" label="work" headingAs="h1" divider={false}>
+      <Section
+        id="work"
+        label="work"
+        headingAs="h1"
+        divider={false}
+        above={
+          <ArrowLink back href="/">
+            back
+          </ArrowLink>
+        }
+      >
         {projects.length > 0 ? (
           <div className="grid gap-4 min-[641px]:grid-cols-2 min-[641px]:gap-8">
             {projects.map((p) => (

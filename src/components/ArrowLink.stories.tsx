@@ -13,6 +13,7 @@ const meta = {
 
 **Параметри.**
 - \`children\`: текст посилання (рядок).
+- \`back\`: стрілка вліво перед текстом (\`arrow-left\`) замість стрілки вгору-вправо; для повернення на сторінку вище («back»).
 - \`href\`: адреса (як у \`next/link\`).
 - \`className\` та решта атрибутів посилання.
 
@@ -38,6 +39,7 @@ import { ArrowLink } from "@/components/ArrowLink";
   argTypes: {
     children: { control: 'text', description: 'Текст' },
     href: { control: 'text' },
+    back: { control: 'boolean', description: 'Стрілка вліво перед текстом' },
   },
   args: { children: 'view all projects', href: '#' },
 } satisfies Meta<typeof ArrowLink>;

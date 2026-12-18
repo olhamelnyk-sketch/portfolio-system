@@ -26,6 +26,7 @@ const paths = {
   ),
   "arrow-up-right": <path d="M5 15 15 5m0 0H7.5M15 5v7.5" />,
   "arrow-right": <path d="M3.5 10h13m0 0-5-5m5 5-5 5" />,
+  "arrow-left": <path d="M16.5 10h-13m0 0 5-5m-5 5 5 5" />,
 } as const;
 
 export type IconName = keyof typeof paths;
