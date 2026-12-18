@@ -3,6 +3,9 @@ import { ViewTransition, type ReactNode } from "react";
 import { ArrowLink } from "./ArrowLink";
 import { Reveal } from "./Reveal";
 
+/** Розмите превʼю замість сірого фону, доки вантажиться картинка (якщо воно є). */
+export const blur = (blurDataURL?: string) => (blurDataURL ? { placeholder: "blur" as const, blurDataURL } : {});
+
 /** `sizes` обкладинки кейсу; WorkCard за ним заздалегідь підвантажує велику версію, щоб при переході не було сірого фону. */
 export const CASE_COVER_SIZES = "(max-width: 1440px) 100vw, 1200px";
 
@@ -17,7 +20,7 @@ export type CaseStudyProps = {
   role: string;
   tools?: string[];
   year: number;
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; blurDataURL?: string };
   behanceUrl?: string;
   figmaUrl?: string;
   /** Текст кейсу. */
@@ -84,7 +87,7 @@ export function CaseStudy({
         {image && (
           <div className="relative mt-8 aspect-cover w-full overflow-hidden rounded-card bg-placeholder">
             <ViewTransition name={`work-cover-${slug ?? title}`} share="morph" default="none">
-              <Image src={image.src} alt={image.alt} fill priority sizes={CASE_COVER_SIZES} className="object-cover" />
+              <Image src={image.src} alt={image.alt} fill priority sizes={CASE_COVER_SIZES} {...blur(image.blurDataURL)} className="object-cover" />
             </ViewTransition>
           </div>
         )}

@@ -1,14 +1,20 @@
 import Markdoc, { type RenderableTreeNode } from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
 import { cacheLife } from "next/cache";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import sharp from "sharp";
 import keystaticConfig from "../../keystatic.config";
+
+/** Обкладинка: адреса, підпис і крихітне розмите превʼю (`blurDataURL`), яке видно, доки вантажиться справжня картинка. */
+export type CoverImage = { src: string; alt: string; blurDataURL?: string };
 
 export type WorkPreview = {
   title: string;
   meta: string;
   metaEnd?: string;
   description: string;
-  image?: { src: string; alt: string };
+  image?: CoverImage;
   /** Адреса сторінки кейсу; у запасних карток її немає. */
   href?: string;
 };
@@ -21,7 +27,7 @@ export type WorkCase = {
   role: string;
   tools: string[];
   year: number;
-  image?: { src: string; alt: string };
+  image?: CoverImage;
   behanceUrl?: string;
   figmaUrl?: string;
   seo: { title: string; description: string; image?: string };
@@ -40,6 +46,17 @@ function cacheWork() {
   else cacheLife("max");
 }
 
+/** Крихітне розмите превʼю обкладинки з public/ (24px, JPEG) як data-URL. Не вдалося прочитати файл — без превʼю. */
+async function coverOf(src: string, alt: string): Promise<CoverImage> {
+  try {
+    const file = await readFile(path.join(process.cwd(), "public", src));
+    const tiny = await sharp(file).resize(24).jpeg({ quality: 60 }).toBuffer();
+    return { src, alt, blurDataURL: `data:image/jpeg;base64,${tiny.toString("base64")}` };
+  } catch {
+    return { src, alt };
+  }
+}
+
 const reader = () => createReader(process.cwd(), keystaticConfig);
 
 /** Опубліковані (не чернетки) кейси за полем order. */
@@ -48,14 +65,14 @@ async function readPublished() {
   return entries.filter(({ entry }) => !entry.draft).sort((a, b) => a.entry.order! - b.entry.order!);
 }
 
-function toPreview({ slug, entry: e }: Awaited<ReturnType<typeof readPublished>>[number]): WorkPreview {
+async function toPreview({ slug, entry: e }: Awaited<ReturnType<typeof readPublished>>[number]): Promise<WorkPreview> {
   return {
     href: `/work/${slug}`,
     title: e.title,
     meta: e.cardLabel || labelOf(schema.category.options, e.category),
     metaEnd: e.teamLabel || labelOf(schema.projectType.options, e.projectType),
     description: e.shortDescription,
-    image: e.coverImage ? { src: e.coverImage, alt: e.title } : undefined,
+    image: e.coverImage ? await coverOf(e.coverImage, e.title) : undefined,
   };
 }
 
@@ -64,7 +81,7 @@ export async function getFeaturedWork(): Promise<WorkPreview[]> {
   "use cache";
   cacheWork();
 
-  return (await readPublished()).filter(({ entry }) => entry.featured).map(toPreview);
+  return Promise.all((await readPublished()).filter(({ entry }) => entry.featured).map(toPreview));
 }
 
 /** Усі опубліковані кейси для сторінки /work. */
@@ -72,7 +89,7 @@ export async function getAllWork(): Promise<WorkPreview[]> {
   "use cache";
   cacheWork();
 
-  return (await readPublished()).map(toPreview);
+  return Promise.all((await readPublished()).map(toPreview));
 }
 
 /** Slug усіх опублікованих (не чернеток) кейсів. */
@@ -105,7 +122,7 @@ export async function getCase(slug: string): Promise<WorkCase | null> {
     role: e.role,
     tools: e.tools.map((tool) => labelOf(schema.tools.options, tool)),
     year: e.year!,
-    image: e.coverImage ? { src: e.coverImage, alt: e.title } : undefined,
+    image: e.coverImage ? await coverOf(e.coverImage, e.title) : undefined,
     behanceUrl: e.behanceUrl ?? undefined,
     figmaUrl: e.figmaUrl ?? undefined,
     seo: {

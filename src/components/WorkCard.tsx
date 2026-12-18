@@ -1,7 +1,7 @@
 import Image, { getImageProps } from "next/image";
 import { preload } from "react-dom";
 import { ViewTransition } from "react";
-import { CASE_COVER_SIZES } from "./CaseStudy";
+import { blur, CASE_COVER_SIZES } from "./CaseStudy";
 import Link from "next/link";
 import { Icon } from "./Icon";
 
@@ -15,7 +15,7 @@ type WorkCardProps = {
   /** Якщо є — назва стає посиланням, а картка клікабельною. */
   href?: string;
   /** Обкладинка; без неї показується заглушка `placeholder`. */
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; blurDataURL?: string };
   className?: string;
 };
 
@@ -64,6 +64,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
               alt={image.alt}
               fill
               sizes="(max-width: 640px) 100vw, 560px"
+              {...blur(image.blurDataURL)}
               className="object-cover transition-transform duration-1000 ease-out motion-safe:desktop-hover:group-hover:scale-105 motion-safe:desktop-hover:group-has-focus-visible:scale-105"
             />
           </ViewTransition>
