@@ -37,7 +37,7 @@ export function Hero() {
           <div className="max-w-(--measure-hero)">
             <p className="font-display text-title font-medium leading-text tracking-tight text-text">
               {/* Тиха плашка: акцент 12%; край плашки на лінії сітки, відступ тексту 8px. */}
-              <span className="inline-block bg-accent-tint px-2">Junior UX/UI Designer</span>
+              <span className="inline-block bg-text px-2 text-bg">Junior UX/UI Designer</span>
             </p>
             <p className="mt-2 font-body text-body font-normal leading-loose text-text-body">
               My approach combines UX thinking, visual design{" "}
