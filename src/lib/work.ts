@@ -12,7 +12,7 @@ export type CoverImage = { src: string; alt: string; blurDataURL?: string };
 /** Групи на сторінці /work за порядком показу. Назви й підписи груп; значення збігаються з полем `group` у CMS. */
 export const WORK_GROUPS = [
   { value: "selected", title: "Selected work", description: "Case studies with the most depth: process, decisions and final UI." },
-  { value: "concept", title: "Concept projects", description: "Self-initiated redesigns that explore how a product could work better." },
+  { value: "concept", title: "Concept projects", description: "Self-initiated redesigns of real products." },
   { value: "early", title: "Early explorations", description: "Earlier projects that show the foundations of my approach." },
 ] as const;
 
