@@ -27,6 +27,7 @@
 /* ---------- Кольори: світла тема ---------- */
 :root {
   --bg: #f7f5f4;
+  --band: #ebe8e6; /* смуги назв розділів: трохи темніша за фон */
   --surface: #fdfbf9;
   --header-bg: #fefefe;
   --line: #cbcbcb;
@@ -57,6 +58,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #141517;
+    --band: #0c0d0e;
     --surface: #1b1c1f;
     --header-bg: #1b1c1f;
     --line: #34363b;
@@ -75,7 +77,6 @@
     --danger: #ff6b9a;
     --success: #5fb768;
     --status-border: #3f4147;
-    --accent-tint: color-mix(in srgb, var(--accent) 18%, transparent);
     color-scheme: dark;
   }
 }
@@ -83,6 +84,7 @@
 /* ---------- Кольори: темна тема (ручна) ---------- */
 :root[data-theme="dark"] {
   --bg: #141517;
+  --band: #0c0d0e;
   --surface: #1b1c1f;
   --header-bg: #1b1c1f;
   --line: #34363b;
@@ -101,7 +103,6 @@
   --danger: #ff6b9a;
   --success: #5fb768;
   --status-border: #3f4147;
-  --accent-tint: color-mix(in srgb, var(--accent) 18%, transparent);
   color-scheme: dark;
 }
 
@@ -147,7 +148,7 @@
   --lh-text: 1.4; /* описи, кнопки, середні заголовки */
   --lh-loose: 1.5; /* дрібні підписи й база */
 
-  /* Акцентний відтінок: фон смуг назв розділів і наведення на кнопку з рамкою (акцент 12% на прозорому) */
+  /* Акцентний відтінок: фон плашки ролі, смуги «view case» і наведення на кнопку з рамкою (акцент 12% на прозорому) */
   --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
 
   /* Пропорції картинок */
@@ -169,6 +170,7 @@
 @theme inline {
   --color-*: initial; /* стандартну палітру Tailwind скинуто, лишаються тільки ролі нижче */
   --color-bg: var(--bg);
+  --color-band: var(--band);
   --color-surface: var(--surface);
   --color-header-bg: var(--header-bg);
   --color-line: var(--line);
