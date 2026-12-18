@@ -35,7 +35,7 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
   const roll = "transition-[translate,opacity] duration-500 ease-out motion-reduce:transition-none";
 
   const classes = [
-    "relative flex flex-col rounded-card border border-line bg-surface p-3",
+    "relative flex flex-col rounded-card border border-line bg-header-bg p-3",
     href && "group",
     className,
   ]
@@ -56,12 +56,13 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
         )}
       </div>
 
-      <div className="flex flex-1 flex-col px-1 pt-4 pb-1 min-[641px]:px-3 min-[641px]:pt-6 min-[641px]:pb-3 desktop-hover:pb-12">
-        {/* Тип проєкту й команда в одному рядку над назвою; якщо не вміщаються, команда переходить під тип. */}
-        <p className="mb-2 flex flex-wrap justify-between gap-x-4 gap-y-1 font-body text-small leading-label uppercase">
-          <span className="font-bold text-accent">{meta}</span>
-          {metaEnd && <span className="font-normal text-text">{metaEnd}</span>}
-        </p>
+      {/* Під фото: плашка на всю його ширину з типом проєкту ліворуч і командою праворуч; якщо не вміщаються, команда переходить під тип. */}
+      <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-bg px-3 py-2 font-body text-small leading-label uppercase text-text">
+        <span className="font-bold">{meta}</span>
+        {metaEnd && <span className="font-normal">{metaEnd}</span>}
+      </p>
+
+      <div className="flex flex-1 flex-col px-1 pt-4 pb-1 min-[641px]:px-3 min-[641px]:pt-4 min-[641px]:pb-3 desktop-hover:pb-12">
         <h3 className="font-display text-about-lead font-medium leading-text tracking-tight text-text">
           {heading}
         </h3>
