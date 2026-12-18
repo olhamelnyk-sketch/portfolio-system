@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type SectionProps = {
-  /** Мітка секції (accent, UPPERCASE, з темним підкресленням), напр. «selected work». */
+  /** Мітка секції (Inter, `text`, з акцентною крапкою в кінці), напр. «selected work». */
   label: string;
   /** Рівень заголовка мітки: `h1`, коли секція є головним змістом сторінки. */
   headingAs?: "h1" | "h2";
@@ -49,7 +49,7 @@ export function Section({ label, headingAs: Heading = "h2", id, action, divider 
         <div className="flex items-center justify-between gap-6">
           <Heading
             id={labelId}
-            className="font-body text-section font-light uppercase leading-label text-accent underline decoration-text decoration-1 underline-offset-8"
+            className="font-display text-title font-medium leading-heading tracking-tight text-text after:text-accent after:content-['.']"
           >
             {label}
           </Heading>
