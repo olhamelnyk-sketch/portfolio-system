@@ -2,6 +2,14 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+// Величезний запас угорі: усе, що вже вище екрана (проскочили прокруткою), теж вважається видимим.
+const ROOT_MARGIN = "100000px 0px -6% 0px";
+/** Найбільший крок черги, щоб останній блок великої порції не чекав занадто довго. */
+const MAX_STEP = 5;
+
+/** Блок уже повністю вище екрана: показуємо його без анімації. */
+const isAbove = (entry: IntersectionObserverEntry) => entry.boundingClientRect.bottom <= 0;
+
 type RevealProps = {
   /** Крок черги: 0 — без затримки, 1 — на `--motion-stagger` пізніше тощо. Для сусідніх блоків, що з'являються разом. */
   step?: number;
@@ -15,7 +23,7 @@ type RevealProps = {
  */
 export function Reveal({ step = 0, className, children }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [revealed, setRevealed] = useState(false);
+  const [revealed, setRevealed] = useState<boolean | "instant">(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -23,10 +31,10 @@ export function Reveal({ step = 0, className, children }: RevealProps) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        setRevealed(true);
+        setRevealed(isAbove(entry) ? "instant" : true);
         observer.disconnect();
       },
-      { threshold: 0.15, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0.15, rootMargin: ROOT_MARGIN },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -56,13 +64,21 @@ export function RevealGroup({ className, children }: { className?: string; child
     if (!root) return;
     const observer = new IntersectionObserver(
       (entries) => {
+        // Блоки, що з'явилися однією порцією, входять по черзі згори вниз.
+        let step = 0;
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          (entry.target as HTMLElement).dataset.revealed = "true";
-          observer.unobserve(entry.target);
+          const block = entry.target as HTMLElement;
+          if (isAbove(entry)) {
+            block.dataset.revealed = "instant";
+          } else {
+            block.style.setProperty("--reveal-delay", `calc(var(--motion-stagger) * ${Math.min(step++, MAX_STEP)})`);
+            block.dataset.revealed = "true";
+          }
+          observer.unobserve(block);
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0.1, rootMargin: ROOT_MARGIN },
     );
     // Markdoc кладе весь текст в один <article>, тож блоки — його нащадки.
     for (const child of Array.from(root.querySelectorAll(":scope > article > *"))) observer.observe(child);

@@ -153,14 +153,14 @@
   --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
 
   /* Рух: поява блоків при скролі (Reveal). Тривалість, зсув, крок між сусідами, крива «швидко стартує, м'яко зупиняється» */
-  --motion-reveal-duration: 700ms;
-  --motion-reveal-distance: 24px;
+  --motion-reveal-duration: 900ms;
+  --motion-reveal-distance: 12px;
   --motion-stagger: 100ms;
-  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-out: cubic-bezier(0.25, 0.6, 0.35, 1);
   --motion-fast-duration: 300ms; /* малі перемикання: бургер-меню, значки */
   --motion-theme-duration: 400ms; /* зміна теми: кольори плавно переходять */
-  --motion-page-out-duration: 200ms; /* перехід між сторінками: стара йде швидко... */
-  --motion-page-in-duration: 500ms; /* ...нова приходить м'якше й трохи згодом */
+  --motion-page-out-duration: 150ms; /* перехід між сторінками: стара йде швидко... */
+  --motion-page-in-duration: 300ms; /* ...нова приходить м'якше й трохи згодом */
 
   /* Пропорції картинок */
   --ratio-cover: 562 / 340;
@@ -302,15 +302,22 @@ body {
       translate var(--motion-reveal-duration) var(--motion-ease-out) var(--reveal-delay, 0ms);
   }
   .reveal[data-revealed="true"],
-  .reveal-group > article > [data-revealed="true"] {
+  .reveal[data-revealed="instant"],
+  .reveal-group > article > [data-revealed="true"],
+  .reveal-group > article > [data-revealed="instant"] {
     opacity: 1;
     translate: none;
+  }
+  /* Блок, який проскочили прокруткою й лишили вище екрана, показуємо без анімації. */
+  .reveal[data-revealed="instant"],
+  .reveal-group > article > [data-revealed="instant"] {
+    transition: none;
   }
 }
 
 /* ---------- Переходи між сторінками (View Transitions) ---------- */
 /* Кожен page.tsx обгортає <main> у <ViewTransition enter="page-in" exit="page-out">: стара сторінка згасає, нова проявляється
-   і піднімається на 12px. Хедер закріплено (site-header), фон не анімується. Назад кнопкою браузера React анімацій не вмикає. */
+ (без зсуву й паузи: рух дають самі блоки всередині). Хедер закріплено (site-header), фон не анімується. Назад кнопкою браузера React анімацій не вмикає. */
 ::view-transition {
   pointer-events: none; /* клік під час переходу не губиться */
 }
@@ -336,21 +343,11 @@ body {
     opacity: 1;
   }
 }
-@keyframes page-rise {
-  from {
-    translate: 0 12px;
-  }
-  to {
-    translate: 0;
-  }
-}
 ::view-transition-old(.page-out) {
   animation: var(--motion-page-out-duration) ease-out both page-fade reverse;
 }
 ::view-transition-new(.page-in) {
-  animation:
-    var(--motion-page-in-duration) var(--motion-ease-out) var(--motion-page-out-duration) both page-fade,
-    var(--motion-page-in-duration) var(--motion-ease-out) var(--motion-page-out-duration) both page-rise;
+  animation: var(--motion-page-in-duration) ease-out both page-fade;
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
