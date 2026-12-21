@@ -99,7 +99,7 @@ export function CaseStudy({
         <div className="mx-auto max-w-[728px]">
           <RevealGroup className={prose}>{children}</RevealGroup>
           {(behanceUrl || figmaUrl) && (
-            <Reveal className="mt-8 flex flex-wrap gap-6">
+            <Reveal className="mt-8 flex flex-wrap justify-end gap-6">
               {behanceUrl && <ArrowLink href={behanceUrl}>view on Behance</ArrowLink>}
               {figmaUrl && <ArrowLink href={figmaUrl}>open in Figma</ArrowLink>}
             </Reveal>
