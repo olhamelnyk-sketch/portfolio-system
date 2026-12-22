@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 import { submitContact } from "@/app/actions";
 import {
   CONTACT_TEXT as T,
@@ -150,6 +150,15 @@ export function ContactForm({ className }: ContactFormProps) {
     if (dismissed) document.getElementById(FIELD_ID.name)?.focus({ preventScroll: true });
   }, [dismissed]);
 
+  // Скільки символів у message; якщо була помилка «забагато» і текст уже в межах ліміту, помилка зникає одразу.
+  function handleMessageChange(event: ChangeEvent<HTMLTextAreaElement>) {
+    const length = Array.from(event.currentTarget.value).length;
+    setTypedLength(length);
+    if (errors.message === T.errors.messageTooLong && length <= MESSAGE_MAX) {
+      setClientErrors({ ...errors, message: undefined });
+    }
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     if (pending || sendingRef.current) {
       event.preventDefault();
@@ -264,7 +273,7 @@ export function ContactForm({ className }: ContactFormProps) {
                     label={T.labels.message}
                     placeholder={T.placeholders.message}
                     counter={{ value: messageLength, max: MESSAGE_MAX }}
-                    onChange={(event) => setTypedLength(Array.from(event.currentTarget.value).length)}
+                    onChange={handleMessageChange}
                     defaultValue={values.message}
                     error={errors.message}
                   />
