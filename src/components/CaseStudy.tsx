@@ -61,14 +61,13 @@ export function CaseStudy({
   return (
     <article className="px-gutter">
       <div className="mx-auto max-w-page pb-section pt-12 min-[641px]:pt-16">
-        {/* Стрілка «back» і назва проєкту в одному рядку (шрифт як у міток розділів); команда під назвою на всіх екранах. */}
+        {/* «back» окремим рядком над типом проєкту, як на /work; команда під назвою на всіх екранах. */}
+        <div className="enter [--enter-step:0] mb-6">
+          <ArrowLink back history href="/work">
+            back
+          </ArrowLink>
+        </div>
         <div className="enter [--enter-step:0] flex items-start gap-4">
-          {/* Висота обгортки дорівнює одному рядку мітки, тож стрілка стоїть на рівні першого рядка. */}
-          <div className="flex h-[1lh] shrink-0 items-center text-section leading-label">
-            <ArrowLink back history iconOnly href="/work">
-              back
-            </ArrowLink>
-          </div>
           <p className="font-body text-section font-light uppercase leading-label tracking-wider text-text">{meta}</p>
           {/* Від 641px тонка лінія від типу проєкту до правого краю колонки, як у назв розділів; на телефоні її немає. */}
           <div className="hidden h-[1lh] min-w-0 flex-1 items-center text-section leading-label min-[641px]:flex">
