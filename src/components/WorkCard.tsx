@@ -65,9 +65,9 @@ export function WorkCard({ title, meta, metaEnd, description, badge, href, image
             className="object-cover transition-transform duration-1000 ease-out motion-safe:desktop-hover:group-hover:scale-105 motion-safe:desktop-hover:group-has-focus-visible:scale-105"
           />
         )}
-        {/* `text` з `header-bg`: темна плашка у світлій темі, світла в темній; читається на будь-якій обкладинці. */}
+        {/* `text` з `header-bg`: трохи прозора темна плашка у світлій темі, світла в темній; читається на будь-якій обкладинці. */}
         {badge && (
-          <span className="absolute top-2 left-0 rounded-card bg-text px-3 py-1 font-body text-small font-bold leading-label uppercase text-header-bg">
+          <span className="absolute bottom-2 left-0 rounded-card bg-text/80 px-3 py-1 font-body text-small font-bold leading-label uppercase text-header-bg">
             {badge}
           </span>
         )}
