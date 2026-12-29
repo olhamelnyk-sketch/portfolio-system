@@ -92,14 +92,14 @@ export async function getAllWork() {
   );
 }
 
-/** Два наступні за `order` опубліковані кейси після `slug` (по колу, без нього самого) для блоку «more work». */
+/** Три наступні за `order` опубліковані кейси після `slug` (по колу, без нього самого) для блоку «more work». */
 export async function getMoreWork(slug: string): Promise<WorkPreview[]> {
   "use cache";
   cacheWork();
 
   const published = await readPublished();
   const current = published.findIndex((entry) => entry.slug === slug);
-  return [...published.slice(current + 1), ...published.slice(0, Math.max(current, 0))].slice(0, 2).map(toPreview);
+  return [...published.slice(current + 1), ...published.slice(0, Math.max(current, 0))].slice(0, 3).map(toPreview);
 }
 
 /** Slug усіх опублікованих (не чернеток) кейсів. */

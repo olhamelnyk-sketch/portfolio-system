@@ -53,7 +53,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         {more.length > 0 && (
           // Верхній відступ нульовий: під кейсом уже є `pb-section`.
           <Section id="more-work" label="more work" topClassName="pt-0" revealContent={false}>
-            <div className="grid gap-12 min-[641px]:grid-cols-2">
+            <div className="grid gap-8 min-[641px]:grid-cols-2 lg:grid-cols-3">
               {more.map((p, i) => (
                 <Reveal key={p.href} step={i} className="flex">
                   <WorkCard {...p} className="flex-1" />

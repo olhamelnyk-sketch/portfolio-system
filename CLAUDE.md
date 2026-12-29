@@ -20,7 +20,7 @@
 - «Selected Work» на головній читає кейси через `getFeaturedWork()` у `src/lib/work.ts`: без чернеток (`draft`), з прапорцем `featured`, за `order`. Доки таких немає, `SelectedWork` показує запасні картки з коду.
 - Мета-рядок картки: `cardLabel` / `teamLabel`, а якщо порожні, то категорія й тип проєкту.
 - Список усіх опублікованих кейсів: `/work` (`src/app/(site)/work/page.tsx`); доки їх немає, там напис «Case studies are coming soon.».
-- Сторінка кейсу: `/work/<slug>` (`src/app/(site)/work/[slug]/page.tsx`, оформлення в `CaseStudy`). Чернетки дають 404. Під кейсом блок «more work»: два наступні за `order` кейси (`getMoreWork`) і «view all work», нижче запрошення написати з кнопкою «contact me». Картки з CMS ведуть на ці сторінки, запасні картки не клікабельні.
+- Сторінка кейсу: `/work/<slug>` (`src/app/(site)/work/[slug]/page.tsx`, оформлення в `CaseStudy`). Чернетки дають 404. Під кейсом блок «more work»: три наступні за `order` кейси (`getMoreWork`) і «view all work», нижче запрошення написати з кнопкою «contact me». Картки з CMS ведуть на ці сторінки, запасні картки не клікабельні.
 - Версія `@markdoc/markdoc` має збігатися з тією, що використовує `@keystatic/core`, інакше не проходить перевірка типів.
 
 ## Робота з Git
