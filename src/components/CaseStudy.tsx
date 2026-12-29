@@ -61,7 +61,7 @@ export function CaseStudy({
 
   return (
     <article className="px-gutter">
-      <div className="mx-auto max-w-page pb-section pt-12 min-[641px]:pt-16">
+      <div className="mx-auto max-w-page pb-section pt-10">
         {/* «back» окремим рядком над назвою, як на /work; тип проєкту під назвою. */}
         <div className="enter [--enter-step:0] mb-6">
           <ArrowLink back history href="/work">

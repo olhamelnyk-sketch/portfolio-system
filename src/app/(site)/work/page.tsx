@@ -24,7 +24,7 @@ export default async function WorkPage() {
           contentClassName=""
           headingAs="h1"
           revealContent={false}
-          topClassName="pt-12"
+          topClassName="pt-10"
           above={
             <ArrowLink back href="/">
               back
