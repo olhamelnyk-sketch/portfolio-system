@@ -112,6 +112,7 @@ export default config({
           options: [
             { label: "Figma", value: "figma" },
             { label: "Photoshop", value: "photoshop" },
+            { label: "Claude Code", value: "claude-code" },
           ],
         }),
         team: fields.text({
