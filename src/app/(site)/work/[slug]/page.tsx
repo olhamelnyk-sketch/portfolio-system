@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import React, { ViewTransition } from "react";
 import { ArrowLink } from "@/components/ArrowLink";
+import { Button } from "@/components/Button";
 import { CaseStudy } from "@/components/CaseStudy";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
@@ -64,6 +65,17 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             </Reveal>
           </Section>
         )}
+        {/* Запрошення написати: тонка лінія по колонці, під нею один рядок і кнопка по центру. */}
+        <div className="px-gutter">
+          <Reveal className="mx-auto flex max-w-page flex-col items-center gap-6 border-t border-line pb-section pt-12 text-center">
+            <p className="font-display text-about-lead font-medium leading-text tracking-tight text-text">
+              Looking for a junior UX/UI designer?
+            </p>
+            <Button href="/#contact" section="contact">
+              contact me
+            </Button>
+          </Reveal>
+        </div>
       </main>
     </ViewTransition>
   );

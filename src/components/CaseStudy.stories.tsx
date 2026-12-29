@@ -18,7 +18,7 @@ const meta = {
 
 **Токени.** \`accent\`, \`line\`, \`surface\`, \`text\`, \`text-body\`, \`placeholder\`, \`aspect-cover\`, \`py-section\`, \`px-gutter\`, \`max-w-page\`.
 
-**Під кейсом.** Блок «more work» (дві \`WorkCard\` і «view all work») додає сторінка кейсу через \`Section\`; у цей компонент він не входить.
+**Під кейсом.** Блок «more work» (дві \`WorkCard\` і «view all work») та запрошення «contact me» додає сторінка кейсу через \`Section\`; у цей компонент він не входить.
 
 **Коли використовувати.** Лише на сторінці кейсу.
 

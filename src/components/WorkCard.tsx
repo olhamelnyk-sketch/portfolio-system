@@ -1,4 +1,7 @@
+"use client";
+
 import { getImageProps } from "next/image";
+import { useState } from "react";
 import { preload } from "react-dom";
 import { CASE_COVER_SIZES } from "./CaseStudy";
 import { FadeImage } from "./FadeImage";
@@ -26,9 +29,17 @@ type WorkCardProps = {
  * опис і мета-рядок, притиснутий донизу. Прямі кути (`rounded-card`), кольори тільки з токенів.
  */
 export function WorkCard({ title, meta, metaEnd, description, badge, href, image, className }: WorkCardProps) {
+  // На телефоні й планшеті `:active` вмикається й під час скролу, тому колір натискання дає `click`: він буває лише від справжнього тапу.
+  const [tapped, setTapped] = useState(false);
+  const tap = () => {
+    setTapped(true);
+    setTimeout(() => setTapped(false), 400);
+  };
+
   const heading = href ? (
     <Link
       href={href}
+      onClick={tap}
       className="focus-visible:outline-none! after:absolute after:inset-0 after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
     >
       {title}
@@ -54,7 +65,7 @@ export function WorkCard({ title, meta, metaEnd, description, badge, href, image
     .join(" ");
 
   return (
-    <article className={classes}>
+    <article className={classes} data-tapped={tapped || undefined}>
       <div className={`relative aspect-cover w-full overflow-hidden rounded-card ${image ? "bg-bg" : "bg-placeholder"}`}>
         {image && (
           <FadeImage
@@ -76,7 +87,7 @@ export function WorkCard({ title, meta, metaEnd, description, badge, href, image
       <div className="flex flex-1 flex-col px-1 pt-4 pb-1 min-[641px]:px-3 min-[641px]:pt-4 min-[641px]:pb-3 desktop-hover:pb-12">
         {/* Назва й плашка в один ряд; якщо не вміщаються, плашка переходить під назву. */}
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <h3 className="font-display text-about-lead font-medium leading-text tracking-tight text-text transition-colors desktop-hover:group-active:text-accent">
+          <h3 className="font-display text-about-lead font-medium leading-text tracking-tight text-text transition-colors group-data-tapped:text-accent desktop-hover:group-active:text-accent">
             {heading}
           </h3>
           {badge && (
@@ -97,7 +108,7 @@ export function WorkCard({ title, meta, metaEnd, description, badge, href, image
         <div aria-hidden="true" className="pointer-events-none -mx-3 mt-3 -mb-3 h-12 overflow-hidden desktop-hover:absolute desktop-hover:inset-x-0 desktop-hover:bottom-0 desktop-hover:m-0">
           {/* `accent-tint` з `text` в обох темах: той самий колір, що в плашки Junior. */}
           <span
-            className={`flex h-full items-center justify-between bg-accent-tint px-4 font-body text-button font-bold leading-text text-text desktop-hover:group-active:text-accent min-[641px]:px-6 ${roll} desktop-hover:translate-y-full desktop-hover:group-hover:translate-y-0 desktop-hover:group-has-focus-visible:translate-y-0`}
+            className={`flex h-full items-center justify-between bg-accent-tint px-4 font-body text-button font-bold leading-text text-text group-data-tapped:text-accent desktop-hover:group-active:text-accent min-[641px]:px-6 ${roll} desktop-hover:translate-y-full desktop-hover:group-hover:translate-y-0 desktop-hover:group-has-focus-visible:translate-y-0`}
           >
             view project
             <Icon name="arrow-right" />
