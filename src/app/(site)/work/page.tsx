@@ -20,6 +20,8 @@ export default async function WorkPage() {
         <Section
           id="work"
           label="all work"
+          hideLabel
+          contentClassName=""
           headingAs="h1"
           revealContent={false}
           topClassName="pt-12"
