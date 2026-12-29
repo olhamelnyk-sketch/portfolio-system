@@ -44,7 +44,7 @@
 
 ## Компоненти
 
-Лежать у `src/components`: `Button` (`primary`, `outline`, `compact`, `thin`), `FormField` (+ `ContactForm`), `Navigation`, `ArrowLink`, `Icon`, `StatusBadge`, `ThemeToggle`, `WorkCard`, `Section`, `Header` + `SmartHeader` + `SectionNavLink` + `LogoLink`, `Footer`, `BrainDrawing`, `CopyEmail`, `SocialIcons`, `CaseStudy`; секції головної: `Hero`, `SelectedWork`, `AboutTeaser`, `Contact`. Перш ніж робити нове, перевір, чи немає вже такого.
+Лежать у `src/components`: `Button` (`primary`, `outline`, `compact`, `thin`), `FormField` (+ `ContactForm`), `Navigation`, `ArrowLink`, `Icon`, `StatusBadge`, `ThemeToggle`, `WorkCard`, `Section`, `Header` + `SmartHeader` + `SectionNavLink` + `LogoLink`, `Footer`, `BrainDrawing`, `CopyEmail`, `SocialIcons`, `CaseStudy`, `WorkTabs` (вкладки на `/work`); секції головної: `Hero`, `SelectedWork`, `AboutTeaser`, `Contact`. Перш ніж робити нове, перевір, чи немає вже такого.
 
 - `FormField`: одне поле на всі форми, нового не створюй. Підпис над полем (`label`), однорядкове або багаторядкове (`multiline`), підказка під полем (`hint`), лічильник символів справа (`counter`: `{ value, max }`, «237 / 1000»), помилка (`error`: межа й текст `danger`, `aria-invalid`, `aria-describedby`, прихований префікс «Помилка:»). Приймає атрибути поля, зокрема `autoComplete` і власний `id` (за ним форма ставить фокус на перше поле з помилкою).
 
