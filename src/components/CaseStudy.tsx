@@ -61,20 +61,14 @@ export function CaseStudy({
   return (
     <article className="px-gutter">
       <div className="mx-auto max-w-page pb-section pt-12 min-[641px]:pt-16">
-        {/* «back» окремим рядком над типом проєкту, як на /work; команда під назвою на всіх екранах. */}
+        {/* «back» окремим рядком над назвою, як на /work; тип проєкту під назвою. */}
         <div className="enter [--enter-step:0] mb-6">
           <ArrowLink back history href="/work">
             back
           </ArrowLink>
         </div>
-        <div className="enter [--enter-step:0] flex items-start gap-4">
-          <p className="font-body text-section font-light uppercase leading-label tracking-wider text-text">{meta}</p>
-          {/* Від 641px тонка лінія від типу проєкту до правого краю колонки, як у назв розділів; на телефоні її немає. */}
-          <div className="hidden h-[1lh] min-w-0 flex-1 items-center text-section leading-label min-[641px]:flex">
-            <span aria-hidden="true" className="h-px w-full bg-line" />
-          </div>
-        </div>
-        <h1 className="enter [--enter-step:1] mt-8 font-display text-contact font-bold text-text">{title}</h1>
+        <h1 className="enter [--enter-step:1] font-display text-contact font-bold text-text">{title}</h1>
+        <p className="enter [--enter-step:2] mt-2 font-body text-lead uppercase leading-label tracking-wider text-accent">{meta}</p>
         {metaEnd && <p className="enter [--enter-step:2] mt-2 font-body text-lead uppercase leading-label text-accent">{metaEnd}</p>}
         <p className="enter [--enter-step:3] mt-4 max-w-[728px] font-body text-body leading-text text-text-body">{description}</p>
 
