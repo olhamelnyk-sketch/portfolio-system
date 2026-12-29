@@ -20,11 +20,10 @@ export default async function WorkPage() {
           id="work"
           label="work"
           headingAs="h1"
-          marker={false}
           revealContent={false}
           topClassName="pt-12"
-          before={
-            <ArrowLink back iconOnly href="/">
+          above={
+            <ArrowLink back href="/">
               back
             </ArrowLink>
           }

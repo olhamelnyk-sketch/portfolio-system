@@ -8,6 +8,8 @@ type SectionProps = {
   headingAs?: "h1" | "h2";
   /** Коротка сіра лінія перед текстом мітки (за замовчуванням є; на `/work` вимкнено, бо там стоїть стрілка). */
   marker?: boolean;
+  /** Над рядком мітки, ліворуч (напр. посилання «back»). */
+  above?: ReactNode;
   /** Перед міткою в одному рядку з нею (напр. стрілка «back»). */
   before?: ReactNode;
   /** Дія праворуч від мітки (напр. «view all work»). */
@@ -30,7 +32,7 @@ type SectionProps = {
  * Секція: мітка + вміст. Вертикальний відступ `--section-pad`,
  * бічне поле `--gutter`, колонка до `--container-page`; у рядку мітки тонка лінія `line` до правого краю.
  */
-export function Section({ label, headingAs: Heading = "h2", id, marker = true, before, action, className, contentClassName, topClassName, bottomClassName, revealContent = true, children }: SectionProps) {
+export function Section({ label, headingAs: Heading = "h2", id, marker = true, above, before, action, className, contentClassName, topClassName, bottomClassName, revealContent = true, children }: SectionProps) {
   const labelId = id ? `${id}-label` : undefined;
 
   return (
@@ -53,6 +55,7 @@ export function Section({ label, headingAs: Heading = "h2", id, marker = true, b
           .filter(Boolean)
           .join(" ")}
       >
+        {above && <Reveal className="mb-6">{above}</Reveal>}
         <Reveal className="flex items-center gap-4">
           {before}
           {/* Телефон: лінії з обох боків, мітка по центру (без стрілки «back»). */}
