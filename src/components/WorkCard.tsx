@@ -96,7 +96,9 @@ export function WorkCard({ title, meta, metaEnd, description, badge, href, image
             </span>
           )}
         </div>
-        <p className="mt-2 font-body text-body font-normal leading-text text-text-body">
+        {/* Розділювач між назвою та описом. */}
+        <div aria-hidden="true" className="mt-3 h-px bg-line" />
+        <p className="mt-3 font-body text-body font-normal leading-text text-text-body">
           {description}
         </p>
       </div>
