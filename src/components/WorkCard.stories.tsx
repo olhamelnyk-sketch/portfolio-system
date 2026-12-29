@@ -16,6 +16,7 @@ const meta = {
 - \`meta\`: напис на плашці під фото, \`accent\` (наприклад, «Product design · 2024»), \`line\`, жирний, колір тексту \`text\`.
 - \`metaEnd\`: праворуч на тій самій плашці (наприклад, «Team of 3»), \`text\`; якщо не вміщається, переходить під тип.
 - \`description\`: короткий опис.
+- \`badge\`: плашка на обкладинці зліва вгорі (наприклад, «Study project»); прямокутник \`text\` з написом \`header-bg\`, великими літерами. На сайті з’являється сама, коли в CMS «Project type» = Study.
 - \`href\`: якщо заданий, назва стає посиланням, клікабельною стає вся картка.
 - \`image\`: \`{ src, alt }\`; без неї показується заглушка.
 - \`className\`.
@@ -52,6 +53,7 @@ import { WorkCard } from "@/components/WorkCard";
     meta: { control: 'text' },
     metaEnd: { control: 'text' },
     description: { control: 'text' },
+    badge: { control: 'text', description: 'Порожнє: без плашки' },
     href: { control: 'text', description: 'Порожнє: картка не клікабельна' },
     image: { table: { disable: true } },
     className: { table: { disable: true } },
@@ -62,6 +64,7 @@ import { WorkCard } from "@/components/WorkCard";
     metaEnd: 'Team of 3',
     description: 'Redesign of the onboarding flow: fewer steps, clearer language.',
     href: '#',
+    badge: 'Study project',
   },
 } satisfies Meta<typeof WorkCard>;
 
@@ -71,7 +74,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <div className="w-full">
-      <WorkCard {...args} href={args.href || undefined} />
+      <WorkCard {...args} href={args.href || undefined} badge={args.badge || undefined} />
     </div>
   ),
 };

@@ -16,6 +16,8 @@ export type WorkPreview = {
   meta: string;
   metaEnd?: string;
   description: string;
+  /** Позначка на обкладинці картки: лише в навчальних проєктів. */
+  badge?: string;
   image?: { src: string; alt: string };
   /** Адреса сторінки кейсу; у запасних карток її немає. */
   href?: string;
@@ -64,6 +66,7 @@ function toPreview({ slug, entry: e }: Awaited<ReturnType<typeof readPublished>>
     meta: e.cardLabel || labelOf(schema.category.options, e.category),
     metaEnd: e.teamLabel || labelOf(schema.projectType.options, e.projectType),
     description: e.shortDescription,
+    badge: e.projectType === "study" ? "Study project" : undefined,
     image: e.coverImage ? { src: e.coverImage, alt: e.title } : undefined,
   };
 }
@@ -85,6 +88,16 @@ export async function getAllWork() {
   return WORK_GROUPS.map((g) => ({ ...g, projects: projects.filter((p) => p.group === g.value) })).filter(
     (g) => g.projects.length > 0,
   );
+}
+
+/** Два наступні за `order` опубліковані кейси після `slug` (по колу, без нього самого) для блоку «more work». */
+export async function getMoreWork(slug: string): Promise<WorkPreview[]> {
+  "use cache";
+  cacheWork();
+
+  const published = await readPublished();
+  const current = published.findIndex((entry) => entry.slug === slug);
+  return [...published.slice(current + 1), ...published.slice(0, Math.max(current, 0))].slice(0, 2).map(toPreview);
 }
 
 /** Slug усіх опублікованих (не чернеток) кейсів. */

@@ -12,6 +12,8 @@ type WorkCardProps = {
   /** Правий край мета-рядка (напр. «Team of 3»); якщо не вміщається, переходить під meta. */
   metaEnd?: string;
   description: string;
+  /** Плашка на обкладинці (напр. «Study project»). */
+  badge?: string;
   /** Якщо є — назва стає посиланням, а картка клікабельною. */
   href?: string;
   /** Обкладинка; без неї показується заглушка `placeholder`. */
@@ -23,7 +25,7 @@ type WorkCardProps = {
  * Картка роботи в тонкій рамці з полями: обкладинка (562 / 340) всередині рамки, назва,
  * опис і мета-рядок, притиснутий донизу. Прямі кути (`rounded-card`), кольори тільки з токенів.
  */
-export function WorkCard({ title, meta, metaEnd, description, href, image, className }: WorkCardProps) {
+export function WorkCard({ title, meta, metaEnd, description, badge, href, image, className }: WorkCardProps) {
   const heading = href ? (
     <Link
       href={href}
@@ -62,6 +64,12 @@ export function WorkCard({ title, meta, metaEnd, description, href, image, class
             sizes="(max-width: 640px) 100vw, 560px"
             className="object-cover transition-transform duration-1000 ease-out motion-safe:desktop-hover:group-hover:scale-105 motion-safe:desktop-hover:group-has-focus-visible:scale-105"
           />
+        )}
+        {/* `text` з `header-bg`: темна плашка у світлій темі, світла в темній; читається на будь-якій обкладинці. */}
+        {badge && (
+          <span className="absolute top-2 left-0 rounded-card bg-text px-3 py-1 font-body text-small font-bold leading-label uppercase text-header-bg">
+            {badge}
+          </span>
         )}
       </div>
 

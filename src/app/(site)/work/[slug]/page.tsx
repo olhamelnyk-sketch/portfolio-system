@@ -3,8 +3,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import React, { ViewTransition } from "react";
+import { ArrowLink } from "@/components/ArrowLink";
 import { CaseStudy } from "@/components/CaseStudy";
-import { getCase, getPublishedSlugs } from "@/lib/work";
+import { Reveal } from "@/components/Reveal";
+import { Section } from "@/components/Section";
+import { WorkCard } from "@/components/WorkCard";
+import { getCase, getMoreWork, getPublishedSlugs } from "@/lib/work";
 
 // Сторінка кейсу статична; для нового slug Next.js може чекати на неї цілком, без проміжної оболонки.
 export const instant = false;
@@ -39,11 +43,27 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   if (!work) notFound();
 
   const { body, ...props } = work;
+  const more = await getMoreWork(slug);
 
   return (
     <ViewTransition enter="page-in" exit="page-out" default="none">
       <main className="flex-1">
         <CaseStudy {...props}>{Markdoc.renderers.react(body, React, { components: { CaseImage } })}</CaseStudy>
+        {more.length > 0 && (
+          // Верхній відступ нульовий: під кейсом уже є `pb-section`.
+          <Section id="more-work" label="more work" topClassName="pt-0" revealContent={false}>
+            <div className="grid gap-12 min-[641px]:grid-cols-2">
+              {more.map((p, i) => (
+                <Reveal key={p.href} step={i} className="flex">
+                  <WorkCard {...p} className="flex-1" />
+                </Reveal>
+              ))}
+            </div>
+            <Reveal className="mt-8 flex justify-end">
+              <ArrowLink href="/work">view all work</ArrowLink>
+            </Reveal>
+          </Section>
+        )}
       </main>
     </ViewTransition>
   );
