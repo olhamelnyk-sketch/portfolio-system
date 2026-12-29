@@ -51,11 +51,10 @@ export default config({
         group: fields.select({
           label: "Group on the Work page",
           description:
-            "Where the project appears on the Work page. Selected work is the main level, then concept projects, then early explorations.",
+            "Where the project appears on the Work page. Selected work is the main level, then redesigns.",
           options: [
             { label: "Selected work", value: "selected" },
-            { label: "Concept projects", value: "concept" },
-            { label: "Early explorations", value: "early" },
+            { label: "Redesigns", value: "concept" },
           ],
           defaultValue: "selected",
         }),

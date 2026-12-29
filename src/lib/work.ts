@@ -6,8 +6,7 @@ import keystaticConfig from "../../keystatic.config";
 /** Групи на сторінці /work за порядком показу. Назви й підписи груп; значення збігаються з полем `group` у CMS. */
 export const WORK_GROUPS = [
   { value: "selected", title: "Selected work", description: "Case studies with the most depth: process, decisions and final UI." },
-  { value: "concept", title: "Concept projects", description: "Self-initiated redesigns of real products." },
-  { value: "early", title: "Early explorations", description: "Earlier projects that show the foundations of my approach." },
+  { value: "concept", title: "Redesigns", description: "Redesigns of real websites, not commissioned work." },
 ] as const;
 
 export type WorkGroup = (typeof WORK_GROUPS)[number]["value"];
