@@ -16,13 +16,15 @@ type ArrowLinkProps = Omit<ComponentPropsWithoutRef<typeof Link>, "children"> & 
   iconOnly?: boolean;
 };
 
-/** Посилання зі стрілкою: «view all work», «read more»; з `back` стрілка вліво перед текстом. Наведення — accent. */
+/** Посилання зі стрілкою: «view all work», «read more»; з `back` стрілка вліво перед текстом. Колір `text` (у «back» — `text-body`), наведення — accent. */
 export function ArrowLink({ children, back, history, iconOnly, className, onClick, ...props }: ArrowLinkProps) {
   const router = useRouter();
 
   const classes = [
     "inline-flex items-center gap-1 font-body text-button font-bold",
-    "leading-text text-text transition-colors hover:text-accent active:text-accent",
+    "leading-text transition-colors hover:text-accent active:text-accent",
+    // «back» другорядний, тож світліший за решту посилань.
+    back ? "text-text-body" : "text-text",
     "group",
     className,
   ]
