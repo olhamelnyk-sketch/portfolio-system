@@ -23,7 +23,7 @@ const meta = {
 \`\`\`tsx
 import { WorkTabs } from "@/components/WorkTabs";
 
-<WorkTabs tabs={[{ value: "selected", title: "Case studies", description: "…", content: <Cards /> }]} />
+<WorkTabs tabs={[{ value: "selected", title: "Projects", description: "…", content: <Cards /> }]} />
 \`\`\`
 `,
       },
@@ -37,7 +37,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   args: {
     tabs: [
-      { value: 'selected', title: 'Case studies', description: 'First group.', content: 'Cards' },
+      { value: 'selected', title: 'Projects', description: 'First group.', content: 'Cards' },
       { value: 'concept', title: 'Redesigns', description: 'Second group.', content: 'Other cards' },
     ],
   },

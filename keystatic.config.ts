@@ -51,9 +51,9 @@ export default config({
         group: fields.select({
           label: "Group on the Work page",
           description:
-            "Where the project appears on the Work page. Selected work is the main level, then redesigns.",
+            "Where the project appears on the Work page. Projects is the main level, then redesigns.",
           options: [
-            { label: "Selected work", value: "selected" },
+            { label: "Projects", value: "selected" },
             { label: "Redesigns", value: "concept" },
           ],
           defaultValue: "selected",
