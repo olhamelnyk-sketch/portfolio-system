@@ -61,14 +61,18 @@ export function scrollOffset() {
 
 /**
  * Клік по посиланню на секцію головної: на головній плавно скролить до секції (з тією ж швидкістю, що меню)
- * й тримає хедер видимим; на інших сторінках нічого не робить, тож працює звичайний перехід за `/#section`.
+ * й тримає хедер видимим; на інших сторінках лише тримає хедер видимим, а перехід за `/#section` звичайний.
  */
 export function scrollToSectionOnClick(
   e: { preventDefault: () => void },
   section: string,
   pathname: string,
 ) {
-  if (pathname !== "/") return;
+  if (pathname !== "/") {
+    // Перехід на головну сам прокручує до секції: хедер не має сховатися від цього скролу.
+    window.dispatchEvent(new Event("header:keep-visible"));
+    return;
+  }
   const target = document.getElementById(section);
   if (!target) return;
 
