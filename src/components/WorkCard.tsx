@@ -12,7 +12,7 @@ type WorkCardProps = {
   /** Правий край мета-рядка (напр. «Team of 3»); якщо не вміщається, переходить під meta. */
   metaEnd?: string;
   description: string;
-  /** Плашка на обкладинці (напр. «Study project»). */
+  /** Плашка в одному ряду з назвою (напр. «Study project»). */
   badge?: string;
   /** Якщо є — назва стає посиланням, а картка клікабельною. */
   href?: string;
@@ -65,12 +65,6 @@ export function WorkCard({ title, meta, metaEnd, description, badge, href, image
             className="object-cover transition-transform duration-1000 ease-out motion-safe:desktop-hover:group-hover:scale-105 motion-safe:desktop-hover:group-has-focus-visible:scale-105"
           />
         )}
-        {/* `text` з `header-bg`: трохи прозора темна плашка у світлій темі, світла в темній; читається на будь-якій обкладинці. */}
-        {badge && (
-          <span className="absolute bottom-2 left-0 rounded-card bg-text/80 px-3 py-1 font-body text-small font-bold leading-label uppercase text-header-bg">
-            {badge}
-          </span>
-        )}
       </div>
 
       {/* Під фото: плашка на всю його ширину з типом проєкту ліворуч і командою праворуч; якщо не вміщаються, команда переходить під тип. */}
@@ -80,9 +74,17 @@ export function WorkCard({ title, meta, metaEnd, description, badge, href, image
       </p>
 
       <div className="flex flex-1 flex-col px-1 pt-4 pb-1 min-[641px]:px-3 min-[641px]:pt-4 min-[641px]:pb-3 desktop-hover:pb-12">
-        <h3 className="font-display text-about-lead font-medium leading-text tracking-tight text-text transition-colors group-active:text-accent">
-          {heading}
-        </h3>
+        {/* Назва й плашка в один ряд; якщо не вміщаються, плашка переходить під назву. */}
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h3 className="font-display text-about-lead font-medium leading-text tracking-tight text-text transition-colors group-active:text-accent">
+            {heading}
+          </h3>
+          {badge && (
+            <span className="rounded-card border border-line px-3 py-1 font-body text-small font-normal leading-label uppercase text-text-body">
+              {badge}
+            </span>
+          )}
+        </div>
         <p className="mt-2 font-body text-body font-normal leading-text text-text-body">
           {description}
         </p>
