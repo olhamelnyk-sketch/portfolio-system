@@ -28,6 +28,8 @@ export type WorkCase = {
   title: string;
   description: string;
   meta: string;
+  /** Позначка поруч із типом проєкту, напр. «Study project». */
+  metaEnd?: string;
   role: string;
   tools: string[];
   team?: string;
@@ -126,6 +128,7 @@ export async function getCase(slug: string): Promise<WorkCase | null> {
     title: e.title,
     description: e.shortDescription,
     meta: e.cardLabel || labelOf(schema.category.options, e.category),
+    metaEnd: e.projectNote || (e.projectType === "study" ? "Study project" : undefined),
     role: e.role,
     tools: e.tools.map((tool) => labelOf(schema.tools.options, tool)),
     team: e.team || undefined,

@@ -11,6 +11,7 @@ export type CaseStudyProps = {
   description: string;
   /** Мета-рядок (accent, UPPERCASE), як на картці. */
   meta: string;
+  /** Позначка поруч із типом проєкту (`text-body`), напр. «Study project». */
   metaEnd?: string;
   role: string;
   tools?: string[];
@@ -68,8 +69,10 @@ export function CaseStudy({
           </ArrowLink>
         </div>
         <h1 className="enter [--enter-step:1] font-display text-contact font-bold text-text">{title}</h1>
-        <p className="enter [--enter-step:2] mt-2 font-body text-lead uppercase leading-label tracking-wider text-accent">{meta}</p>
-        {metaEnd && <p className="enter [--enter-step:2] mt-2 font-body text-lead uppercase leading-label text-accent">{metaEnd}</p>}
+        <p className="enter [--enter-step:2] mt-2 font-body text-lead uppercase leading-label tracking-wider text-accent">
+          {meta}
+          {metaEnd && <span className="text-text-body"> · {metaEnd}</span>}
+        </p>
         <p className="enter [--enter-step:3] mt-4 max-w-[728px] font-body text-body leading-text text-text-body">{description}</p>
 
         {image && (

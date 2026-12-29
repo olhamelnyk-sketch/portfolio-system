@@ -14,6 +14,8 @@ const meta = {
 
 **Параметри.** \`title\`, \`description\`, \`meta\`, \`metaEnd\`, \`role\`, \`tools\`, \`team\`, \`image\`, \`behanceUrl\`, \`figmaUrl\`; текст кейсу передається як \`children\`. На сайті все дає CMS (\`getCase\` у \`src/lib/work.ts\`).
 
+\`metaEnd\`: позначка поруч із типом проєкту через «·», \`text-body\`.
+
 **Варіанти й стани.** Без \`image\` обкладинки немає; без \`tools\`, \`team\`, \`behanceUrl\`, \`figmaUrl\` відповідні рядки не показуються. Обкладинка в пропорції \`cover\`; колонка тексту до 728px.
 
 **Токени.** \`accent\`, \`line\`, \`surface\`, \`text\`, \`text-body\`, \`placeholder\`, \`aspect-cover\`, \`py-section\`, \`px-gutter\`, \`max-w-page\`.
@@ -42,7 +44,7 @@ export const Playground: Story = {
     title: 'Project title',
     description: 'One or two sentences about the project.',
     meta: 'Card label',
-    metaEnd: 'Team note',
+    metaEnd: 'Study project',
     role: 'UX/UI Designer',
     tools: ['Figma'],
     team: 'Team of 2',

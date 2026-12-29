@@ -78,6 +78,10 @@ export default config({
           label: "Card team note",
           description: "Optional. Right side of the same line, for example: Team of 2. If empty, the project type is shown.",
         }),
+        projectNote: fields.text({
+          label: "Project note",
+          description: "Optional. Shown next to the project type on the case page. If empty, study projects show: Study project.",
+        }),
         category: fields.select({
           label: "Category",
           description: "What kind of project this is.",
